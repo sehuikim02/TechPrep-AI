@@ -1,13 +1,13 @@
 {
   "metadata": {
     "title": "TechPrep-AI: 개발자 취업 및 면접 대비 실시간 IT 트렌드 브리핑",
-    "last_updated": "2026-12-05 06:47:30 UTC",
-    "total_articles": 1787,
+    "last_updated": "2026-12-05 20:04:37 UTC",
+    "total_articles": 1793,
     "categories": {
-      "AI/머신러닝": 994,
+      "AI/머신러닝": 997,
       "보안/침해사고": 257,
-      "IT 트렌드": 217,
-      "클라우드 아키텍처": 198,
+      "IT 트렌드": 218,
+      "클라우드 아키텍처": 200,
       "인프라/DevOps": 121
     }
   },
@@ -1203,6 +1203,23 @@
       "raw_snippet": "인공지능(AI) 에이전트 플랫폼 전문기업 가온아이(대표 조창제)는 자사 그룹웨어 'ezFlow'와 'kt cloud 비즈오피스'의 부가서비스로 제공 중인 아이서트(대표 현수환)의 인증서 관리 솔루션 '세이프아이서트(SafeiCert)'에 대한 도입 문의가 최근 늘고 있다고 1일 밝혔다. 해킹과 개인정보 유출사고가 잇따르면서 이에 대한 대응과 보완책이 필요했기 때문으로 분석된다. 과학기술정보통신부와 한국인터넷진흥원(KISA)에 따르면 지난해 접수"
     },
     {
+      "title": "안성시·SK하이닉스, 반도체 방류수 '물길 변경' 추진…농업용수 취수도 개편",
+      "link": "https://www.etnews.com/20261205000088",
+      "source": "전자신문 (정책·사회)",
+      "published": "Sat, 5 Dec 2026 16:20:33 +0900",
+      "category": "IT 트렌드",
+      "summary": "SK하이닉스가 용인 반도체클러스터 방류수의 고삼저수지 우회 배출을 추진한다. 5일 안성시에 따르면 시는 지난 4일 기후에너지환경부, SK하이닉스, 한국농어촌공사 등과 주민설명회를 열고 방류 경로 변경과 수질관리 대책을 설명했다. 다만 우회관로 공사에 걸리는 5년 동안은 기존 계획에 따라 방류수가 배출될 예정이다. SK하이닉스는 고삼저수지로 방류수가 유입되지...",
+      "keywords": [
+        "안성시",
+        "SK하이닉스",
+        "방류수가",
+        "반도체"
+      ],
+      "interview_insight": "'안성시·SK하이닉스, 반도체 방류수 ...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
+      "target_role": "시스템 엔지니어 / IT 기획",
+      "raw_snippet": "SK하이닉스가 용인 반도체클러스터 방류수의 고삼저수지 우회 배출을 추진한다. 5일 안성시에 따르면 시는 지난 4일 기후에너지환경부, SK하이닉스, 한국농어촌공사 등과 주민설명회를 열고 방류 경로 변경과 수질관리 대책을 설명했다. 다만 우회관로 공사에 걸리는 5년 동안은 기존 계획에 따라 방류수가 배출될 예정이다. SK하이닉스는 고삼저수지로 방류수가 유입되지 않도록 별도 관로를 통해 안성시 한천 삼암취입보 하류로 배출하는 방안을 제시했다. 저수지"
+    },
+    {
       "title": "[의정 브리프] 첨단산업 생산세액공제법 통과·AI 부정행위 방지 예산 반영",
       "link": "https://www.etnews.com/20261204000165",
       "source": "전자신문 (정책·사회)",
@@ -1337,23 +1354,6 @@
       "interview_insight": "'[사설] K-전기차, 넘지 못할 고비...' 글로벌 확장 국면에서는 멀티 리전 레이턴시 최소화를 위한 글로벌 CDN 및 서버리스 Edge 아키텍처 설계가 비즈니스 성패를 결정합니다.",
       "target_role": "풀스택 / 글로벌 플랫폼 엔지니어",
       "raw_snippet": "현대자동차가 1996년 충청남도 아산공장 이후 30년 만에 한국내 신공장인 울산 전기차(EV) 전용 공장을 준공했다. 연간 20만대 생산 규모에 최대 10개 차종을 유연하게 혼류생산할 수 있는 첨단 소프트웨어정의팩토리(SDF) 구축은 분명 축하할 일이다. 우리나라 자동차산업이 전동화 전환의 핵심 교두보를 마련했다는 점에서 의미가 깊다. 하지만, 지금 우리 앞의 현실은 마냥 박수만 보낼 상황이 아니다. 글로벌 전기차 시장은 한 치 앞을 내다보기"
-    },
-    {
-      "title": "농진청, 농업데이터 표준화 전문위 첫 가동…전문가 14명 위촉",
-      "link": "https://www.etnews.com/20261203000370",
-      "source": "전자신문 (정책·사회)",
-      "published": "Thu, 3 Dec 2026 15:38:54 +0900",
-      "category": "AI/머신러닝",
-      "summary": "농촌진흥청이 농업데이터의 공유·활용을 위한 국가표준 개발에 속도를 낸다. 인공지능(AI)과 정보통신기술(ICT) 기반 농업 서비스가 확산하면서 데이터 활용 기반을 정비하고 국내 스마트농업 기술의 국제표준 경쟁력을 확보하기 위해서다. 농진청은 지난 2일 전북 익산에서 제1차 데이터기반농식품시스템 전문위원회를 열고 산·학·연 전문가 14명을 위촉했다고 3일 밝...",
-      "keywords": [
-        "농업데이터",
-        "전문가",
-        "농진청",
-        "표준화"
-      ],
-      "interview_insight": "'농진청, 농업데이터 표준화 전문위 첫...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "농촌진흥청이 농업데이터의 공유·활용을 위한 국가표준 개발에 속도를 낸다. 인공지능(AI)과 정보통신기술(ICT) 기반 농업 서비스가 확산하면서 데이터 활용 기반을 정비하고 국내 스마트농업 기술의 국제표준 경쟁력을 확보하기 위해서다. 농진청은 지난 2일 전북 익산에서 제1차 데이터기반농식품시스템 전문위원회를 열고 산·학·연 전문가 14명을 위촉했다고 3일 밝혔다. 지난 9월 신설한 전문위원회는 농업데이터 관련 한국산업표준(KS)의 제·개정과 폐지"
     },
     {
       "title": "AI주 매도에 나스닥 2.4% 하락… 엔비디아 8% 주르륵",
@@ -4297,6 +4297,108 @@
       "raw_snippet": "Dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and specialized resources in Kubernetes. In the v1.36 release, DRA continues to mature, bringing a wave of feature graduations, critical usability improvements, and new capabilities t"
     },
     {
+      "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+      "link": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 23:42:30 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during ...",
+      "keywords": [
+        "the",
+        "and",
+        "in",
+        "OpenAI"
+      ],
+      "interview_insight": "'OpenAI and Anthropic...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Researchers at OpenAI and Anthropic separately found the cryptography weaknesses behind this week's U.S. government warning, the two companies said today. The flaws, uncovered in recent months during tests of unreleased AI models, sit in some of the cryptography the internet relies on. \"The weakness"
+    },
+    {
+      "title": "FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure",
+      "link": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 22:58:53 +0530",
+      "category": "AI/머신러닝",
+      "summary": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Inves...",
+      "keywords": [
+        "to",
+        "FBI",
+        "Hackers",
+        "AI"
+      ],
+      "interview_insight": "'FBI Warns Hackers Ar...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "Hackers are using autonomous artificial intelligence (AI) frameworks to attack government, law enforcement, and critical infrastructure organizations around the world, the U.S. Federal Bureau of Investigation (FBI) warned today. The campaigns have been running since at least October. The tools autom"
+    },
+    {
+      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
+      "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 16:47:01 +0530",
+      "category": "AI/머신러닝",
+      "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2...",
+      "keywords": [
+        "the",
+        "Google",
+        "to",
+        "CA"
+      ],
+      "interview_insight": "'Google Chrome to Dis...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will se"
+    },
+    {
+      "title": "The State of Cybersecurity in the Age of AI",
+      "link": "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 16:46:48 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and ...",
+      "keywords": [
+        "the",
+        "of",
+        "and",
+        "Cybersecurity"
+      ],
+      "interview_insight": "'The State of Cyberse...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Insights and innovations from the companies shaping what comes next Featuring: Cybersecurity is entering a period of rapid change. Cloud environments, interconnected applications, digital assets, and AI systems are expanding the attack surface, while attackers are using more sophisticated methods to"
+    },
+    {
+      "title": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 16:34:59 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which...",
+      "keywords": [
+        "in",
+        "the",
+        "Veeam",
+        "The"
+      ],
+      "interview_insight": "'Hackers Exploit 10 V...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "The Canadian Centre for Cyber Security has warned that two now-patched security flaws impacting the Service Provider Console have come under active exploitation in the wild. The vulnerabilities, which were patched by Veeam in August 2026 in version 9.3.0.35057, are listed below - CVE-2026-58072 (CVS"
+    },
+    {
+      "title": "Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months",
+      "link": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 11:25:22 +0530",
+      "category": "AI/머신러닝",
+      "summary": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from ...",
+      "keywords": [
+        "spyware",
+        "to",
+        "the",
+        "iPhone"
+      ],
+      "interview_insight": "'Commercial iPhone Sp...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "A previously unknown Italian spyware vendor named Robco SpA managed to sneak a spyware app into the Apple App Store, where it managed to stay undetected for six months, according to new findings from Italian digital rights group Osservatorio Nessuno. The spyware, dubbed UltraMob, was available on th"
+    },
+    {
       "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
       "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
       "source": "The Hacker News",
@@ -4380,23 +4482,6 @@
       "interview_insight": "'ARTEX Was Taken Down...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
       "raw_snippet": "On October 8, 2026, the developer behind ARTEX pulled the project from GitHub and said it would go closed source. By then, security vendors had already tied the LLM-driven penetration testing framework to state-aligned intrusions. Pulling the code was supposed to slow it down. The opposite happened."
-    },
-    {
-      "title": "Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns",
-      "link": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
-      "source": "The Hacker News",
-      "published": "Fri, 04 Dec 2026 15:26:39 +0530",
-      "category": "AI/머신러닝",
-      "summary": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2...",
-      "keywords": [
-        "the",
-        "Google",
-        "to",
-        "CA"
-      ],
-      "interview_insight": "'Google Chrome to Dis...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "Google Chrome plans to stop trusting websites whose certificate chains rely on a certificate authority (CA) key that uses ECDSA P-256, one of the most common key types on the web, starting March 15, 2027. From that date, under the plan Google announced yesterday, visitors to an affected site will se"
     },
     {
       "title": "New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets",
@@ -5062,89 +5147,55 @@
       "raw_snippet": "A job interview, a payment email, a software update. It's getting harder to tell which parts of a normal workday need a second look. Even a real login page can be part of a scam, and a trusted developer account can become a way into production systems. Some of this week's security holes have been ar"
     },
     {
-      "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
-      "link": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
-      "source": "The Hacker News",
-      "published": "Mon, 30 Nov 2026 17:53:02 +0530",
-      "category": "보안/침해사고",
-      "summary": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plug...",
-      "keywords": [
-        "the",
-        "RabbitMQ",
-        "OAuth2",
-        "management"
-      ],
-      "interview_insight": "'Critical RabbitMQ OA...' 보안 전략에서는 침입 탐지(IDS/IPS) 로그의 실시간 SIEM 상관분석과 사고 발생 시 침해 호스트의 네트워크 자동 격리(SOAR)가 핵심입니다.",
-      "target_role": "보안 관제 / 엔지니어",
-      "raw_snippet": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4"
-    },
-    {
-      "title": "ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks",
-      "link": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
-      "source": "The Hacker News",
-      "published": "Mon, 30 Nov 2026 17:34:14 +0530",
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "source": "TechCrunch",
+      "published": "Sat, 05 Dec 2026 18:51:03 +0000",
       "category": "AI/머신러닝",
-      "summary": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately...",
+      "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
       "keywords": [
-        "ThreatBook",
-        "of",
-        "CyberStrikeAI",
-        "open"
+        "YouTube",
+        "fully",
+        "AI",
+        "says"
       ],
-      "interview_insight": "'ThreatBook Kills Ope...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "interview_insight": "'YouTube says it’s cu...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately discontinuing the tool following its abuse by threat actors. \"The platform and related projects hav"
+      "raw_snippet": "YouTube stopped short of removing or fully demonetizing AI-generated music."
     },
     {
-      "title": "Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry",
-      "link": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html",
-      "source": "The Hacker News",
-      "published": "Mon, 30 Nov 2026 16:13:14 +0530",
+      "title": "Jensen Huang does not recall",
+      "link": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+      "source": "TechCrunch",
+      "published": "Sat, 05 Dec 2026 16:45:11 +0000",
       "category": "AI/머신러닝",
-      "summary": "RubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the met...",
+      "summary": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
       "keywords": [
-        "the",
-        "RubyGems",
-        "registry",
-        "Ruby"
+        "Jensen",
+        "Huang",
+        "not",
+        "recall"
       ],
-      "interview_insight": "'Critical RubyGems Fl...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "interview_insight": "'Jensen Huang does no...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "RubyGems.org, the central registry for the Ruby community's gems, has fixed a critical flaw that let any account with a push-capable API key feed an attacker-controlled regular expression into the metadata of a gem upload. In local testing, the registry's maintainers chained the flaw with a memory c"
+      "raw_snippet": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony."
     },
     {
-      "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
-      "link": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
-      "source": "The Hacker News",
-      "published": "Mon, 30 Nov 2026 14:21:11 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territor...",
+      "title": "Pebble’s $75 ring puts AI agents at your fingertips",
+      "link": "https://techcrunch.com/2026/12/05/pebbles-75-ring-puts-ai-agents-at-your-fingertips/",
+      "source": "TechCrunch",
+      "published": "Sat, 05 Dec 2026 16:15:00 +0000",
+      "category": "AI/머신러닝",
+      "summary": "Pebble's Index 01 can take good notes and reminders, even if you don't use AI.",
       "keywords": [
-        "and",
-        "Android",
-        "182",
-        "to"
+        "Pebble",
+        "AI",
+        "75",
+        "ring"
       ],
-      "interview_insight": "'Android Malware Targ...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exp"
-    },
-    {
-      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
-      "link": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
-      "source": "The Hacker News",
-      "published": "Mon, 30 Nov 2026 11:16:07 +0530",
-      "category": "보안/침해사고",
-      "summary": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercep...",
-      "keywords": [
-        "TLS",
-        "Erlang",
-        "OTP",
-        "and"
-      ],
-      "interview_insight": "'Critical Erlang/OTP ...' 취약점 대응에서는 SBOM(소프트웨어 자재명세서) 기반 취약점 전수 스캔과 mTLS 기반 제로트러스트 심층 방어가 최우선 방어선입니다.",
-      "target_role": "보안 엔지니어 / 인프라 담당자",
-      "raw_snippet": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9."
+      "interview_insight": "'Pebble’s $75 ring pu...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
+      "target_role": "AI 엔지니어 / 백엔드 개발자",
+      "raw_snippet": "Pebble's Index 01 can take good notes and reminders, even if you don't use AI."
     },
     {
       "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
@@ -5315,6 +5366,91 @@
       "interview_insight": "'Inference startup Ba...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
       "raw_snippet": "This latest raise comes just six months after its last mega-raise and represents more than double a bump in valuation."
+    },
+    {
+      "title": "농진청, 농업데이터 표준화 전문위 첫 가동…전문가 14명 위촉",
+      "link": "https://www.etnews.com/20261203000370",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 15:38:54 +0900",
+      "category": "AI/머신러닝",
+      "summary": "농촌진흥청이 농업데이터의 공유·활용을 위한 국가표준 개발에 속도를 낸다. 인공지능(AI)과 정보통신기술(ICT) 기반 농업 서비스가 확산하면서 데이터 활용 기반을 정비하고 국내 스마트농업 기술의 국제표준 경쟁력을 확보하기 위해서다. 농진청은 지난 2일 전북 익산에서 제1차 데이터기반농식품시스템 전문위원회를 열고 산·학·연 전문가 14명을 위촉했다고 3일 밝...",
+      "keywords": [
+        "농업데이터",
+        "전문가",
+        "농진청",
+        "표준화"
+      ],
+      "interview_insight": "'농진청, 농업데이터 표준화 전문위 첫...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "농촌진흥청이 농업데이터의 공유·활용을 위한 국가표준 개발에 속도를 낸다. 인공지능(AI)과 정보통신기술(ICT) 기반 농업 서비스가 확산하면서 데이터 활용 기반을 정비하고 국내 스마트농업 기술의 국제표준 경쟁력을 확보하기 위해서다. 농진청은 지난 2일 전북 익산에서 제1차 데이터기반농식품시스템 전문위원회를 열고 산·학·연 전문가 14명을 위촉했다고 3일 밝혔다. 지난 9월 신설한 전문위원회는 농업데이터 관련 한국산업표준(KS)의 제·개정과 폐지"
+    },
+    {
+      "title": "Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials",
+      "link": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html",
+      "source": "The Hacker News",
+      "published": "Mon, 30 Nov 2026 17:53:02 +0530",
+      "category": "보안/침해사고",
+      "summary": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plug...",
+      "keywords": [
+        "the",
+        "RabbitMQ",
+        "OAuth2",
+        "management"
+      ],
+      "interview_insight": "'Critical RabbitMQ OA...' 보안 전략에서는 침입 탐지(IDS/IPS) 로그의 실시간 SIEM 상관분석과 사고 발생 시 침해 호스트의 네트워크 자동 격리(SOAR)가 핵심입니다.",
+      "target_role": "보안 관제 / 엔지니어",
+      "raw_snippet": "A critical vulnerability in the RabbitMQ message broker allows anyone who can reach the management port to mint privileged access tokens without credentials on deployments that use the management plugin's OAuth2 login. The maintainers disclosed the flaw late last week, and fixed releases 4.4.1 and 4"
+    },
+    {
+      "title": "ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks",
+      "link": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html",
+      "source": "The Hacker News",
+      "published": "Mon, 30 Nov 2026 17:34:14 +0530",
+      "category": "AI/머신러닝",
+      "summary": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately...",
+      "keywords": [
+        "ThreatBook",
+        "of",
+        "CyberStrikeAI",
+        "open"
+      ],
+      "interview_insight": "'ThreatBook Kills Ope...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "China-based cybersecurity company ThreatBook, which acquired open-source artificial intelligence (AI) penetration testing platform CyberStrikeAI toward the end of September 2026, said it's immediately discontinuing the tool following its abuse by threat actors. \"The platform and related projects hav"
+    },
+    {
+      "title": "Android Malware Targets 182 Banks and Uses AI to Find Victims With the Most Money",
+      "link": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "source": "The Hacker News",
+      "published": "Mon, 30 Nov 2026 14:21:11 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territor...",
+      "keywords": [
+        "and",
+        "Android",
+        "182",
+        "to"
+      ],
+      "interview_insight": "'Android Malware Targ...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Cybersecurity researchers have disclosed details of an Android banking and cryptocurrency malware called Godfather Tech (教父科技) that's designed to impersonate 182 banks across 56 countries and territories and 38 crypto and payment platforms. The findings, detailed by CloudSEK after discovering an exp"
+    },
+    {
+      "title": "Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic",
+      "link": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "source": "The Hacker News",
+      "published": "Mon, 30 Nov 2026 11:16:07 +0530",
+      "category": "보안/침해사고",
+      "summary": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercep...",
+      "keywords": [
+        "TLS",
+        "Erlang",
+        "OTP",
+        "and"
+      ],
+      "interview_insight": "'Critical Erlang/OTP ...' 취약점 대응에서는 SBOM(소프트웨어 자재명세서) 기반 취약점 전수 스캔과 mTLS 기반 제로트러스트 심층 방어가 최우선 방어선입니다.",
+      "target_role": "보안 엔지니어 / 인프라 담당자",
+      "raw_snippet": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9."
     },
     {
       "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
@@ -30307,23 +30443,6 @@
       "raw_snippet": "병원 보험심사에서 정해진 기준에 따른 판정은 룰(Rule·규칙)을 기반으로 자동화하고, 판독문과 소견서 등 비정형 정보의 해석에는 인공지능(AI)을 활용하는 병원 업무의 인공지능 전환(AX) 방안이 제시됐다. 반복적인 심사를 룰과 AI를 이용해 자동으로 처리하고, 심사자는 사람의 판단이 필요한 예외에 집중하도록 해 정확성과 업무 효율을 높이겠다는 것이다.고은진 이노에이엑스 이사는 17일 서울 서대문구 한빛앤 본사 리더스홀에서 열린 ‘월간AX 11월 세미나’에서 ‘룰(Rule)과 AI의 결합, 병원 업무 혁신의 새로운 패러다임’을 주"
     },
     {
-      "title": "[위클리_피지컬AI] 이기종 산업용 이동 로봇 상호운용성 국제 표준 발표 외",
-      "link": "https://it.donga.com/109847/",
-      "source": "IT동아",
-      "published": "Thu, 05 Nov 2026 20:30:19 +0900",
-      "category": "클라우드 아키텍처",
-      "summary": "[IT동아 강형석 기자] 생성형 인공지능(AI)이 세상을 바꿨다면, 피지컬 AI(실물 인공지능)는 세상을 뒤흔들 것으로 전망된다. 생성형 AI는 온라인상에서 원하는 결과물을 얻고 창의적인 활동을 가능케 하지만, 피지컬 AI는 산업현장부터 일상환경, 재해극복까지 사람이 하기 어려운 영역을 폭넓게 풀어낼 잠재력을 지녔기 때문이다. 현재 전 세계 기술 기업들이 ...",
-      "keywords": [
-        "로봇",
-        "AI",
-        "행동",
-        "이동"
-      ],
-      "interview_insight": "단일 벤더 종속(Lock-in) 방지와 고가용성(DR)을 위해 멀티클라우드 도입이 늘고 있으나, Egress 네트워크 비용과 보안 정책 일원화의 복잡성이 커집니다. 테라폼 모듈화와 FinOps 태깅 정책이 실무 성공의 핵심입니다.",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "[IT동아 강형석 기자] 생성형 인공지능(AI)이 세상을 바꿨다면, 피지컬 AI(실물 인공지능)는 세상을 뒤흔들 것으로 전망된다. 생성형 AI는 온라인상에서 원하는 결과물을 얻고 창의적인 활동을 가능케 하지만, 피지컬 AI는 산업현장부터 일상환경, 재해극복까지 사람이 하기 어려운 영역을 폭넓게 풀어낼 잠재력을 지녔기 때문이다. 현재 전 세계 기술 기업들이 피지컬 AI 경쟁에 뛰어들었고, 기술 개발도 활발하게 이어진다. [위클리_피지컬AI]는 지난 한 주간 주목받은 기술 기업 소식과 연구 성과를 다루고자 한다. 미국자동화발전협회, 이"
-    },
-    {
       "title": "델, 엔비디아 기반 AI 팩토리 강화…데이터·인프라 관리 기능 확대",
       "link": "https://www.etnews.com/20261117000228",
       "source": "전자신문 (AI·SW)",
@@ -30373,23 +30492,6 @@
       "interview_insight": "산업 전반의 AI 대전환기 속에서 공공·민간 파트너십을 통한 AI 맞춤형 인재 양성 트렌드를 이해하고, 현업 주니어 개발자로서 최신 AI 솔루션을 빠르게 학습하여 실무 프로덕트에 적용하는 실행력을 강조해야 합니다.",
       "target_role": "AI 엔지니어 / 주니어 백엔드 개발자",
       "raw_snippet": "[IT동아 김영우 기자] 인공지능(이하 AI) 기술이 산업 전반으로 빠르게 확산되면서 상당수 일자리가 사라질 것이라는 우려가 커지고 있다. 하지만 이러한 기술 대전환기를 위기가 아닌 새로운 도약의 기회로 삼으려는 움직임 또한 활발하다. 특히 지방자치단체를 비롯한 공공 영역에서 청년들이 AI 역량을 무기로 미래 경쟁력을 확보할 수 있도록 돕는 지원책들이 눈에 띈다. 2026 청년취업사관학교 AI 인재 페스티벌 주요 행사가 진행된 동대문디자인플라자(이하 DDP) 아트홀 2관 / 출처=IT동아 서울특별시와 서울경제진흥원(이하 SBA)이 "
-    },
-    {
-      "title": "[박지민의 차이나 AI 전략실] 답변을 거래로 바꾸는 알리바바의 AI 쇼핑 전략",
-      "link": "https://it.donga.com/109848/",
-      "source": "IT동아",
-      "published": "Thu, 05 Nov 2026 20:21:25 +0900",
-      "category": "AI/머신러닝",
-      "summary": "[IT동아] “출장용 가방을 하나 골라달라.” 소비자가 인공지능(AI)에 출장용 가방을 골라달라고 요청한다. 하지만 쇼핑은 상품명을 검색창에 입력하기 전에 시작된다. AI는 소비자의 예산과 사용 목적을 먼저 묻는다. 이어 수만 가지 제품 가운데 비교할 대상을 서너 개로 정리해 제안한다. 중국 전자상거래 기업인 알리바바 그룹은 1999년 중국 항저우에서 설립...",
-      "keywords": [
-        "AI",
-        "중국",
-        "한다",
-        "상품"
-      ],
-      "interview_insight": "알리바바의 AI 쇼핑 전략처럼 단순 키워드 검색을 넘어 소비자의 예산과 목적을 다턴으로 문맥을 파악하고 대화를 거래로 전환하는 대화형 에이전트(Conversational Agent) 아키텍처 및 LLM 기반 추천 시스템 설계 역량을 증명해야 합니다.",
-      "target_role": "AI 서비스 기획자 / 추천시스템 엔지니어",
-      "raw_snippet": "[IT동아] “출장용 가방을 하나 골라달라.” 소비자가 인공지능(AI)에 출장용 가방을 골라달라고 요청한다. 하지만 쇼핑은 상품명을 검색창에 입력하기 전에 시작된다. AI는 소비자의 예산과 사용 목적을 먼저 묻는다. 이어 수만 가지 제품 가운데 비교할 대상을 서너 개로 정리해 제안한다. 중국 전자상거래 기업인 알리바바 그룹은 1999년 중국 항저우에서 설립된 기업이다. 알리바바는 타오바오와 티몰 등 중국 내수 온라인 장터를 비롯해 알리익스프레스, 라자다, 트렌디올 등 해외 유통망과 물류 자회사 차이냐오, 알리바바 클라우드를 거느리고"
     }
   ]
 }
