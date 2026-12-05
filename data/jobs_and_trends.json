@@ -1,17 +1,85 @@
 {
   "metadata": {
     "title": "TechPrep-AI: 개발자 취업 및 면접 대비 실시간 IT 트렌드 브리핑",
-    "last_updated": "2026-12-04 13:13:57 UTC",
-    "total_articles": 1772,
+    "last_updated": "2026-12-05 06:47:30 UTC",
+    "total_articles": 1787,
     "categories": {
-      "AI/머신러닝": 983,
-      "보안/침해사고": 255,
-      "IT 트렌드": 216,
-      "클라우드 아키텍처": 197,
+      "AI/머신러닝": 994,
+      "보안/침해사고": 257,
+      "IT 트렌드": 217,
+      "클라우드 아키텍처": 198,
       "인프라/DevOps": 121
     }
   },
   "articles": [
+    {
+      "title": "경기도, 31개 시·군과 '글로벌 AI 허브' 유치 공동대응체계 구축",
+      "link": "https://www.etnews.com/20261205000054",
+      "source": "전자신문 (AI·SW)",
+      "published": "Sat, 5 Dec 2026 12:13:59 +0900",
+      "category": "AI/머신러닝",
+      "summary": "경기도가 31개 시·군과 '글로벌 인공지능(AI) 허브' 유치에 나선다. 5일 경기도에 따르면 도는 지난 4일 경기바이오센터에서 31개 시·군 소통협력 담당자 등이 참석한 가운데 합동 전략회의를 열고 허브 유치와 국제협력 사업 참여 방안을 논의했다. 글로벌 AI 허브는 정부가 유엔(UN) 산하 국제기구, 여러 나라가 공동 출자한 다자개발은행 등과 함께 국내...",
+      "keywords": [
+        "AI",
+        "31개",
+        "글로벌",
+        "허브"
+      ],
+      "interview_insight": "'경기도, 31개 시·군과 '글로벌 A...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "경기도가 31개 시·군과 '글로벌 인공지능(AI) 허브' 유치에 나선다. 5일 경기도에 따르면 도는 지난 4일 경기바이오센터에서 31개 시·군 소통협력 담당자 등이 참석한 가운데 합동 전략회의를 열고 허브 유치와 국제협력 사업 참여 방안을 논의했다. 글로벌 AI 허브는 정부가 유엔(UN) 산하 국제기구, 여러 나라가 공동 출자한 다자개발은행 등과 함께 국내 조성을 추진하는 인공지능 국제협력 거점이다. '모두를 위한 AI'를 내걸고 기후위기·감염"
+    },
+    {
+      "title": "마켓플레이스에 국민 서비스까지…'AI 에이전트' 생태계 구현 본격화",
+      "link": "https://www.etnews.com/20261204000248",
+      "source": "전자신문 (AI·SW)",
+      "published": "Sat, 5 Dec 2026 12:00:00 +0900",
+      "category": "AI/머신러닝",
+      "summary": "한국형 에이전틱 인공지능(AI) 생태계 조성이 시작된다. AI 에이전트의 개발·유통·활용을 지원하는 'AI 에이전트 마켓플레이스'가 문을 열었다. 국민 AI 에이전트 서비스를 지향하는 '모두의 AI'는 출시를 앞두고 클로즈드 베타테스트 기간 피드백 반영 등과 함께 출시 전 최종 검증단계에 돌입했다. 스스로 생각하고 행동하는 AI 에이전트 이용 문턱이 낮아질...",
+      "keywords": [
+        "AI",
+        "에이전트",
+        "국민",
+        "생태계"
+      ],
+      "interview_insight": "'마켓플레이스에 국민 서비스까지…'AI...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
+      "target_role": "AI 엔지니어 / 백엔드 개발자",
+      "raw_snippet": "한국형 에이전틱 인공지능(AI) 생태계 조성이 시작된다. AI 에이전트의 개발·유통·활용을 지원하는 'AI 에이전트 마켓플레이스'가 문을 열었다. 국민 AI 에이전트 서비스를 지향하는 '모두의 AI'는 출시를 앞두고 클로즈드 베타테스트 기간 피드백 반영 등과 함께 출시 전 최종 검증단계에 돌입했다. 스스로 생각하고 행동하는 AI 에이전트 이용 문턱이 낮아질 예정이다. AI 에이전트 마켓플레이스는 4일 오픈했다. 기업과 개발자가 AI 에이전트를"
+    },
+    {
+      "title": "[ET톡] AI 세대에 필요한 것",
+      "link": "https://www.etnews.com/20261204000227",
+      "source": "전자신문 (AI·SW)",
+      "published": "Sat, 5 Dec 2026 06:00:00 +0900",
+      "category": "AI/머신러닝",
+      "summary": "지난 2일부터 4일까지 열린 '소프트웨이브 2026' 현장에서 관람객의 발길을 붙든 곳 중 하나는 소프트웨어(SW)마이스터고 부스였다. 교복을 입은 학생들이 열정적으로 자신들이 만든 서비스를 설명하는 모습만큼이나 주변의 불편을 알아보고 해결책을 직접 만들었다는 점이 인상 깊었다. 대구SW마이스터고 학생들이 만든 '바다'는 전화 통화에 부담을 느끼는 '콜포비...",
+      "keywords": [
+        "AI",
+        "학생들이",
+        "만든",
+        "전화"
+      ],
+      "interview_insight": "'[ET톡] AI 세대에 필요한 것...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "지난 2일부터 4일까지 열린 '소프트웨이브 2026' 현장에서 관람객의 발길을 붙든 곳 중 하나는 소프트웨어(SW)마이스터고 부스였다. 교복을 입은 학생들이 열정적으로 자신들이 만든 서비스를 설명하는 모습만큼이나 주변의 불편을 알아보고 해결책을 직접 만들었다는 점이 인상 깊었다. 대구SW마이스터고 학생들이 만든 '바다'는 전화 통화에 부담을 느끼는 '콜포비아'를 겪는 사람이 인공지능(AI)을 상대로 상황별 통화를 연습할 수 있는 전화 훈련 서비"
+    },
+    {
+      "title": "[도산아카데미] 윤종록 전 차관 “데이터 대항해 시대, 소프트파워 키워야”",
+      "link": "https://www.etnews.com/20261205000035",
+      "source": "전자신문 (AI·SW)",
+      "published": "Sat, 5 Dec 2026 02:29:14 +0900",
+      "category": "AI/머신러닝",
+      "summary": "인공지능(AI) 시대 한국이 제조업 경쟁력에 안주하지 않고 새로운 기술과 서비스를 창출하는 역량을 키워야 한다는 주장이 나왔다. 이를 위해 기업은 직원의 자유로운 질문과 도전, 실패를 장려하고 국가는 아이디어가 창업으로 이어질 수 있는 환경을 조성해야 한다는 지적이다. 윤종록 KAIST 과학기술정책대학원 초빙교수(전 미래창조과학부 제2차관)는 4일 서울 마...",
+      "keywords": [
+        "윤종록",
+        "시대",
+        "키워야",
+        "한다는"
+      ],
+      "interview_insight": "'[도산아카데미] 윤종록 전 차관 “데...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "인공지능(AI) 시대 한국이 제조업 경쟁력에 안주하지 않고 새로운 기술과 서비스를 창출하는 역량을 키워야 한다는 주장이 나왔다. 이를 위해 기업은 직원의 자유로운 질문과 도전, 실패를 장려하고 국가는 아이디어가 창업으로 이어질 수 있는 환경을 조성해야 한다는 지적이다. 윤종록 KAIST 과학기술정책대학원 초빙교수(전 미래창조과학부 제2차관)는 4일 서울 마곡동 시스원 본사에서 열린 제348회 스마트포럼에서 “소프트파워의 원료는 바로 상상력”이라"
+    },
     {
       "title": "과기정통부-교육부, AI중심·거점대학 연계 등 인재 정책 협력",
       "link": "https://www.etnews.com/20261204000339",
@@ -538,74 +606,6 @@
       "interview_insight": "'구글, 응답속도 0.5초 미만 음성 ...' 환경에서는 vLLM PagedAttention 메모리 최적화와 FP8/INT4 양자화를 통해 GPU 서빙 비용을 절감하고 Throughput을 극대화하는 엔지니어링이 핵심입니다.",
       "target_role": "MLOps / AI 서빙 엔지니어",
       "raw_snippet": "구글이 첫 음성 응답 속도를 이전 모델보다 3배 이상 높인 음성 특화 인공지능(AI) 모델 '제미나이4 라이브'를 개발했다. 응답 속도와 추론 성능을 동시에 개선하고 사용자 요청 없이도 주변 상황을 파악해 먼저 말을 건네는 기능을 구현했다. 사람과 AI 간 실시간 상호작용을 강화하며 음성 AI 시장 주도권 확보에 나섰다. 구글은 2일(현지시간) 공식 블로그를 통해 차세대 음성 AI 모델 '제미나이4 라이브'와 실시간 음성 통역 모델 '제미나이4"
-    },
-    {
-      "title": "판교에서 세계로…경기도, AI 기업 30곳 해외 5개국 진출 기반 마련",
-      "link": "https://www.etnews.com/20261203000504",
-      "source": "전자신문 (AI·SW)",
-      "published": "Thu, 3 Dec 2026 20:44:15 +0900",
-      "category": "AI/머신러닝",
-      "summary": "경기 인공지능(AI) 클러스터 멤버십 기업 6곳이 올해 총 242억원 이상 투자를 유치했다. 경기도는 지난 2일 판교글로벌비즈센터에서 '경기 AI 클러스터 커넥트 데이'를 열고 이 같은 첫 운영 성과를 공유했다고 3일 밝혔다. 올해 클러스터 지원 프로그램에 참여한 기업 가운데 30개사는 해외 5개국 시장 진출 기반을 마련했다. 인재 양성 분야에서는 청년 8...",
-      "keywords": [
-        "AI",
-        "기업",
-        "클러스터",
-        "해외"
-      ],
-      "interview_insight": "'판교에서 세계로…경기도, AI 기업 ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "경기 인공지능(AI) 클러스터 멤버십 기업 6곳이 올해 총 242억원 이상 투자를 유치했다. 경기도는 지난 2일 판교글로벌비즈센터에서 '경기 AI 클러스터 커넥트 데이'를 열고 이 같은 첫 운영 성과를 공유했다고 3일 밝혔다. 올해 클러스터 지원 프로그램에 참여한 기업 가운데 30개사는 해외 5개국 시장 진출 기반을 마련했다. 인재 양성 분야에서는 청년 88명이 AI 실무교육을 수료했으며, 도는 수료생의 취업과 인턴십 연계를 지원하고 있다. 경"
-    },
-    {
-      "title": "채널코퍼레이션, 에이티넘·크래프톤 등서 300억원 투자 유치",
-      "link": "https://www.etnews.com/20261203000500",
-      "source": "전자신문 (AI·SW)",
-      "published": "Thu, 3 Dec 2026 20:08:14 +0900",
-      "category": "AI/머신러닝",
-      "summary": "채널코퍼레이션이 에이티넘인베스트먼트·키움인베스트먼트로·크래프톤에서 300억원 규모 투자를 유치했다고 3일 밝혔다. 누적 투자 유치 금액은 약 810억원이다. 채널코퍼레이션은 투자 유치를 계기로 AI 에이전트 적용 범위를 고객 응대에서 마케팅·영업 등 기업 업무 전반으로 확대하고 능동형 AI 에이전트 기술 고도화에 주력한다. 일본 시장에서 성장세를 가속화하는...",
-      "keywords": [
-        "투자",
-        "300억원",
-        "유치",
-        "에이티넘인베스트먼트"
-      ],
-      "interview_insight": "'채널코퍼레이션, 에이티넘·크래프톤 등...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
-      "target_role": "AI 엔지니어 / 백엔드 개발자",
-      "raw_snippet": "채널코퍼레이션이 에이티넘인베스트먼트·키움인베스트먼트로·크래프톤에서 300억원 규모 투자를 유치했다고 3일 밝혔다. 누적 투자 유치 금액은 약 810억원이다. 채널코퍼레이션은 투자 유치를 계기로 AI 에이전트 적용 범위를 고객 응대에서 마케팅·영업 등 기업 업무 전반으로 확대하고 능동형 AI 에이전트 기술 고도화에 주력한다. 일본 시장에서 성장세를 가속화하는 가운데 미국 시장까지 사업을 확대할 계획이다. 나민형 에이티넘인베스트먼트 이사는 “채널코"
-    },
-    {
-      "title": "아이닥, AI 동작인식으로 재활운동 혁신…디지털 헬스케어 시장 공략",
-      "link": "https://www.etnews.com/20261203000470",
-      "source": "전자신문 (AI·SW)",
-      "published": "Thu, 3 Dec 2026 18:43:07 +0900",
-      "category": "AI/머신러닝",
-      "summary": "인공지능(AI) 기반 디지털 헬스케어 기업 아이닥(대표 이찬영)이 AI 동작인식 기술과 게임형 운동 콘텐츠를 결합한 재활 솔루션을 앞세워 디지털 헬스케어 시장 공략에 나섰다. 재활운동 접근성과 지속성을 높이는 기술을 통해 의료기관은 물론 고령층 건강관리와 일상 웰니스 분야까지 사업 영역을 확대한다는 전략이다. 아이닥은 서울 코엑스에서 열린 '제11회 대한민...",
-      "keywords": [
-        "AI",
-        "디지털",
-        "헬스케어",
-        "아이닥"
-      ],
-      "interview_insight": "'아이닥, AI 동작인식으로 재활운동 ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "인공지능(AI) 기반 디지털 헬스케어 기업 아이닥(대표 이찬영)이 AI 동작인식 기술과 게임형 운동 콘텐츠를 결합한 재활 솔루션을 앞세워 디지털 헬스케어 시장 공략에 나섰다. 재활운동 접근성과 지속성을 높이는 기술을 통해 의료기관은 물론 고령층 건강관리와 일상 웰니스 분야까지 사업 영역을 확대한다는 전략이다. 아이닥은 서울 코엑스에서 열린 '제11회 대한민국 소프트웨어대전(소프트웨이브 2026)'에 참가해 AI 기반 맞춤형 요추 재활 솔루션을"
-    },
-    {
-      "title": "업스테이지, AI 한국어 정보 최신성 평가하는 벤치마크 2종 개발",
-      "link": "https://www.etnews.com/20261203000468",
-      "source": "전자신문 (AI·SW)",
-      "published": "Thu, 3 Dec 2026 18:41:22 +0900",
-      "category": "AI/머신러닝",
-      "summary": "업스테이지가 거대언어모델(LLM) 한국어 정보 최신성을 평가하는 벤치마크 2종을 구축해 공개했다고 3일 밝혔다. LLM은 학습 데이터를 수집한 시점 이후 정보를 알지 못하는 반면, 사용자는 기준금리나 스포츠 기록처럼 시간이 지나면 정답이 바뀌는 현재 정보를 묻는 경우가 많다는 점을 고려한 대응 차원이다. 업스테이지는 한국어 최신 정보를 얼마나 반영하는지 측...",
-      "keywords": [
-        "한국어",
-        "정보를",
-        "정보",
-        "최신성"
-      ],
-      "interview_insight": "'업스테이지, AI 한국어 정보 최신성...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "업스테이지가 거대언어모델(LLM) 한국어 정보 최신성을 평가하는 벤치마크 2종을 구축해 공개했다고 3일 밝혔다. LLM은 학습 데이터를 수집한 시점 이후 정보를 알지 못하는 반면, 사용자는 기준금리나 스포츠 기록처럼 시간이 지나면 정답이 바뀌는 현재 정보를 묻는 경우가 많다는 점을 고려한 대응 차원이다. 업스테이지는 한국어 최신 정보를 얼마나 반영하는지 측정할 수 있도록 LLM 답변 최신성 검증을 위해 'Ko-FreshQA' 'Ko-Realti"
     },
     {
       "title": "[정보통신 미래모임] “AI 시대 창과 방패의 균형 깨졌다”…보안 해법은",
@@ -1203,6 +1203,23 @@
       "raw_snippet": "인공지능(AI) 에이전트 플랫폼 전문기업 가온아이(대표 조창제)는 자사 그룹웨어 'ezFlow'와 'kt cloud 비즈오피스'의 부가서비스로 제공 중인 아이서트(대표 현수환)의 인증서 관리 솔루션 '세이프아이서트(SafeiCert)'에 대한 도입 문의가 최근 늘고 있다고 1일 밝혔다. 해킹과 개인정보 유출사고가 잇따르면서 이에 대한 대응과 보완책이 필요했기 때문으로 분석된다. 과학기술정보통신부와 한국인터넷진흥원(KISA)에 따르면 지난해 접수"
     },
     {
+      "title": "[의정 브리프] 첨단산업 생산세액공제법 통과·AI 부정행위 방지 예산 반영",
+      "link": "https://www.etnews.com/20261204000165",
+      "source": "전자신문 (정책·사회)",
+      "published": "Sat, 5 Dec 2026 10:00:00 +0900",
+      "category": "AI/머신러닝",
+      "summary": "국회에서는 매주 새로운 법안과 정책 제안이 나옵니다. 의원실마다 다양한 목소리와 아이디어를 내놓지만, 하나하나 살펴보기는 쉽지 않습니다. '의정 브리프'는 한 주간 의원실에서 나온 주요 자료를 모아 정책과 입법 소식을 알기 쉽게 전합니다. ◇첨단산업 생산세액공제법 본회의 통과 황정아 더불어민주당 의원이 대표 발의한 첨단산업 생산세액공제법 취지를 반영한 조세...",
+      "keywords": [
+        "첨단산업",
+        "생산세액공제법",
+        "의정",
+        "브리프"
+      ],
+      "interview_insight": "'[의정 브리프] 첨단산업 생산세액공제...' 환경에서는 vLLM PagedAttention 메모리 최적화와 FP8/INT4 양자화를 통해 GPU 서빙 비용을 절감하고 Throughput을 극대화하는 엔지니어링이 핵심입니다.",
+      "target_role": "MLOps / AI 서빙 엔지니어",
+      "raw_snippet": "국회에서는 매주 새로운 법안과 정책 제안이 나옵니다. 의원실마다 다양한 목소리와 아이디어를 내놓지만, 하나하나 살펴보기는 쉽지 않습니다. '의정 브리프'는 한 주간 의원실에서 나온 주요 자료를 모아 정책과 입법 소식을 알기 쉽게 전합니다. ◇첨단산업 생산세액공제법 본회의 통과 황정아 더불어민주당 의원이 대표 발의한 첨단산업 생산세액공제법 취지를 반영한 조세특례제한법 개정안이 국회 본회의를 통과했다. 개정안은 반도체·인공지능(AI)·이차전지·전기"
+    },
+    {
       "title": "한국정보과학진흥협회, 어르신 8554명 디지털 교육…AI 활용교육 확대",
       "link": "https://www.etnews.com/20261204000336",
       "source": "전자신문 (정책·사회)",
@@ -1235,6 +1252,23 @@
       "interview_insight": "'AI 메모리가 끌어올린 수출 1조달러...' 환경에서는 vLLM PagedAttention 메모리 최적화와 FP8/INT4 양자화를 통해 GPU 서빙 비용을 절감하고 Throughput을 극대화하는 엔지니어링이 핵심입니다.",
       "target_role": "MLOps / AI 서빙 엔지니어",
       "raw_snippet": "인공지능(AI) 메모리 수요를 등에 업고 사상 처음 연간 수출 1조달러를 넘어선 뒤 맞은 첫 무역의 날, 정부가 '제품을 잘 파는 나라'를 넘어 '세계와 함께 성장하는 나라'로 무역 전략을 바꾸겠다고 밝혔다. 반도체에 쏠린 수출 구조를 다변화하고, 수출 성과가 지역과 중소기업, 일자리로 퍼지도록 하겠다는 구상이다. 산업통상부와 한국무역협회(KITA)는 4일 서울 삼성동 코엑스에서 '제63회 무역의 날' 기념식을 열고 수출 1조달러 시대의 新무역"
+    },
+    {
+      "title": "판교에서 세계로…경기도, AI 기업 30곳 해외 5개국 진출 기반 마련",
+      "link": "https://www.etnews.com/20261203000504",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 20:44:15 +0900",
+      "category": "AI/머신러닝",
+      "summary": "경기 인공지능(AI) 클러스터 멤버십 기업 6곳이 올해 총 242억원 이상 투자를 유치했다. 경기도는 지난 2일 판교글로벌비즈센터에서 '경기 AI 클러스터 커넥트 데이'를 열고 이 같은 첫 운영 성과를 공유했다고 3일 밝혔다. 올해 클러스터 지원 프로그램에 참여한 기업 가운데 30개사는 해외 5개국 시장 진출 기반을 마련했다. 인재 양성 분야에서는 청년 8...",
+      "keywords": [
+        "AI",
+        "기업",
+        "클러스터",
+        "해외"
+      ],
+      "interview_insight": "'판교에서 세계로…경기도, AI 기업 ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "경기 인공지능(AI) 클러스터 멤버십 기업 6곳이 올해 총 242억원 이상 투자를 유치했다. 경기도는 지난 2일 판교글로벌비즈센터에서 '경기 AI 클러스터 커넥트 데이'를 열고 이 같은 첫 운영 성과를 공유했다고 3일 밝혔다. 올해 클러스터 지원 프로그램에 참여한 기업 가운데 30개사는 해외 5개국 시장 진출 기반을 마련했다. 인재 양성 분야에서는 청년 88명이 AI 실무교육을 수료했으며, 도는 수료생의 취업과 인턴십 연계를 지원하고 있다. 경"
     },
     {
       "title": "[2027 사이버대 특집]서울디지털대, AI 실무·융합 교육 강화…12월 1일부터 신·편입생 모집",
@@ -1322,72 +1356,72 @@
       "raw_snippet": "농촌진흥청이 농업데이터의 공유·활용을 위한 국가표준 개발에 속도를 낸다. 인공지능(AI)과 정보통신기술(ICT) 기반 농업 서비스가 확산하면서 데이터 활용 기반을 정비하고 국내 스마트농업 기술의 국제표준 경쟁력을 확보하기 위해서다. 농진청은 지난 2일 전북 익산에서 제1차 데이터기반농식품시스템 전문위원회를 열고 산·학·연 전문가 14명을 위촉했다고 3일 밝혔다. 지난 9월 신설한 전문위원회는 농업데이터 관련 한국산업표준(KS)의 제·개정과 폐지"
     },
     {
-      "title": "'워라밸+4.5' 참여기업 347곳, 목표 1.6배 달성…AI로 시간 줄이고 성과 높였다",
-      "link": "https://www.etnews.com/20261203000342",
-      "source": "전자신문 (정책·사회)",
-      "published": "Thu, 3 Dec 2026 14:58:01 +0900",
+      "title": "AI주 매도에 나스닥 2.4% 하락… 엔비디아 8% 주르륵",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002686",
+      "source": "IT조선",
+      "published": "2026-12-05 08:47:54",
       "category": "AI/머신러닝",
-      "summary": "임금 감소 없이 노동시간을 줄인 기업을 지원하는 정부의 '워라밸+4.5 프로젝트' 참여기업이 올해 347곳으로 당초 목표(220곳)의 약 1.6배에 달했다. 인공지능(AI) 등으로 일하는 방식을 바꾼 우수기업들은 노동시간을 줄이고도 매출·생산성 개선 효과를 거둔 것으로 나타났다. 고용노동부는 서울 종로구 HJ비즈니스센터에서 실노동시간 단축 로드맵 이행점검단...",
+      "summary": "엔비디아의 분기보고서 제출이 늦어질 수 있다는 보도에 오픈AI의 매출 성장 둔화 우려까지 겹치면서 뉴욕증시가 일제히 하락했다. 반도체주에 매도세가 집중되면서 필라델피아 반도체지수는 6% 넘게 떨어졌다.4일(현지 시각) 뉴욕증시에서 나스닥종합지수는 전 거래일보다 586.24포인트(2.4%) 내린 2만4186.78에 거래를 마쳤다. 나스닥100지수는 715.6...",
       "keywords": [
-        "워라밸",
-        "목표",
-        "노동시간을",
-        "프로젝트"
+        "분기보고서",
+        "내린",
+        "거래를",
+        "마쳤다"
       ],
-      "interview_insight": "''워라밸+4.5' 참여기업 347곳,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "임금 감소 없이 노동시간을 줄인 기업을 지원하는 정부의 '워라밸+4.5 프로젝트' 참여기업이 올해 347곳으로 당초 목표(220곳)의 약 1.6배에 달했다. 인공지능(AI) 등으로 일하는 방식을 바꾼 우수기업들은 노동시간을 줄이고도 매출·생산성 개선 효과를 거둔 것으로 나타났다. 고용노동부는 서울 종로구 HJ비즈니스센터에서 실노동시간 단축 로드맵 이행점검단과 함께 '워라밸+4.5 프로젝트 등 실노동시간 단축 로드맵 성과공유회'를 개최했다고 3일"
+      "interview_insight": "'AI주 매도에 나스닥 2.4% 하락…...' 환경에서는 vLLM PagedAttention 메모리 최적화와 FP8/INT4 양자화를 통해 GPU 서빙 비용을 절감하고 Throughput을 극대화하는 엔지니어링이 핵심입니다.",
+      "target_role": "MLOps / AI 서빙 엔지니어",
+      "raw_snippet": "엔비디아의 분기보고서 제출이 늦어질 수 있다는 보도에 오픈AI의 매출 성장 둔화 우려까지 겹치면서 뉴욕증시가 일제히 하락했다. 반도체주에 매도세가 집중되면서 필라델피아 반도체지수는 6% 넘게 떨어졌다.4일(현지 시각) 뉴욕증시에서 나스닥종합지수는 전 거래일보다 586.24포인트(2.4%) 내린 2만4186.78에 거래를 마쳤다. 나스닥100지수는 715.61포인트(2.6%) 내린 2만6895.39를 기록했다.엔비디아는 7.8% 떨어진 138.81달러에 거래를 마쳤다. 미국 매체 세마포르는 엔비디아가 전날 밤늦게까지 분기보고서 작성을"
     },
     {
-      "title": "공장에 AI 심는 '현장 주치의(K-FDE)' 2만명 키운다…2030년까지 1만명 배치",
-      "link": "https://www.etnews.com/20261203000215",
-      "source": "전자신문 (정책·사회)",
-      "published": "Thu, 3 Dec 2026 14:30:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "정부가 제조현장에 직접 들어가 인공지능(AI) 도입과 설비 적용, 운영까지 책임지는 '현장 주치의(K-FDE)'를 2030년까지 2만명 양성하고 1만명 이상을 공장에 배치한다. 제조기업 10곳 중 8곳 이상이 인력난으로 AI를 도입하지 못하는 동시에 청년 고용률은 30개월 연속 하락하는 산업·고용 엇박자를 풀기 위해서다. 김정관 산업통상부 장관은 3일 서울...",
+      "title": "AI로 해킹도 일상화…획일적 보안 규제, 오히려 약점 될 수도",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002683",
+      "source": "IT조선",
+      "published": "2026-12-05 06:35:27",
+      "category": "보안/침해사고",
+      "summary": "“기업마다 업종과 경영 전략이 다른 만큼 보안 방어체계도 달라야 합니다. 정부가 제시하는 매뉴얼이나 점검표로 기업의 방어체계가 동질화되면 한 기업의 약점이 다른 기업의 약점이 될 수도 있습니다.”이상직 인터넷법제도포럼 회장은 4일 서울 강남구 섬유센터에서 열린 ‘2026 사이버보안 정책 포럼 워크숍’ 패널토론에서 이같이 말했다. 이 회장은 “인공지능(AI)...",
       "keywords": [
-        "공장에",
+        "기업의",
+        "보안",
+        "수도",
+        "다른"
+      ],
+      "interview_insight": "'AI로 해킹도 일상화…획일적 보안 규...' 취약점 대응에서는 SBOM(소프트웨어 자재명세서) 기반 취약점 전수 스캔과 mTLS 기반 제로트러스트 심층 방어가 최우선 방어선입니다.",
+      "target_role": "보안 엔지니어 / 인프라 담당자",
+      "raw_snippet": "“기업마다 업종과 경영 전략이 다른 만큼 보안 방어체계도 달라야 합니다. 정부가 제시하는 매뉴얼이나 점검표로 기업의 방어체계가 동질화되면 한 기업의 약점이 다른 기업의 약점이 될 수도 있습니다.”이상직 인터넷법제도포럼 회장은 4일 서울 강남구 섬유센터에서 열린 ‘2026 사이버보안 정책 포럼 워크숍’ 패널토론에서 이같이 말했다. 이 회장은 “인공지능(AI) 기술 발전으로 사이버 공격의 속도와 범위, 수법이 크게 달라지고 있지만, 기존 법·제도를 보완하고 기업의 보안 의무와 처벌을 강화하는 방식이 여전히 유효한지는 의문”이라고 지적했"
+    },
+    {
+      "title": "[주간코인시황] 비트코인, 7천만원 붕괴… 보안 위협 충격",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002666",
+      "source": "IT조선",
+      "published": "2026-12-05 06:20:00",
+      "category": "AI/머신러닝",
+      "summary": "인공지능(AI)이 비트코인 암호체계를 무력화할 수 있다는 관측이 확산되면서 이번 주 가상자산 시장이 크게 흔들렸다. 실제 위협이 확인되지 않은 상황에서도 매도세가 이어졌고 미국 기준금리 인상 우려와 비트코인 현물 상장지수펀드(ETF)의 자금 이탈까지 겹쳤다.5일 가상자산거래소 업비트에 따르면 비트코인은 전날 오후 4시 기준 6980만원선에서 거래되며 700...",
+      "keywords": [
+        "비트코인",
+        "가상자산",
+        "같은",
+        "주간코인시황"
+      ],
+      "interview_insight": "'[주간코인시황] 비트코인, 7천만원 ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "인공지능(AI)이 비트코인 암호체계를 무력화할 수 있다는 관측이 확산되면서 이번 주 가상자산 시장이 크게 흔들렸다. 실제 위협이 확인되지 않은 상황에서도 매도세가 이어졌고 미국 기준금리 인상 우려와 비트코인 현물 상장지수펀드(ETF)의 자금 이탈까지 겹쳤다.5일 가상자산거래소 업비트에 따르면 비트코인은 전날 오후 4시 기준 6980만원선에서 거래되며 7000만원선 아래로 내려갔다. 이는 지난주 같은 시간 대비 약 14.2% 하락한 수준이다.주요 알트코인도 일제히 하락했다. 같은 시각 스테이블코인 USDT와 USDC를 제외한 가상자산"
+    },
+    {
+      "title": "데이터 전송 넘어 AI 연산까지…진화하는 통신망",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002496",
+      "source": "IT조선",
+      "published": "2026-12-05 06:00:00",
+      "category": "AI/머신러닝",
+      "summary": "이동통신망의 역할이 데이터 전송에서 인공지능(AI) 연산으로 확대되고 있다. 해외에서는 통신망이 로봇의 AI 연산을 분담해 응답 속도를 높이는 기술 실증에 성공했다. 국내 통신사들도 기존 기지국과 통신국사를 AI 컴퓨팅 거점으로 활용하기 위한 기술 개발과 인프라 구축을 추진하고 있다.5일 통신업계에 따르면 국내외 통신사들은 기존 통신시설에 그래픽처리장치(G...",
+      "keywords": [
         "AI",
-        "현장",
-        "주치의"
+        "있다",
+        "기존",
+        "데이터"
       ],
-      "interview_insight": "'공장에 AI 심는 '현장 주치의(K-...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "정부가 제조현장에 직접 들어가 인공지능(AI) 도입과 설비 적용, 운영까지 책임지는 '현장 주치의(K-FDE)'를 2030년까지 2만명 양성하고 1만명 이상을 공장에 배치한다. 제조기업 10곳 중 8곳 이상이 인력난으로 AI를 도입하지 못하는 동시에 청년 고용률은 30개월 연속 하락하는 산업·고용 엇박자를 풀기 위해서다. 김정관 산업통상부 장관은 3일 서울 대한상의에서 '제4차 산업디지털전환 및 인공지능활용위원회'를 주재하고 이런 내용을 골자로"
-    },
-    {
-      "title": "코트라, '대한민국 인적자원개발 대상' 공공부문 종합대상 수상",
-      "link": "https://www.etnews.com/20261203000282",
-      "source": "전자신문 (정책·사회)",
-      "published": "Thu, 3 Dec 2026 14:06:11 +0900",
-      "category": "AI/머신러닝",
-      "summary": "대한무역투자진흥공사(KOTRA·코트라)가 인공지능(AI) 역량을 갖춘 '1지역+1산업 전문가' 양성 교육과 청년 직원이 경영진의 멘토로 나선 '역멘토링'으로 '대한민국 인적자원개발 대상'을 수상했다. 코트라는 서울 송파구 한국광고문화회관에서 열린 '2026 대한민국 인적자원개발 대상' 시상식에서 공공부문 종합대상을 수상했다고 3일 밝혔다. 인재 양성과 임직...",
-      "keywords": [
-        "대한민국",
-        "인적자원개발",
-        "대상",
-        "코트라"
-      ],
-      "interview_insight": "'코트라, '대한민국 인적자원개발 대상...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "대한무역투자진흥공사(KOTRA·코트라)가 인공지능(AI) 역량을 갖춘 '1지역+1산업 전문가' 양성 교육과 청년 직원이 경영진의 멘토로 나선 '역멘토링'으로 '대한민국 인적자원개발 대상'을 수상했다. 코트라는 서울 송파구 한국광고문화회관에서 열린 '2026 대한민국 인적자원개발 대상' 시상식에서 공공부문 종합대상을 수상했다고 3일 밝혔다. 인재 양성과 임직원 간 수평적 소통을 위한 노력을 인정받은 것이다. 1995년 제정돼 올해로 31회째를 맞"
-    },
-    {
-      "title": "손으로 끼우던 볼트, 이제 AI 로봇이…창원산단 DX→AX 전환 시동",
-      "link": "https://www.etnews.com/20261202000533",
-      "source": "전자신문 (정책·사회)",
-      "published": "Thu, 3 Dec 2026 14:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "창원국가산업단지가 제조 디지털 전환(DX)으로 쌓은 공정 데이터를 발판 삼아 인공지능 전환(AX)에 속도를 내고 있다. 작업자 숙련에만 기대던 중견 부품사가 데이터 기반 AI 로봇 라인을 깔고 자율 제조까지 내다보는데까지 나아갔다. DX에서 AX로 이어지는 단계별 전환 모델이 나오고 있는 셈이다. 2일 기계·방산 공장이 모여 있는 창원산단. 이곳에 1983...",
-      "keywords": [
-        "전환",
-        "AI",
-        "창원산단",
-        "DX"
-      ],
-      "interview_insight": "'손으로 끼우던 볼트, 이제 AI 로봇...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
-      "target_role": "시스템 엔지니어 / IT 기획",
-      "raw_snippet": "창원국가산업단지가 제조 디지털 전환(DX)으로 쌓은 공정 데이터를 발판 삼아 인공지능 전환(AX)에 속도를 내고 있다. 작업자 숙련에만 기대던 중견 부품사가 데이터 기반 AI 로봇 라인을 깔고 자율 제조까지 내다보는데까지 나아갔다. DX에서 AX로 이어지는 단계별 전환 모델이 나오고 있는 셈이다. 2일 기계·방산 공장이 모여 있는 창원산단. 이곳에 1983년 자리 잡은 자동차 부품사 삼송은 국내 안전벨트 생산량의 60%가량을 담당하는 핵심 부품"
+      "interview_insight": "'데이터 전송 넘어 AI 연산까지…진화...' 환경에서는 vLLM PagedAttention 메모리 최적화와 FP8/INT4 양자화를 통해 GPU 서빙 비용을 절감하고 Throughput을 극대화하는 엔지니어링이 핵심입니다.",
+      "target_role": "MLOps / AI 서빙 엔지니어",
+      "raw_snippet": "이동통신망의 역할이 데이터 전송에서 인공지능(AI) 연산으로 확대되고 있다. 해외에서는 통신망이 로봇의 AI 연산을 분담해 응답 속도를 높이는 기술 실증에 성공했다. 국내 통신사들도 기존 기지국과 통신국사를 AI 컴퓨팅 거점으로 활용하기 위한 기술 개발과 인프라 구축을 추진하고 있다.5일 통신업계에 따르면 국내외 통신사들은 기존 통신시설에 그래픽처리장치(GPU) 등 AI 연산 장비를 설치해 이용 현장과 가까운 곳에서 AI 연산을 처리하는 기술을 개발하고 있다.기존 이동통신 기지국은 스마트폰과 로봇 등 단말기가 주고받는 데이터를 전달"
     },
     {
       "title": "산업은행, 퇴직연금·뱅킹 시스템 해킹 정황",
@@ -1711,244 +1745,6 @@
       "interview_insight": "'Eficar Automates Veh...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
       "raw_snippet": "Eficar is driving the automation of accident vehicle inspection and insurance claims adjustment through EFICLENS, a solution that photographs moving vehicles as they pass without stopping, detects damaged areas and replacement parts, and automatically generates preliminary repair estimates.Company N"
-    },
-    {
-      "title": "[비트코인 폭락] 가상자산 개발진, 양자컴 대응책 고심",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002623",
-      "source": "IT조선",
-      "published": "2026-12-04 13:49:36",
-      "category": "IT 트렌드",
-      "summary": "인공지능(AI)과 양자컴퓨터의 암호 해독 위협에 비트코인 핵심 개발진이 대응에 나섰다. 내년 1월 말까지 기존 암호체계의 취약성을 보완할 기술 개선안을 마련한다는 계획이다.3일(현지시각) 가상자산 전문매체 코인데스크에 따르면 맷 코랄로 등 비트코인 코어 개발자들은 양자내성 전자서명 기술 도입을 최우선 과제로 삼겠다고 밝혔다. 양자내성 전자서명은 양자컴퓨터의...",
-      "keywords": [
-        "비트코인",
-        "양자내성",
-        "가상자산",
-        "양자컴퓨터의"
-      ],
-      "interview_insight": "'[비트코인 폭락] 가상자산 개발진, ...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
-      "target_role": "시스템 엔지니어 / IT 기획",
-      "raw_snippet": "인공지능(AI)과 양자컴퓨터의 암호 해독 위협에 비트코인 핵심 개발진이 대응에 나섰다. 내년 1월 말까지 기존 암호체계의 취약성을 보완할 기술 개선안을 마련한다는 계획이다.3일(현지시각) 가상자산 전문매체 코인데스크에 따르면 맷 코랄로 등 비트코인 코어 개발자들은 양자내성 전자서명 기술 도입을 최우선 과제로 삼겠다고 밝혔다. 양자내성 전자서명은 양자컴퓨터의 공격에도 안전하게 거래의 진위를 확인할 수 있도록 설계된 기술이다.개발진은 소셜미디어 엑스(X)를 통해 “관련 작업은 이미 상당 기간 진행돼 왔다”며 “양자내성 전자서명에 관한"
-    },
-    {
-      "title": "OpenRhapsody Shifts from Personal AI to Team AI, Presenting a New Standard for Teamwork with “Multiplayer AI” [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002333",
-      "source": "IT조선",
-      "published": "2026-12-04 13:40:00",
-      "category": "AI/머신러닝",
-      "summary": "OpenRhapsody is developing “Bottari,” a multiplayer AI workspace where multiple team members join a single AI session together to share conversations, decisions, and documents, carrying them forward a...",
-      "keywords": [
-        "AI",
-        "OpenRhapsody",
-        "to",
-        "for"
-      ],
-      "interview_insight": "'OpenRhapsody Shifts ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "OpenRhapsody is developing “Bottari,” a multiplayer AI workspace where multiple team members join a single AI session together to share conversations, decisions, and documents, carrying them forward as context for subsequent tasks.Company Name: OpenRhapsodyCEO: Aaron KimYear of Establishment: 2022In"
-    },
-    {
-      "title": "[비트코인 폭락] 증시도 여파… 글로벌 가상자산株 줄줄이 급락",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002626",
-      "source": "IT조선",
-      "published": "2026-12-04 13:39:01",
-      "category": "AI/머신러닝",
-      "summary": "비트코인 가격이 2년여 만에 최저 수준으로 떨어지면서 스트래티지와 코인베이스, 비트마인 글로벌 이머전 테크놀로지스, 서클 인터넷 그룹 등 가상자산 관련주가 줄줄이 급락했다. 인공지능(AI)과 양자컴퓨팅 기술 발전이 가상자산의 기반 암호체계를 위협할 수 있다는 우려가 투자심리를 위축시켰다. 이에 가상자산 관련주를 대거 사들인 서학개미의 투자 손실 우려가 커지...",
-      "keywords": [
-        "가상자산",
-        "비트코인",
-        "글로벌",
-        "줄줄이"
-      ],
-      "interview_insight": "'[비트코인 폭락] 증시도 여파… 글로...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "비트코인 가격이 2년여 만에 최저 수준으로 떨어지면서 스트래티지와 코인베이스, 비트마인 글로벌 이머전 테크놀로지스, 서클 인터넷 그룹 등 가상자산 관련주가 줄줄이 급락했다. 인공지능(AI)과 양자컴퓨팅 기술 발전이 가상자산의 기반 암호체계를 위협할 수 있다는 우려가 투자심리를 위축시켰다. 이에 가상자산 관련주를 대거 사들인 서학개미의 투자 손실 우려가 커지고 있다.4일 야후파이낸스 등에 따르면 3일(현지시각) 세계 최대 비트코인 보유 기업 스트래티지는 전날 대비 15.5% 하락한 70.96달러에 거래를 마쳤다. 미국 가상자산 거래소"
-    },
-    {
-      "title": "[비트코인 폭락] 5만弗도 무너지나, 코인 투심 급랭… 일부 저가매수도",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002625",
-      "source": "IT조선",
-      "published": "2026-12-04 13:35:37",
-      "category": "AI/머신러닝",
-      "summary": "미국의 양자컴퓨터·인공지능(AI)발 보안 우려가 금리 부담으로 약세를 이어가던 비트코인 시장에 악재로 작용하며 가격을 끌어내렸다. 다만 현물 상장지수펀드(ETF) 자금 유입이 재개되는 등 투자자들의 가상자산 시장 이탈을 단정하기는 어렵다는 분석이 나온다.3일(현지시각) 미국 가상화폐거래소 코인베이스에 따르면 이날 미 동부시간 기준 오전 7시55분 비트코인 ...",
-      "keywords": [
-        "비트코인",
-        "금리",
-        "하락한",
-        "폭락"
-      ],
-      "interview_insight": "'[비트코인 폭락] 5만弗도 무너지나,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "미국의 양자컴퓨터·인공지능(AI)발 보안 우려가 금리 부담으로 약세를 이어가던 비트코인 시장에 악재로 작용하며 가격을 끌어내렸다. 다만 현물 상장지수펀드(ETF) 자금 유입이 재개되는 등 투자자들의 가상자산 시장 이탈을 단정하기는 어렵다는 분석이 나온다.3일(현지시각) 미국 가상화폐거래소 코인베이스에 따르면 이날 미 동부시간 기준 오전 7시55분 비트코인 1개 가격은 24시간 전보다 14.94% 하락한 5만730.05달러에 거래됐다. 비트코인 가격이 5만달러 아래로 하락한 것은 2024년 8월 이후 2년여 만이다.이번 하락은 금리"
-    },
-    {
-      "title": "InBic Adds AI to Existing Surveillance Cameras for Real-Time Monitoring in Low-Light and Adverse Weather [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002339",
-      "source": "IT조선",
-      "published": "2026-12-04 13:30:00",
-      "category": "AI/머신러닝",
-      "summary": "InBic is developing a system that analyzes field conditions and enables integrated monitoring based on digital twins through “NOX AI,” which applies AI video enhancement and object detection and track...",
-      "keywords": [
-        "AI",
-        "and",
-        "InBic",
-        "Adds"
-      ],
-      "interview_insight": "'InBic Adds AI to Exi...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "InBic is developing a system that analyzes field conditions and enables integrated monitoring based on digital twins through “NOX AI,” which applies AI video enhancement and object detection and tracking technologies without replacing existing surveillance cameras.Company Name: InBicCEO: Hyochul JiY"
-    },
-    {
-      "title": "Warp Space Leads the AI Character Consumption and Creation Ecosystem Based on “CAVEDUCK” [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002337",
-      "source": "IT조선",
-      "published": "2026-12-04 13:00:00",
-      "category": "AI/머신러닝",
-      "summary": "With advances in AI technology, the character market is undergoing rapid shifts as users directly create and exchange AI characters and fictional universes. Amid these trends, Warp Space supports the ...",
-      "keywords": [
-        "AI",
-        "and",
-        "the",
-        "character"
-      ],
-      "interview_insight": "'Warp Space Leads the...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "With advances in AI technology, the character market is undergoing rapid shifts as users directly create and exchange AI characters and fictional universes. Amid these trends, Warp Space supports the consumption and creation of character content through “CAVEDUCK,” a generative AI-powered character"
-    },
-    {
-      "title": "5G Networks Go Live, but Services Remain Experimental and Business Models Elusive",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002609",
-      "source": "IT조선",
-      "published": "2026-12-04 12:10:00",
-      "category": "AI/머신러닝",
-      "summary": "South Korea’s three major mobile carriers have established nationwide standalone (SA) 5G networks more than seven years after the commercial launch of 5G. Yet new services that take advantage of the t...",
-      "keywords": [
-        "5G",
-        "of",
-        "SA",
-        "years"
-      ],
-      "interview_insight": "'5G Networks Go Live,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "South Korea’s three major mobile carriers have established nationwide standalone (SA) 5G networks more than seven years after the commercial launch of 5G. Yet new services that take advantage of the technology remain difficult to find.KT, which introduced SA five years ahead of its competitors, has"
-    },
-    {
-      "title": "Chey Yoon-jung joins SK's top council as chairman's succession plan takes shape",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002618",
-      "source": "IT조선",
-      "published": "2026-12-04 12:00:00",
-      "category": "IT 트렌드",
-      "summary": "The \"succession plan\" previously mentioned by SK Group Chairman Chey Tae-won is taking shape through the rising profile of his eldest daughter, Chey Yoon-jung, vice president and head of the strategy ...",
-      "keywords": [
-        "Chey",
-        "SK",
-        "Yoon",
-        "jung"
-      ],
-      "interview_insight": "'Chey Yoon-jung joins...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
-      "target_role": "시스템 엔지니어 / IT 기획",
-      "raw_snippet": "The \"succession plan\" previously mentioned by SK Group Chairman Chey Tae-won is taking shape through the rising profile of his eldest daughter, Chey Yoon-jung, vice president and head of the strategy and AI transformation (AX) division at SK Biopharmaceuticals.Chey has expanded her management reach"
-    },
-    {
-      "title": "OnTheFly AI Verifies Web3 AI Agents from Response to Execution Outcomes [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002334",
-      "source": "IT조선",
-      "published": "2026-12-04 12:00:00",
-      "category": "AI/머신러닝",
-      "summary": "OnTheFly AI manages the reliability of AI agents through “Trustful AI Agent,” a service that evaluates, verifies, and audits LLM agent responses, tool use, and on-chain execution outcomes in Web3 envi...",
-      "keywords": [
-        "AI",
-        "OnTheFly",
-        "Web3",
-        "of"
-      ],
-      "interview_insight": "'OnTheFly AI Verifies...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
-      "target_role": "AI 엔지니어 / 백엔드 개발자",
-      "raw_snippet": "OnTheFly AI manages the reliability of AI agents through “Trustful AI Agent,” a service that evaluates, verifies, and audits LLM agent responses, tool use, and on-chain execution outcomes in Web3 environments.Company Name: OnTheFly AICEO: Geunwoo KimYear of Establishment: 2024Investment Stage: Pre-S"
-    },
-    {
-      "title": "10k1M.ai Automates Video Production from Planning to Editing with a Single Corporate Document Upload [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002341",
-      "source": "IT조선",
-      "published": "2026-12-04 11:40:00",
-      "category": "AI/머신러닝",
-      "summary": "10k1M.ai helps business departments without specialized production staff produce videos repeatedly through “gemgem.Pro,” a solution where AI analyzes documents, images, and video assets held by an ent...",
-      "keywords": [
-        "10k1M",
-        "ai",
-        "to",
-        "AI"
-      ],
-      "interview_insight": "'10k1M.ai Automates V...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "10k1M.ai helps business departments without specialized production staff produce videos repeatedly through “gemgem.Pro,” a solution where AI analyzes documents, images, and video assets held by an enterprise to create finished videos.Company Name: 10k1M.aiCEO: Yuseok KimYear of Establishment: 2022In"
-    },
-    {
-      "title": "PIASPACE Supports Safety at Industrial Sites and Living Spaces with AI… “Growing into a Global AI Video Analytics Enterprise” [Seoul AI Hub 2027]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002575",
-      "source": "IT조선",
-      "published": "2026-12-04 11:20:00",
-      "category": "AI/머신러닝",
-      "summary": "PIASPACE supports safety and monitoring operations at public facilities and industrial sites through “MACS,” a VLM-based AI video analytics solution that comprehensively analyzes not only objects in v...",
-      "keywords": [
-        "and",
-        "AI",
-        "PIASPACE",
-        "at"
-      ],
-      "interview_insight": "'PIASPACE Supports Sa...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "PIASPACE supports safety and monitoring operations at public facilities and industrial sites through “MACS,” a VLM-based AI video analytics solution that comprehensively analyzes not only objects in video feeds, but also human behaviors, surrounding situations, and spatial context.Company Name: PIAS"
-    },
-    {
-      "title": "문자 OTP 인증 사라질까…FIDO, 대체 기술 표준화 추진",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002598",
-      "source": "IT조선",
-      "published": "2026-12-04 11:08:29",
-      "category": "인프라/DevOps",
-      "summary": "FIDO 얼라이언스가 피싱과 문자 가로채기에 취약한 현행 문자메시지(SMS) 기반 일회용 비밀번호(OTP) 인증을 대체할 기술 표준 개발에 나선다. 이용자의 실제 전화번호를 온라인 서비스에 제공하지 않고도 이동통신사의 가입자 검증 인프라를 활용해 전화번호 보유 여부를 확인하는 방식이다.FIDO 얼라이언스는 ‘전화번호 보유 검증(PNPV·Phone Numbe...",
-      "keywords": [
-        "기술",
-        "FIDO",
-        "문자",
-        "OTP"
-      ],
-      "interview_insight": "'문자 OTP 인증 사라질까…FIDO,...'와 같은 대규모 트래픽 분산 환경에서는 분산 트레이싱(OpenTelemetry)과 Kafka 완충 큐를 통해 병목 구간을 빠르게 격리하는 설계가 필수적입니다.",
-      "target_role": "인프라 / SRE 엔지니어",
-      "raw_snippet": "FIDO 얼라이언스가 피싱과 문자 가로채기에 취약한 현행 문자메시지(SMS) 기반 일회용 비밀번호(OTP) 인증을 대체할 기술 표준 개발에 나선다. 이용자의 실제 전화번호를 온라인 서비스에 제공하지 않고도 이동통신사의 가입자 검증 인프라를 활용해 전화번호 보유 여부를 확인하는 방식이다.FIDO 얼라이언스는 ‘전화번호 보유 검증(PNPV·Phone Number Possession Verification)’ 기술 표준화를 위한 전담 조직을 FIDO2 기술 워킹그룹 산하에 신설했다고 4일 밝혔다. 구글이 안드로이드에 도입한 암호화 전화번"
-    },
-    {
-      "title": "와이즈넛, 철강 공정 AI 에이전트 실증…질의 분류 정확도 97.1%",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002599",
-      "source": "IT조선",
-      "published": "2026-12-04 11:01:39",
-      "category": "AI/머신러닝",
-      "summary": "와이즈넛이 철강 공장 숙련자의 노하우와 설비 데이터를 기반으로 작업 방법을 안내하는 인공지능(AI) 에이전트를 개발했다. 동국제강 철강 공장에서 현장 실증을 진행했으며 국가 공인시험에서 질의 분류 정확도 97.1%를 기록했다.와이즈넛(대표 강용성)은 산업통상부와 한국산업기술기획평가원(KEIT)이 지원하는 ‘철강산업 제조공정 최적화를 위한 LLM 및 디지털트...",
-      "keywords": [
-        "철강",
-        "와이즈넛",
-        "AI",
-        "실증"
-      ],
-      "interview_insight": "'와이즈넛, 철강 공정 AI 에이전트 ...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
-      "target_role": "AI 엔지니어 / 백엔드 개발자",
-      "raw_snippet": "와이즈넛이 철강 공장 숙련자의 노하우와 설비 데이터를 기반으로 작업 방법을 안내하는 인공지능(AI) 에이전트를 개발했다. 동국제강 철강 공장에서 현장 실증을 진행했으며 국가 공인시험에서 질의 분류 정확도 97.1%를 기록했다.와이즈넛(대표 강용성)은 산업통상부와 한국산업기술기획평가원(KEIT)이 지원하는 ‘철강산업 제조공정 최적화를 위한 LLM 및 디지털트윈 융합 시스템 개발 및 실증’ 과제의 최종 연차 연구에서 이 같은 성과를 거뒀다고 4일 밝혔다.와이즈넛은 멀티모달 대규모언어모델(LLM) 기반 공정지원 기술을 개발했다. 작업자가"
-    },
-    {
-      "title": "실시간 대화는 짧게, 긴 녹음은 문맥 살려… 카카오, 음성 AI 모델 2종 공개",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002604",
-      "source": "IT조선",
-      "published": "2026-12-04 11:00:13",
-      "category": "AI/머신러닝",
-      "summary": "카카오가 실시간 대화와 긴 녹음 파일을 처리할 수 있는 오디오 인코더 2종을 4일 인공지능(AI) 모델 공유 플랫폼 허깅페이스에 공개했다. 오디오 인코더는 사람이 한 말과 소리의 특징을 추출해 언어모델에 전달한다. 이번에 공개한 모델은 용도에 따라 한 번에 처리하는 음성 구간의 길이를 바꿀 수 있다.‘카나나-2 오디오 인코더’는 매개변수 약 6억개의 ‘미디...",
-      "keywords": [
-        "오디오",
-        "실시간",
-        "음성",
-        "AI"
-      ],
-      "interview_insight": "'실시간 대화는 짧게, 긴 녹음은 문맥...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
-      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "카카오가 실시간 대화와 긴 녹음 파일을 처리할 수 있는 오디오 인코더 2종을 4일 인공지능(AI) 모델 공유 플랫폼 허깅페이스에 공개했다. 오디오 인코더는 사람이 한 말과 소리의 특징을 추출해 언어모델에 전달한다. 이번에 공개한 모델은 용도에 따라 한 번에 처리하는 음성 구간의 길이를 바꿀 수 있다.‘카나나-2 오디오 인코더’는 매개변수 약 6억개의 ‘미디엄 플러스’와 약 1억2000만개의 ‘타이니’ 두 종류다. 카카오는 자체 언어모델 ‘카나나-2’를 기반으로 두 인코더를 개발했다. 외부 오디오 인코더의 구조나 사전 학습 가중치는"
     },
     {
       "title": "“한국 사진가 8인이 그린 창작의 세계” 후지필름 코리아, GFX 특별전 '가면의 섬' 개막",
@@ -4501,6 +4297,40 @@
       "raw_snippet": "Dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and specialized resources in Kubernetes. In the v1.36 release, DRA continues to mature, bringing a wave of feature graduations, critical usability improvements, and new capabilities t"
     },
     {
+      "title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+      "link": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "source": "The Hacker News",
+      "published": "Sat, 05 Dec 2026 11:21:09 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management...",
+      "keywords": [
+        "and",
+        "Management",
+        "CISA",
+        "PingIDM"
+      ],
+      "interview_insight": "'CISA Warns of 3 Crit...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities (KEV) catalog, giving federal agencies time till December 7,"
+    },
+    {
+      "title": "Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin",
+      "link": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+      "source": "The Hacker News",
+      "published": "Fri, 04 Dec 2026 21:46:11 +0530",
+      "category": "보안/침해사고",
+      "summary": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities sinc...",
+      "keywords": [
+        "EAGERBEE",
+        "and",
+        "plugin",
+        "called"
+      ],
+      "interview_insight": "'Hackers Target Russi...' 보안 전략에서는 침입 탐지(IDS/IPS) 로그의 실시간 SIEM 상관분석과 사고 발생 시 침해 호스트의 네트워크 자동 격리(SOAR)가 핵심입니다.",
+      "target_role": "보안 관제 / 엔지니어",
+      "raw_snippet": "Cybersecurity researchers have discovered a previously undocumented plugin associated with a backdoor called EAGERBEE that has been put to use in attacks targeting Russian and Belarusian entities since 2024. The plugin, called HiveMind, supports more than 50 commands, according to a detailed technic"
+    },
+    {
       "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
       "link": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
       "source": "The Hacker News",
@@ -5317,38 +5147,72 @@
       "raw_snippet": "A critical security flaw has been disclosed in the Erlang/Open Telecom Platform (OTP) TLS client implementation that an attacker could exploit to impersonate a legitimate HTTPS/TLS server and intercept encrypted communication. The vulnerability, tracked as CVE-2026-124286, carries a CVSS score of 9."
     },
     {
-      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
-      "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
-      "source": "The Hacker News",
-      "published": "Sat, 28 Nov 2026 13:38:11 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCl...",
+      "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+      "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "source": "TechCrunch",
+      "published": "Sat, 05 Dec 2026 01:29:08 +0000",
+      "category": "AI/머신러닝",
+      "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
       "keywords": [
-        "pCloud",
-        "by",
-        "Pass",
-        "was"
+        "the",
+        "its",
+        "In",
+        "new"
       ],
-      "interview_insight": "'pCloud Password Mana...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in respo"
+      "interview_insight": "'In new SEC filing, N...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\""
     },
     {
-      "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
-      "link": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
-      "source": "The Hacker News",
-      "published": "Fri, 27 Nov 2026 22:06:11 +0530",
+      "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
+      "link": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "source": "TechCrunch",
+      "published": "Sat, 05 Dec 2026 00:14:47 +0000",
       "category": "AI/머신러닝",
-      "summary": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea def...",
+      "summary": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
       "keywords": [
-        "to",
-        "Vietnam",
-        "Southeast",
-        "in"
+        "revenue",
+        "reportedly",
+        "the",
+        "OpenAI"
       ],
-      "interview_insight": "'Suspected Vietnam-Li...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "interview_insight": "'OpenAI’s annualized ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has b"
+      "raw_snippet": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving."
+    },
+    {
+      "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+      "link": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "source": "TechCrunch",
+      "published": "Fri, 04 Dec 2026 21:02:42 +0000",
+      "category": "AI/머신러닝",
+      "summary": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints.",
+      "keywords": [
+        "OpenAI",
+        "is",
+        "its",
+        "independent"
+      ],
+      "interview_insight": "'OpenAI is restrictin...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "OpenAI's pilot for hosting independent evaluators in its lab is already running into complaints."
+    },
+    {
+      "title": "India gives global startup investors a clearer tax playbook after Tiger Global setback",
+      "link": "https://techcrunch.com/2026/12/04/india-gives-global-startup-investors-a-clearer-tax-playbook-after-tiger-global-setback/",
+      "source": "TechCrunch",
+      "published": "Fri, 04 Dec 2026 20:51:06 +0000",
+      "category": "IT 트렌드",
+      "summary": "Months of industry lobbying have led to clarity on how overseas investors claim tax treaty benefits in India.",
+      "keywords": [
+        "India",
+        "investors",
+        "tax",
+        "gives"
+      ],
+      "interview_insight": "'India gives global s...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
+      "target_role": "시스템 엔지니어 / IT 기획",
+      "raw_snippet": "Months of industry lobbying have led to clarity on how overseas investors claim tax treaty benefits in India."
     },
     {
       "title": "The biggest obstacle to runaway AI is paying for compute",
@@ -5373,16 +5237,16 @@
       "source": "TechCrunch",
       "published": "Fri, 04 Dec 2026 08:50:43 +0000",
       "category": "AI/머신러닝",
-      "summary": "Tech Zity Vilnius, a tech campus that has ambitions to become Europe’s largest, officially opened its doors as Lithuania's burgeoning tech scene is scaling up.",
+      "summary": "Tech Zity Vilnius has officially opened its first two buildings in a former textile factory, as Lithuania's startup scene produces bigger companies in need of room to grow.",
       "keywords": [
-        "tech",
-        "Lithuania",
-        "to",
-        "become"
+        "in",
+        "former",
+        "textile",
+        "factory"
       ],
       "interview_insight": "'A former textile fac...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "Tech Zity Vilnius, a tech campus that has ambitions to become Europe’s largest, officially opened its doors as Lithuania's burgeoning tech scene is scaling up."
+      "raw_snippet": "Tech Zity Vilnius has officially opened its first two buildings in a former textile factory, as Lithuania's startup scene produces bigger companies in need of room to grow."
     },
     {
       "title": "T. Rowe Price raises $880M for late-stage startups",
@@ -5441,7 +5305,7 @@
       "source": "TechCrunch",
       "published": "Thu, 03 Dec 2026 23:49:46 +0000",
       "category": "AI/머신러닝",
-      "summary": "This latest raise comes just six months after its last mega raise and represents more than double a bump in valuation.",
+      "summary": "This latest raise comes just six months after its last mega-raise and represents more than double a bump in valuation.",
       "keywords": [
         "valuation",
         "raise",
@@ -5450,7 +5314,7 @@
       ],
       "interview_insight": "'Inference startup Ba...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
-      "raw_snippet": "This latest raise comes just six months after its last mega raise and represents more than double a bump in valuation."
+      "raw_snippet": "This latest raise comes just six months after its last mega-raise and represents more than double a bump in valuation."
     },
     {
       "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
@@ -5519,6 +5383,397 @@
       "interview_insight": "'Cognition reaches $7...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
       "target_role": "AI/ML 개발자 / 데이터 엔지니어",
       "raw_snippet": "Every few months in 2026, Cognition has raised a mega-round at a giant leap in valuation. The company says its annualized revenue run rate is now pacing at $1.4 billion."
+    },
+    {
+      "title": "채널코퍼레이션, 에이티넘·크래프톤 등서 300억원 투자 유치",
+      "link": "https://www.etnews.com/20261203000500",
+      "source": "전자신문 (AI·SW)",
+      "published": "Thu, 3 Dec 2026 20:08:14 +0900",
+      "category": "AI/머신러닝",
+      "summary": "채널코퍼레이션이 에이티넘인베스트먼트·키움인베스트먼트로·크래프톤에서 300억원 규모 투자를 유치했다고 3일 밝혔다. 누적 투자 유치 금액은 약 810억원이다. 채널코퍼레이션은 투자 유치를 계기로 AI 에이전트 적용 범위를 고객 응대에서 마케팅·영업 등 기업 업무 전반으로 확대하고 능동형 AI 에이전트 기술 고도화에 주력한다. 일본 시장에서 성장세를 가속화하는...",
+      "keywords": [
+        "투자",
+        "300억원",
+        "유치",
+        "에이티넘인베스트먼트"
+      ],
+      "interview_insight": "'채널코퍼레이션, 에이티넘·크래프톤 등...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
+      "target_role": "AI 엔지니어 / 백엔드 개발자",
+      "raw_snippet": "채널코퍼레이션이 에이티넘인베스트먼트·키움인베스트먼트로·크래프톤에서 300억원 규모 투자를 유치했다고 3일 밝혔다. 누적 투자 유치 금액은 약 810억원이다. 채널코퍼레이션은 투자 유치를 계기로 AI 에이전트 적용 범위를 고객 응대에서 마케팅·영업 등 기업 업무 전반으로 확대하고 능동형 AI 에이전트 기술 고도화에 주력한다. 일본 시장에서 성장세를 가속화하는 가운데 미국 시장까지 사업을 확대할 계획이다. 나민형 에이티넘인베스트먼트 이사는 “채널코"
+    },
+    {
+      "title": "아이닥, AI 동작인식으로 재활운동 혁신…디지털 헬스케어 시장 공략",
+      "link": "https://www.etnews.com/20261203000470",
+      "source": "전자신문 (AI·SW)",
+      "published": "Thu, 3 Dec 2026 18:43:07 +0900",
+      "category": "AI/머신러닝",
+      "summary": "인공지능(AI) 기반 디지털 헬스케어 기업 아이닥(대표 이찬영)이 AI 동작인식 기술과 게임형 운동 콘텐츠를 결합한 재활 솔루션을 앞세워 디지털 헬스케어 시장 공략에 나섰다. 재활운동 접근성과 지속성을 높이는 기술을 통해 의료기관은 물론 고령층 건강관리와 일상 웰니스 분야까지 사업 영역을 확대한다는 전략이다. 아이닥은 서울 코엑스에서 열린 '제11회 대한민...",
+      "keywords": [
+        "AI",
+        "디지털",
+        "헬스케어",
+        "아이닥"
+      ],
+      "interview_insight": "'아이닥, AI 동작인식으로 재활운동 ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "인공지능(AI) 기반 디지털 헬스케어 기업 아이닥(대표 이찬영)이 AI 동작인식 기술과 게임형 운동 콘텐츠를 결합한 재활 솔루션을 앞세워 디지털 헬스케어 시장 공략에 나섰다. 재활운동 접근성과 지속성을 높이는 기술을 통해 의료기관은 물론 고령층 건강관리와 일상 웰니스 분야까지 사업 영역을 확대한다는 전략이다. 아이닥은 서울 코엑스에서 열린 '제11회 대한민국 소프트웨어대전(소프트웨이브 2026)'에 참가해 AI 기반 맞춤형 요추 재활 솔루션을"
+    },
+    {
+      "title": "업스테이지, AI 한국어 정보 최신성 평가하는 벤치마크 2종 개발",
+      "link": "https://www.etnews.com/20261203000468",
+      "source": "전자신문 (AI·SW)",
+      "published": "Thu, 3 Dec 2026 18:41:22 +0900",
+      "category": "AI/머신러닝",
+      "summary": "업스테이지가 거대언어모델(LLM) 한국어 정보 최신성을 평가하는 벤치마크 2종을 구축해 공개했다고 3일 밝혔다. LLM은 학습 데이터를 수집한 시점 이후 정보를 알지 못하는 반면, 사용자는 기준금리나 스포츠 기록처럼 시간이 지나면 정답이 바뀌는 현재 정보를 묻는 경우가 많다는 점을 고려한 대응 차원이다. 업스테이지는 한국어 최신 정보를 얼마나 반영하는지 측...",
+      "keywords": [
+        "한국어",
+        "정보를",
+        "정보",
+        "최신성"
+      ],
+      "interview_insight": "'업스테이지, AI 한국어 정보 최신성...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "업스테이지가 거대언어모델(LLM) 한국어 정보 최신성을 평가하는 벤치마크 2종을 구축해 공개했다고 3일 밝혔다. LLM은 학습 데이터를 수집한 시점 이후 정보를 알지 못하는 반면, 사용자는 기준금리나 스포츠 기록처럼 시간이 지나면 정답이 바뀌는 현재 정보를 묻는 경우가 많다는 점을 고려한 대응 차원이다. 업스테이지는 한국어 최신 정보를 얼마나 반영하는지 측정할 수 있도록 LLM 답변 최신성 검증을 위해 'Ko-FreshQA' 'Ko-Realti"
+    },
+    {
+      "title": "'워라밸+4.5' 참여기업 347곳, 목표 1.6배 달성…AI로 시간 줄이고 성과 높였다",
+      "link": "https://www.etnews.com/20261203000342",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 14:58:01 +0900",
+      "category": "AI/머신러닝",
+      "summary": "임금 감소 없이 노동시간을 줄인 기업을 지원하는 정부의 '워라밸+4.5 프로젝트' 참여기업이 올해 347곳으로 당초 목표(220곳)의 약 1.6배에 달했다. 인공지능(AI) 등으로 일하는 방식을 바꾼 우수기업들은 노동시간을 줄이고도 매출·생산성 개선 효과를 거둔 것으로 나타났다. 고용노동부는 서울 종로구 HJ비즈니스센터에서 실노동시간 단축 로드맵 이행점검단...",
+      "keywords": [
+        "워라밸",
+        "목표",
+        "노동시간을",
+        "프로젝트"
+      ],
+      "interview_insight": "''워라밸+4.5' 참여기업 347곳,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "임금 감소 없이 노동시간을 줄인 기업을 지원하는 정부의 '워라밸+4.5 프로젝트' 참여기업이 올해 347곳으로 당초 목표(220곳)의 약 1.6배에 달했다. 인공지능(AI) 등으로 일하는 방식을 바꾼 우수기업들은 노동시간을 줄이고도 매출·생산성 개선 효과를 거둔 것으로 나타났다. 고용노동부는 서울 종로구 HJ비즈니스센터에서 실노동시간 단축 로드맵 이행점검단과 함께 '워라밸+4.5 프로젝트 등 실노동시간 단축 로드맵 성과공유회'를 개최했다고 3일"
+    },
+    {
+      "title": "공장에 AI 심는 '현장 주치의(K-FDE)' 2만명 키운다…2030년까지 1만명 배치",
+      "link": "https://www.etnews.com/20261203000215",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 14:30:00 +0900",
+      "category": "AI/머신러닝",
+      "summary": "정부가 제조현장에 직접 들어가 인공지능(AI) 도입과 설비 적용, 운영까지 책임지는 '현장 주치의(K-FDE)'를 2030년까지 2만명 양성하고 1만명 이상을 공장에 배치한다. 제조기업 10곳 중 8곳 이상이 인력난으로 AI를 도입하지 못하는 동시에 청년 고용률은 30개월 연속 하락하는 산업·고용 엇박자를 풀기 위해서다. 김정관 산업통상부 장관은 3일 서울...",
+      "keywords": [
+        "공장에",
+        "AI",
+        "현장",
+        "주치의"
+      ],
+      "interview_insight": "'공장에 AI 심는 '현장 주치의(K-...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "정부가 제조현장에 직접 들어가 인공지능(AI) 도입과 설비 적용, 운영까지 책임지는 '현장 주치의(K-FDE)'를 2030년까지 2만명 양성하고 1만명 이상을 공장에 배치한다. 제조기업 10곳 중 8곳 이상이 인력난으로 AI를 도입하지 못하는 동시에 청년 고용률은 30개월 연속 하락하는 산업·고용 엇박자를 풀기 위해서다. 김정관 산업통상부 장관은 3일 서울 대한상의에서 '제4차 산업디지털전환 및 인공지능활용위원회'를 주재하고 이런 내용을 골자로"
+    },
+    {
+      "title": "코트라, '대한민국 인적자원개발 대상' 공공부문 종합대상 수상",
+      "link": "https://www.etnews.com/20261203000282",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 14:06:11 +0900",
+      "category": "AI/머신러닝",
+      "summary": "대한무역투자진흥공사(KOTRA·코트라)가 인공지능(AI) 역량을 갖춘 '1지역+1산업 전문가' 양성 교육과 청년 직원이 경영진의 멘토로 나선 '역멘토링'으로 '대한민국 인적자원개발 대상'을 수상했다. 코트라는 서울 송파구 한국광고문화회관에서 열린 '2026 대한민국 인적자원개발 대상' 시상식에서 공공부문 종합대상을 수상했다고 3일 밝혔다. 인재 양성과 임직...",
+      "keywords": [
+        "대한민국",
+        "인적자원개발",
+        "대상",
+        "코트라"
+      ],
+      "interview_insight": "'코트라, '대한민국 인적자원개발 대상...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "대한무역투자진흥공사(KOTRA·코트라)가 인공지능(AI) 역량을 갖춘 '1지역+1산업 전문가' 양성 교육과 청년 직원이 경영진의 멘토로 나선 '역멘토링'으로 '대한민국 인적자원개발 대상'을 수상했다. 코트라는 서울 송파구 한국광고문화회관에서 열린 '2026 대한민국 인적자원개발 대상' 시상식에서 공공부문 종합대상을 수상했다고 3일 밝혔다. 인재 양성과 임직원 간 수평적 소통을 위한 노력을 인정받은 것이다. 1995년 제정돼 올해로 31회째를 맞"
+    },
+    {
+      "title": "손으로 끼우던 볼트, 이제 AI 로봇이…창원산단 DX→AX 전환 시동",
+      "link": "https://www.etnews.com/20261202000533",
+      "source": "전자신문 (정책·사회)",
+      "published": "Thu, 3 Dec 2026 14:00:00 +0900",
+      "category": "IT 트렌드",
+      "summary": "창원국가산업단지가 제조 디지털 전환(DX)으로 쌓은 공정 데이터를 발판 삼아 인공지능 전환(AX)에 속도를 내고 있다. 작업자 숙련에만 기대던 중견 부품사가 데이터 기반 AI 로봇 라인을 깔고 자율 제조까지 내다보는데까지 나아갔다. DX에서 AX로 이어지는 단계별 전환 모델이 나오고 있는 셈이다. 2일 기계·방산 공장이 모여 있는 창원산단. 이곳에 1983...",
+      "keywords": [
+        "전환",
+        "AI",
+        "창원산단",
+        "DX"
+      ],
+      "interview_insight": "'손으로 끼우던 볼트, 이제 AI 로봇...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
+      "target_role": "시스템 엔지니어 / IT 기획",
+      "raw_snippet": "창원국가산업단지가 제조 디지털 전환(DX)으로 쌓은 공정 데이터를 발판 삼아 인공지능 전환(AX)에 속도를 내고 있다. 작업자 숙련에만 기대던 중견 부품사가 데이터 기반 AI 로봇 라인을 깔고 자율 제조까지 내다보는데까지 나아갔다. DX에서 AX로 이어지는 단계별 전환 모델이 나오고 있는 셈이다. 2일 기계·방산 공장이 모여 있는 창원산단. 이곳에 1983년 자리 잡은 자동차 부품사 삼송은 국내 안전벨트 생산량의 60%가량을 담당하는 핵심 부품"
+    },
+    {
+      "title": "[비트코인 폭락] 가상자산 개발진, 양자컴 대응책 고심",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002623",
+      "source": "IT조선",
+      "published": "2026-12-04 13:49:36",
+      "category": "IT 트렌드",
+      "summary": "인공지능(AI)과 양자컴퓨터의 암호 해독 위협에 비트코인 핵심 개발진이 대응에 나섰다. 내년 1월 말까지 기존 암호체계의 취약성을 보완할 기술 개선안을 마련한다는 계획이다.3일(현지시각) 가상자산 전문매체 코인데스크에 따르면 맷 코랄로 등 비트코인 코어 개발자들은 양자내성 전자서명 기술 도입을 최우선 과제로 삼겠다고 밝혔다. 양자내성 전자서명은 양자컴퓨터의...",
+      "keywords": [
+        "비트코인",
+        "양자내성",
+        "가상자산",
+        "양자컴퓨터의"
+      ],
+      "interview_insight": "'[비트코인 폭락] 가상자산 개발진, ...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
+      "target_role": "시스템 엔지니어 / IT 기획",
+      "raw_snippet": "인공지능(AI)과 양자컴퓨터의 암호 해독 위협에 비트코인 핵심 개발진이 대응에 나섰다. 내년 1월 말까지 기존 암호체계의 취약성을 보완할 기술 개선안을 마련한다는 계획이다.3일(현지시각) 가상자산 전문매체 코인데스크에 따르면 맷 코랄로 등 비트코인 코어 개발자들은 양자내성 전자서명 기술 도입을 최우선 과제로 삼겠다고 밝혔다. 양자내성 전자서명은 양자컴퓨터의 공격에도 안전하게 거래의 진위를 확인할 수 있도록 설계된 기술이다.개발진은 소셜미디어 엑스(X)를 통해 “관련 작업은 이미 상당 기간 진행돼 왔다”며 “양자내성 전자서명에 관한"
+    },
+    {
+      "title": "OpenRhapsody Shifts from Personal AI to Team AI, Presenting a New Standard for Teamwork with “Multiplayer AI” [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002333",
+      "source": "IT조선",
+      "published": "2026-12-04 13:40:00",
+      "category": "AI/머신러닝",
+      "summary": "OpenRhapsody is developing “Bottari,” a multiplayer AI workspace where multiple team members join a single AI session together to share conversations, decisions, and documents, carrying them forward a...",
+      "keywords": [
+        "AI",
+        "OpenRhapsody",
+        "to",
+        "for"
+      ],
+      "interview_insight": "'OpenRhapsody Shifts ...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "OpenRhapsody is developing “Bottari,” a multiplayer AI workspace where multiple team members join a single AI session together to share conversations, decisions, and documents, carrying them forward as context for subsequent tasks.Company Name: OpenRhapsodyCEO: Aaron KimYear of Establishment: 2022In"
+    },
+    {
+      "title": "[비트코인 폭락] 증시도 여파… 글로벌 가상자산株 줄줄이 급락",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002626",
+      "source": "IT조선",
+      "published": "2026-12-04 13:39:01",
+      "category": "AI/머신러닝",
+      "summary": "비트코인 가격이 2년여 만에 최저 수준으로 떨어지면서 스트래티지와 코인베이스, 비트마인 글로벌 이머전 테크놀로지스, 서클 인터넷 그룹 등 가상자산 관련주가 줄줄이 급락했다. 인공지능(AI)과 양자컴퓨팅 기술 발전이 가상자산의 기반 암호체계를 위협할 수 있다는 우려가 투자심리를 위축시켰다. 이에 가상자산 관련주를 대거 사들인 서학개미의 투자 손실 우려가 커지...",
+      "keywords": [
+        "가상자산",
+        "비트코인",
+        "글로벌",
+        "줄줄이"
+      ],
+      "interview_insight": "'[비트코인 폭락] 증시도 여파… 글로...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "비트코인 가격이 2년여 만에 최저 수준으로 떨어지면서 스트래티지와 코인베이스, 비트마인 글로벌 이머전 테크놀로지스, 서클 인터넷 그룹 등 가상자산 관련주가 줄줄이 급락했다. 인공지능(AI)과 양자컴퓨팅 기술 발전이 가상자산의 기반 암호체계를 위협할 수 있다는 우려가 투자심리를 위축시켰다. 이에 가상자산 관련주를 대거 사들인 서학개미의 투자 손실 우려가 커지고 있다.4일 야후파이낸스 등에 따르면 3일(현지시각) 세계 최대 비트코인 보유 기업 스트래티지는 전날 대비 15.5% 하락한 70.96달러에 거래를 마쳤다. 미국 가상자산 거래소"
+    },
+    {
+      "title": "[비트코인 폭락] 5만弗도 무너지나, 코인 투심 급랭… 일부 저가매수도",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002625",
+      "source": "IT조선",
+      "published": "2026-12-04 13:35:37",
+      "category": "AI/머신러닝",
+      "summary": "미국의 양자컴퓨터·인공지능(AI)발 보안 우려가 금리 부담으로 약세를 이어가던 비트코인 시장에 악재로 작용하며 가격을 끌어내렸다. 다만 현물 상장지수펀드(ETF) 자금 유입이 재개되는 등 투자자들의 가상자산 시장 이탈을 단정하기는 어렵다는 분석이 나온다.3일(현지시각) 미국 가상화폐거래소 코인베이스에 따르면 이날 미 동부시간 기준 오전 7시55분 비트코인 ...",
+      "keywords": [
+        "비트코인",
+        "금리",
+        "하락한",
+        "폭락"
+      ],
+      "interview_insight": "'[비트코인 폭락] 5만弗도 무너지나,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "미국의 양자컴퓨터·인공지능(AI)발 보안 우려가 금리 부담으로 약세를 이어가던 비트코인 시장에 악재로 작용하며 가격을 끌어내렸다. 다만 현물 상장지수펀드(ETF) 자금 유입이 재개되는 등 투자자들의 가상자산 시장 이탈을 단정하기는 어렵다는 분석이 나온다.3일(현지시각) 미국 가상화폐거래소 코인베이스에 따르면 이날 미 동부시간 기준 오전 7시55분 비트코인 1개 가격은 24시간 전보다 14.94% 하락한 5만730.05달러에 거래됐다. 비트코인 가격이 5만달러 아래로 하락한 것은 2024년 8월 이후 2년여 만이다.이번 하락은 금리"
+    },
+    {
+      "title": "InBic Adds AI to Existing Surveillance Cameras for Real-Time Monitoring in Low-Light and Adverse Weather [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002339",
+      "source": "IT조선",
+      "published": "2026-12-04 13:30:00",
+      "category": "AI/머신러닝",
+      "summary": "InBic is developing a system that analyzes field conditions and enables integrated monitoring based on digital twins through “NOX AI,” which applies AI video enhancement and object detection and track...",
+      "keywords": [
+        "AI",
+        "and",
+        "InBic",
+        "Adds"
+      ],
+      "interview_insight": "'InBic Adds AI to Exi...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "InBic is developing a system that analyzes field conditions and enables integrated monitoring based on digital twins through “NOX AI,” which applies AI video enhancement and object detection and tracking technologies without replacing existing surveillance cameras.Company Name: InBicCEO: Hyochul JiY"
+    },
+    {
+      "title": "Warp Space Leads the AI Character Consumption and Creation Ecosystem Based on “CAVEDUCK” [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002337",
+      "source": "IT조선",
+      "published": "2026-12-04 13:00:00",
+      "category": "AI/머신러닝",
+      "summary": "With advances in AI technology, the character market is undergoing rapid shifts as users directly create and exchange AI characters and fictional universes. Amid these trends, Warp Space supports the ...",
+      "keywords": [
+        "AI",
+        "and",
+        "the",
+        "character"
+      ],
+      "interview_insight": "'Warp Space Leads the...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "With advances in AI technology, the character market is undergoing rapid shifts as users directly create and exchange AI characters and fictional universes. Amid these trends, Warp Space supports the consumption and creation of character content through “CAVEDUCK,” a generative AI-powered character"
+    },
+    {
+      "title": "5G Networks Go Live, but Services Remain Experimental and Business Models Elusive",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002609",
+      "source": "IT조선",
+      "published": "2026-12-04 12:10:00",
+      "category": "AI/머신러닝",
+      "summary": "South Korea’s three major mobile carriers have established nationwide standalone (SA) 5G networks more than seven years after the commercial launch of 5G. Yet new services that take advantage of the t...",
+      "keywords": [
+        "5G",
+        "of",
+        "SA",
+        "years"
+      ],
+      "interview_insight": "'5G Networks Go Live,...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "South Korea’s three major mobile carriers have established nationwide standalone (SA) 5G networks more than seven years after the commercial launch of 5G. Yet new services that take advantage of the technology remain difficult to find.KT, which introduced SA five years ahead of its competitors, has"
+    },
+    {
+      "title": "Chey Yoon-jung joins SK's top council as chairman's succession plan takes shape",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002618",
+      "source": "IT조선",
+      "published": "2026-12-04 12:00:00",
+      "category": "IT 트렌드",
+      "summary": "The \"succession plan\" previously mentioned by SK Group Chairman Chey Tae-won is taking shape through the rising profile of his eldest daughter, Chey Yoon-jung, vice president and head of the strategy ...",
+      "keywords": [
+        "Chey",
+        "SK",
+        "Yoon",
+        "jung"
+      ],
+      "interview_insight": "'Chey Yoon-jung joins...'와 관련된 디지털 전환(DX) 프로젝트에서는 레거시 시스템과의 연동 안정성과 점진적 마이그레이션(Strangler Fig 패턴) 전략이 중요합니다.",
+      "target_role": "시스템 엔지니어 / IT 기획",
+      "raw_snippet": "The \"succession plan\" previously mentioned by SK Group Chairman Chey Tae-won is taking shape through the rising profile of his eldest daughter, Chey Yoon-jung, vice president and head of the strategy and AI transformation (AX) division at SK Biopharmaceuticals.Chey has expanded her management reach"
+    },
+    {
+      "title": "OnTheFly AI Verifies Web3 AI Agents from Response to Execution Outcomes [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002334",
+      "source": "IT조선",
+      "published": "2026-12-04 12:00:00",
+      "category": "AI/머신러닝",
+      "summary": "OnTheFly AI manages the reliability of AI agents through “Trustful AI Agent,” a service that evaluates, verifies, and audits LLM agent responses, tool use, and on-chain execution outcomes in Web3 envi...",
+      "keywords": [
+        "AI",
+        "OnTheFly",
+        "Web3",
+        "of"
+      ],
+      "interview_insight": "'OnTheFly AI Verifies...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
+      "target_role": "AI 엔지니어 / 백엔드 개발자",
+      "raw_snippet": "OnTheFly AI manages the reliability of AI agents through “Trustful AI Agent,” a service that evaluates, verifies, and audits LLM agent responses, tool use, and on-chain execution outcomes in Web3 environments.Company Name: OnTheFly AICEO: Geunwoo KimYear of Establishment: 2024Investment Stage: Pre-S"
+    },
+    {
+      "title": "10k1M.ai Automates Video Production from Planning to Editing with a Single Corporate Document Upload [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002341",
+      "source": "IT조선",
+      "published": "2026-12-04 11:40:00",
+      "category": "AI/머신러닝",
+      "summary": "10k1M.ai helps business departments without specialized production staff produce videos repeatedly through “gemgem.Pro,” a solution where AI analyzes documents, images, and video assets held by an ent...",
+      "keywords": [
+        "10k1M",
+        "ai",
+        "to",
+        "AI"
+      ],
+      "interview_insight": "'10k1M.ai Automates V...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "10k1M.ai helps business departments without specialized production staff produce videos repeatedly through “gemgem.Pro,” a solution where AI analyzes documents, images, and video assets held by an enterprise to create finished videos.Company Name: 10k1M.aiCEO: Yuseok KimYear of Establishment: 2022In"
+    },
+    {
+      "title": "PIASPACE Supports Safety at Industrial Sites and Living Spaces with AI… “Growing into a Global AI Video Analytics Enterprise” [Seoul AI Hub 2027]",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002575",
+      "source": "IT조선",
+      "published": "2026-12-04 11:20:00",
+      "category": "AI/머신러닝",
+      "summary": "PIASPACE supports safety and monitoring operations at public facilities and industrial sites through “MACS,” a VLM-based AI video analytics solution that comprehensively analyzes not only objects in v...",
+      "keywords": [
+        "and",
+        "AI",
+        "PIASPACE",
+        "at"
+      ],
+      "interview_insight": "'PIASPACE Supports Sa...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "PIASPACE supports safety and monitoring operations at public facilities and industrial sites through “MACS,” a VLM-based AI video analytics solution that comprehensively analyzes not only objects in video feeds, but also human behaviors, surrounding situations, and spatial context.Company Name: PIAS"
+    },
+    {
+      "title": "문자 OTP 인증 사라질까…FIDO, 대체 기술 표준화 추진",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002598",
+      "source": "IT조선",
+      "published": "2026-12-04 11:08:29",
+      "category": "인프라/DevOps",
+      "summary": "FIDO 얼라이언스가 피싱과 문자 가로채기에 취약한 현행 문자메시지(SMS) 기반 일회용 비밀번호(OTP) 인증을 대체할 기술 표준 개발에 나선다. 이용자의 실제 전화번호를 온라인 서비스에 제공하지 않고도 이동통신사의 가입자 검증 인프라를 활용해 전화번호 보유 여부를 확인하는 방식이다.FIDO 얼라이언스는 ‘전화번호 보유 검증(PNPV·Phone Numbe...",
+      "keywords": [
+        "기술",
+        "FIDO",
+        "문자",
+        "OTP"
+      ],
+      "interview_insight": "'문자 OTP 인증 사라질까…FIDO,...'와 같은 대규모 트래픽 분산 환경에서는 분산 트레이싱(OpenTelemetry)과 Kafka 완충 큐를 통해 병목 구간을 빠르게 격리하는 설계가 필수적입니다.",
+      "target_role": "인프라 / SRE 엔지니어",
+      "raw_snippet": "FIDO 얼라이언스가 피싱과 문자 가로채기에 취약한 현행 문자메시지(SMS) 기반 일회용 비밀번호(OTP) 인증을 대체할 기술 표준 개발에 나선다. 이용자의 실제 전화번호를 온라인 서비스에 제공하지 않고도 이동통신사의 가입자 검증 인프라를 활용해 전화번호 보유 여부를 확인하는 방식이다.FIDO 얼라이언스는 ‘전화번호 보유 검증(PNPV·Phone Number Possession Verification)’ 기술 표준화를 위한 전담 조직을 FIDO2 기술 워킹그룹 산하에 신설했다고 4일 밝혔다. 구글이 안드로이드에 도입한 암호화 전화번"
+    },
+    {
+      "title": "와이즈넛, 철강 공정 AI 에이전트 실증…질의 분류 정확도 97.1%",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002599",
+      "source": "IT조선",
+      "published": "2026-12-04 11:01:39",
+      "category": "AI/머신러닝",
+      "summary": "와이즈넛이 철강 공장 숙련자의 노하우와 설비 데이터를 기반으로 작업 방법을 안내하는 인공지능(AI) 에이전트를 개발했다. 동국제강 철강 공장에서 현장 실증을 진행했으며 국가 공인시험에서 질의 분류 정확도 97.1%를 기록했다.와이즈넛(대표 강용성)은 산업통상부와 한국산업기술기획평가원(KEIT)이 지원하는 ‘철강산업 제조공정 최적화를 위한 LLM 및 디지털트...",
+      "keywords": [
+        "철강",
+        "와이즈넛",
+        "AI",
+        "실증"
+      ],
+      "interview_insight": "'와이즈넛, 철강 공정 AI 에이전트 ...'와 같은 AI 에이전트 구축 시에는 Tool-use 피드백 루프의 무한 루프를 방지하는 최대 홉 수 제한과 샌드박스 실행 격리, Human-in-the-loop 검증이 필수입니다.",
+      "target_role": "AI 엔지니어 / 백엔드 개발자",
+      "raw_snippet": "와이즈넛이 철강 공장 숙련자의 노하우와 설비 데이터를 기반으로 작업 방법을 안내하는 인공지능(AI) 에이전트를 개발했다. 동국제강 철강 공장에서 현장 실증을 진행했으며 국가 공인시험에서 질의 분류 정확도 97.1%를 기록했다.와이즈넛(대표 강용성)은 산업통상부와 한국산업기술기획평가원(KEIT)이 지원하는 ‘철강산업 제조공정 최적화를 위한 LLM 및 디지털트윈 융합 시스템 개발 및 실증’ 과제의 최종 연차 연구에서 이 같은 성과를 거뒀다고 4일 밝혔다.와이즈넛은 멀티모달 대규모언어모델(LLM) 기반 공정지원 기술을 개발했다. 작업자가"
+    },
+    {
+      "title": "실시간 대화는 짧게, 긴 녹음은 문맥 살려… 카카오, 음성 AI 모델 2종 공개",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002604",
+      "source": "IT조선",
+      "published": "2026-12-04 11:00:13",
+      "category": "AI/머신러닝",
+      "summary": "카카오가 실시간 대화와 긴 녹음 파일을 처리할 수 있는 오디오 인코더 2종을 4일 인공지능(AI) 모델 공유 플랫폼 허깅페이스에 공개했다. 오디오 인코더는 사람이 한 말과 소리의 특징을 추출해 언어모델에 전달한다. 이번에 공개한 모델은 용도에 따라 한 번에 처리하는 음성 구간의 길이를 바꿀 수 있다.‘카나나-2 오디오 인코더’는 매개변수 약 6억개의 ‘미디...",
+      "keywords": [
+        "오디오",
+        "실시간",
+        "음성",
+        "AI"
+      ],
+      "interview_insight": "'실시간 대화는 짧게, 긴 녹음은 문맥...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "카카오가 실시간 대화와 긴 녹음 파일을 처리할 수 있는 오디오 인코더 2종을 4일 인공지능(AI) 모델 공유 플랫폼 허깅페이스에 공개했다. 오디오 인코더는 사람이 한 말과 소리의 특징을 추출해 언어모델에 전달한다. 이번에 공개한 모델은 용도에 따라 한 번에 처리하는 음성 구간의 길이를 바꿀 수 있다.‘카나나-2 오디오 인코더’는 매개변수 약 6억개의 ‘미디엄 플러스’와 약 1억2000만개의 ‘타이니’ 두 종류다. 카카오는 자체 언어모델 ‘카나나-2’를 기반으로 두 인코더를 개발했다. 외부 오디오 인코더의 구조나 사전 학습 가중치는"
+    },
+    {
+      "title": "pCloud Password Manager Hit by Cyber Attack Involving Email Address Exposure and Login Attempts",
+      "link": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+      "source": "The Hacker News",
+      "published": "Sat, 28 Nov 2026 13:38:11 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCl...",
+      "keywords": [
+        "pCloud",
+        "by",
+        "Pass",
+        "was"
+      ],
+      "interview_insight": "'pCloud Password Mana...' 구축 시 멀티 AZ/리전 고가용성(DR) 구성과 IaC(Terraform) 모듈화를 통한 인프라 불변성(Immutability) 유지가 실무 합격 포인트입니다.",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Cross-platform password manager pCloud Pass has confirmed it was targeted by a cyber attack after users reported seeing unknown devices being connected to their accounts. \"A cyber attack targeting pCloud Pass occurred, which was promptly contained by the pCloud team,\" the Swiss company said in respo"
+    },
+    {
+      "title": "Suspected Vietnam-Linked Hackers Target Southeast Asia in South China Sea Espionage Campaign",
+      "link": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html",
+      "source": "The Hacker News",
+      "published": "Fri, 27 Nov 2026 22:06:11 +0530",
+      "category": "AI/머신러닝",
+      "summary": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea def...",
+      "keywords": [
+        "to",
+        "Vietnam",
+        "Southeast",
+        "in"
+      ],
+      "interview_insight": "'Suspected Vietnam-Li...' 도메인에서는 하이브리드 검색(BM25 + Dense) RAG 파이프라인과 Re-ranking 모델을 결합하여 환각 현상을 최소화하는 정밀 튜닝이 관건입니다.",
+      "target_role": "AI/ML 개발자 / 데이터 엔지니어",
+      "raw_snippet": "A Vietnam-sponsored hacking group has been attributed to attacks targeting Southeast Asian military, government, and legislative organizations with an aim to gather intelligence on South China Sea defense and military agreements. The previously undocumented incursion set, detailed by SOCRadar, has b"
     },
     {
       "title": "The most important indicator in AI hasn’t turned red yet",
