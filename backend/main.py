@@ -1092,6 +1092,51 @@ async def admin_run_live_smoke_check(
     )
     return result
 
+
+class HealthcheckDiagnosisRequest(BaseModel):
+    overall_status: str = "PASS"
+    total_duration_ms: Optional[int] = 0
+    steps: List[Dict] = []
+    api_checks: Optional[List[Dict]] = None
+    data_counts: Optional[Dict] = None
+    runtime_errors: Optional[List[str]] = None
+
+
+@app.post("/api/healthcheck/ai-diagnosis")
+async def healthcheck_ai_diagnosis(
+    req: HealthcheckDiagnosisRequest,
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """
+    [라이브 점검 투어 AI 진단 & 안전 폴백]
+    투어가 수집한 단계별 상태·API 응답·데이터 카운트·런타임 에러를 분석해
+    핵심 진단 요약 및 권장 조치 2~3가지를 반환합니다 (LLM 장애 시 규칙 폴백 자동 전환).
+    """
+    from backend.smoke_diagnostics import generate_healthcheck_ai_diagnosis
+
+    result = await asyncio.to_thread(
+        generate_healthcheck_ai_diagnosis,
+        overall_status=req.overall_status,
+        total_duration_ms=int(req.total_duration_ms or 0),
+        steps=req.steps,
+        api_checks=req.api_checks,
+        data_counts=req.data_counts,
+        runtime_errors=req.runtime_errors,
+        llm_caller=call_gemini_api,
+    )
+
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="HEALTHCHECK_AI_DIAGNOSIS",
+        status="SUCCESS",
+        model=result.get("model", ""),
+        details=f"mode={result.get('diagnosis_mode')}, overall={req.overall_status}",
+    )
+    return result
+
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
     req: Optional[ArticleCleanupRequest] = None,

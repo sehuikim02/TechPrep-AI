@@ -82,7 +82,12 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
         step_card = page.locator(f'.live-tour-step-card[data-tour-step-id="{step_id}"]')
         expect(step_card).to_be_visible()
         expect(step_card).to_have_attribute("data-tour-step-status", "PASS")
+        expect(step_card.locator(".live-tour-step-hint")).to_be_visible()
 
+    expect(page.locator("#adm-live-tour-ai-diagnosis")).to_be_visible(timeout=5000)
+    expect(page.locator("#btn-export-tour-json")).to_be_visible()
+    expect(page.locator("#btn-export-tour-txt")).to_be_visible()
+    expect(page.locator("#btn-copy-tour-report")).to_be_visible()
     expect(page.locator("#adm-live-tour-log-list")).to_contain_text("투어 종료: PASS")
     assert len(telemetry.page_errors) == 0, f"Unexpected page errors during live tour: {telemetry.page_errors}"
 

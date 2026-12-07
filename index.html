@@ -99,7 +99,13 @@
             transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
         .live-tour-click-pulse {
-            transform: scale(0.86) !important;
+            transform: scale(0.84) !important;
+            box-shadow: 0 0 0 8px rgba(16, 185, 129, 0.35) !important;
+        }
+        .live-tour-target-highlight {
+            outline: 2px solid rgba(16, 185, 129, 0.85) !important;
+            outline-offset: 2px !important;
+            transition: outline-color 0.2s ease !important;
         }
     </style>
 </head>
@@ -2546,16 +2552,16 @@ ${r.content}
             }
             const logEl = document.getElementById('live-tour-hud-logs');
             if (logEl) {
-                const colorClass = level === 'PASS'
-                    ? 'text-emerald-300'
+                const badgeClass = level === 'PASS'
+                    ? 'bg-emerald-500/25 text-emerald-300 border-emerald-400/40'
                     : level === 'FAIL'
-                        ? 'text-rose-300'
+                        ? 'bg-rose-500/25 text-rose-300 border-rose-400/40'
                         : level === 'WARN'
-                            ? 'text-amber-300'
-                            : 'text-sky-200';
+                            ? 'bg-amber-500/25 text-amber-300 border-amber-400/40'
+                            : 'bg-sky-500/20 text-sky-200 border-sky-400/30';
                 const row = document.createElement('div');
-                row.className = 'flex items-start gap-1.5 text-[10px] leading-snug font-mono';
-                row.innerHTML = `<span class="text-slate-400 shrink-0">[${escapeHtml(timeStr)}]</span><span class="${colorClass} break-words">${escapeHtml(message)}</span>`;
+                row.className = 'flex items-start gap-1.5 text-[10px] leading-snug font-mono border-l-2 border-white/15 pl-1.5 py-0.5';
+                row.innerHTML = `<span class="text-slate-400 shrink-0">[${escapeHtml(timeStr)}]</span><span class="px-1 rounded border text-[9px] font-bold shrink-0 ${badgeClass}">${escapeHtml(level)}</span><span class="text-slate-100 break-words">${escapeHtml(message)}</span>`;
                 logEl.appendChild(row);
                 logEl.scrollTop = logEl.scrollHeight;
             }
@@ -2639,9 +2645,98 @@ ${r.content}
             await sleepTour(Math.max(150, Math.round(stepDelay * 0.55)));
 
             if (clickEffect && pointerCursor) {
+                el.classList.add('live-tour-target-highlight');
                 pointerCursor.classList.add('live-tour-click-pulse');
-                await sleepTour(160);
+                await sleepTour(180);
                 pointerCursor.classList.remove('live-tour-click-pulse');
+                el.classList.remove('live-tour-target-highlight');
+            }
+        }
+
+        function formatLiveTourReportText(summaryObj) {
+            if (!summaryObj) return '';
+            const counts = summaryObj.counts || { passed: 0, warned: 0, failed: 0, total: 0 };
+            const lines = [
+                `[TechPrep-AI 라이브 인터랙티브 점검 투어 리포트]`,
+                `전체 상태: ${summaryObj.overallStatus} (PASS ${counts.passed} / WARN ${counts.warned} / FAIL ${counts.failed})`,
+                `총 소요 시간: ${summaryObj.totalDurationMs || 0} ms`,
+                `점검 시각: ${summaryObj.completedAt || ''}`,
+                `대상 URL: ${window.location.href}`,
+                ``,
+                `[단계별 점검 결과 및 원인 힌트]`,
+            ];
+            (summaryObj.steps || []).forEach((s, idx) => {
+                lines.push(`${idx + 1}. [${s.status}] ${s.name} (${s.duration_ms || 0} ms)`);
+                lines.push(`   - 세부 결과: ${s.detail || ''}`);
+                if (s.hint) lines.push(`   - 원인/조치 힌트: ${s.hint}`);
+            });
+            if (summaryObj.aiDiagnosis) {
+                const diag = summaryObj.aiDiagnosis;
+                lines.push(``);
+                lines.push(`[진단 요약 (${diag.mode_label || diag.diagnosis_mode} · ${diag.model || ''})]`);
+                lines.push(diag.summary || '');
+                (diag.recommended_actions || []).forEach((act, i) => {
+                    lines.push(`  ${i + 1}) ${act}`);
+                });
+            }
+            lines.push(``);
+            lines.push(`[실행 로그 타임라인]`);
+            (summaryObj.logs || []).forEach(l => {
+                lines.push(`[${l.time}] [${l.level}] ${l.message}`);
+            });
+            return lines.join('\n');
+        }
+
+        function exportLiveTourReport(format) {
+            const summaryObj = window.__lastLiveTourResult;
+            if (!summaryObj) return;
+            const dateStr = new Date().toISOString().slice(0, 10);
+            if (format === 'json') {
+                const blob = new Blob([JSON.stringify(summaryObj, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `TechPrep-AI_live_tour_report_${dateStr}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            } else {
+                const text = formatLiveTourReportText(summaryObj);
+                const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `TechPrep-AI_live_tour_report_${dateStr}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        async function copyLiveTourReport(btnElem) {
+            const summaryObj = window.__lastLiveTourResult;
+            if (!summaryObj) return;
+            const text = formatLiveTourReportText(summaryObj);
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                if (btnElem) {
+                    const prev = btnElem.innerHTML;
+                    btnElem.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> <span>복사됨</span>';
+                    setTimeout(() => { btnElem.innerHTML = prev; }, 1600);
+                }
+            } catch (err) {
+                console.error('Failed to copy live tour report:', err);
             }
         }
 
@@ -2661,22 +2756,55 @@ ${r.content}
 
             const stepsHtml = (summaryObj.steps || []).map((s, i) => `
                 <div class="live-tour-step-card p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3" data-tour-step-id="${escapeHtml(s.id)}" data-tour-step-status="${escapeHtml(s.status)}">
-                    <div class="space-y-0.5 min-w-0">
+                    <div class="space-y-1 min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-black inline-flex items-center justify-center shrink-0">${i + 1}</span>
                             ${badge(s.status)}
                             <span class="font-bold text-slate-800 text-xs">${escapeHtml(s.name)}</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 break-words pl-7">${escapeHtml(s.detail || '')}</p>
+                        <p class="text-[11px] text-slate-600 break-words pl-7">${escapeHtml(s.detail || '')}</p>
+                        ${s.hint ? `<p class="live-tour-step-hint text-[10px] pl-7 font-medium ${s.status === 'FAIL' ? 'text-rose-700' : s.status === 'WARN' ? 'text-amber-700' : 'text-emerald-700'}"><i class="fa-solid fa-lightbulb mr-1"></i>${escapeHtml(s.hint)}</p>` : ''}
                     </div>
                     <span class="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">${Number(s.duration_ms || 0).toLocaleString()} ms</span>
                 </div>
             `).join('');
 
             const logsHtml = (summaryObj.logs || []).map(l => {
-                const lvClass = l.level === 'PASS' ? 'text-emerald-700' : l.level === 'FAIL' ? 'text-rose-700' : l.level === 'WARN' ? 'text-amber-700' : 'text-indigo-700';
-                return `<div class="font-mono text-[10px] flex items-start gap-2"><span class="text-slate-400 shrink-0">[${escapeHtml(l.time)}]</span><span class="font-bold shrink-0 ${lvClass}">${escapeHtml(l.level)}</span><span class="text-slate-700 break-words">${escapeHtml(l.message)}</span></div>`;
+                const lvBadge = l.level === 'PASS'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : l.level === 'FAIL'
+                        ? 'bg-rose-100 text-rose-800 border-rose-200'
+                        : l.level === 'WARN'
+                            ? 'bg-amber-100 text-amber-800 border-amber-200'
+                            : 'bg-sky-100 text-sky-800 border-sky-200';
+                return `<div class="font-mono text-[10px] flex items-start gap-2 border-l-2 border-slate-200 pl-2 py-0.5"><span class="text-slate-400 shrink-0">[${escapeHtml(l.time)}]</span><span class="px-1.5 rounded border text-[9px] font-bold shrink-0 ${lvBadge}">${escapeHtml(l.level)}</span><span class="text-slate-700 break-words">${escapeHtml(l.message)}</span></div>`;
             }).join('');
+
+            const diag = summaryObj.aiDiagnosis;
+            let diagHtml = '';
+            if (diag) {
+                const isAi = diag.diagnosis_mode === 'ai_llm';
+                const modeBadge = isAi
+                    ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[10px]"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>AI 진단</span>`
+                    : `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px]"><i class="fa-solid fa-shield-halved mr-1"></i>규칙 폴백</span>`;
+                const actionsHtml = (diag.recommended_actions || []).map(act => `<li class="text-[11px] text-slate-700">${escapeHtml(act)}</li>`).join('');
+                const fbReasonHtml = diag.fallback_reason ? `<div class="text-[10px] text-amber-700 mt-1"><i class="fa-solid fa-circle-info mr-1"></i>${escapeHtml(diag.fallback_reason)}</div>` : '';
+                diagHtml = `
+                    <div id="adm-live-tour-ai-diagnosis" data-diagnosis-mode="${escapeHtml(diag.diagnosis_mode || '')}" class="rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-white p-3.5 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5"><i class="fa-solid fa-stethoscope text-indigo-600"></i>점검 결과 진단 및 권장 조치</span>
+                                ${modeBadge}
+                                <span class="text-[10px] font-mono text-slate-500">${escapeHtml(diag.model || '')}</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(diag.generated_at || '')}</span>
+                        </div>
+                        <p class="text-xs text-slate-800 font-semibold leading-relaxed">${escapeHtml(diag.summary || '')}</p>
+                        ${fbReasonHtml}
+                        <ul class="list-disc ml-5 space-y-1">${actionsHtml}</ul>
+                    </div>
+                `;
+            }
 
             const counts = summaryObj.counts || { passed: 0, warned: 0, failed: 0 };
             body.innerHTML = `
@@ -2689,12 +2817,18 @@ ${r.content}
                             </span>
                             <span class="font-mono text-[11px] text-slate-600">${escapeHtml(window.location.href)}</span>
                         </div>
-                        <div class="flex items-center gap-3 text-[11px] text-slate-600 font-semibold">
+                        <div class="flex items-center flex-wrap gap-2 text-[11px] text-slate-600 font-semibold">
                             <span>PASS <strong class="text-emerald-700">${counts.passed}</strong> / WARN <strong class="text-amber-600">${counts.warned}</strong> / FAIL <strong class="text-rose-600">${counts.failed}</strong></span>
                             <span class="font-mono text-indigo-700 font-bold">총 ${Number(summaryObj.totalDurationMs || 0).toLocaleString()} ms</span>
-                            <span class="text-[10px] text-slate-400">${escapeHtml(summaryObj.completedAt || '')}</span>
+                            <div class="flex items-center gap-1 ml-1">
+                                <button id="btn-export-tour-json" type="button" onclick="exportLiveTourReport('json')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 hover:text-indigo-700 text-[10px] font-bold transition"><i class="fa-solid fa-file-code mr-1 text-indigo-500"></i>JSON 저장</button>
+                                <button id="btn-export-tour-txt" type="button" onclick="exportLiveTourReport('txt')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 hover:text-indigo-700 text-[10px] font-bold transition"><i class="fa-regular fa-file-lines mr-1 text-emerald-600"></i>텍스트 저장</button>
+                                <button id="btn-copy-tour-report" type="button" onclick="copyLiveTourReport(this)" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-slate-700 hover:text-indigo-700 text-[10px] font-bold transition"><i class="fa-regular fa-copy mr-1 text-slate-500"></i><span>복사</span></button>
+                            </div>
                         </div>
                     </div>
+
+                    ${diagHtml}
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                         ${stepsHtml}
@@ -2705,7 +2839,7 @@ ${r.content}
                             <span class="flex items-center gap-1.5"><i class="fa-solid fa-terminal text-indigo-500"></i>실시간 DOM 투어 실행 로그</span>
                             <span class="text-[10px] text-slate-400">런타임 에러 ${Number((summaryObj.runtimeErrors || []).length)}건</span>
                         </div>
-                        <div id="adm-live-tour-log-list" class="max-h-36 overflow-y-auto custom-scrollbar space-y-1 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                        <div id="adm-live-tour-log-list" class="max-h-40 overflow-y-auto custom-scrollbar space-y-1 bg-white p-2.5 rounded-lg border border-slate-200/80">
                             ${logsHtml || '<div class="text-[10px] text-slate-400">로그 없음</div>'}
                         </div>
                     </div>
@@ -2744,11 +2878,13 @@ ${r.content}
             window.addEventListener('unhandledrejection', onTourRej);
 
             const steps = [
-                { id: 'feed_and_cards', shortName: '피드', name: '① 메인 피드 로딩 및 기사 카드 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
-                { id: 'chatbot_widget', shortName: '챗봇', name: '② 챗봇 위젯 열기 및 입력창 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
-                { id: 'admin_and_report_tab', shortName: '관제·리포트', name: '③ 관리자 관제탑 및 [오늘의 AI 리포트] 탭 전환 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
-                { id: 'backend_and_runtime', shortName: '백엔드', name: '④ 백엔드 API 가용성 및 런타임 상태 점검', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
+                { id: 'feed_and_cards', shortName: '피드', name: '① 메인 피드 로딩 및 기사 카드 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중', hint: '' },
+                { id: 'chatbot_widget', shortName: '챗봇', name: '② 챗봇 위젯 열기 및 입력창 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중', hint: '' },
+                { id: 'admin_and_report_tab', shortName: '관제·리포트', name: '③ 관리자 관제탑 및 [오늘의 AI 리포트] 탭 전환 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중', hint: '' },
+                { id: 'backend_and_runtime', shortName: '백엔드', name: '④ 백엔드 API 가용성 및 런타임 상태 점검', status: 'PENDING', duration_ms: 0, detail: '대기 중', hint: '' },
             ];
+            const dataCounts = { article_cards: 0, checkpoints: 0, mentor_buttons: 0, saved_report_dates: 0 };
+            const apiChecks = [];
 
             const adminModal = document.getElementById('admin-modal');
             const chatPanel = document.getElementById('chat-panel');
@@ -2781,20 +2917,38 @@ ${r.content}
                         await moveTourPointerTo(checkpointBox, '🎯 TechPrep 면접·실무 체크포인트 확인', false, Math.round(stepDelay * 0.75));
                     }
 
-                    const cardCount = document.querySelectorAll('.article-card-item').length;
+                    const cardEls = Array.from(document.querySelectorAll('.article-card-item'));
+                    const cardCount = cardEls.length;
+                    const nonEmptyTitles = cardEls.filter(c => {
+                        const h2 = c.querySelector('h2');
+                        return h2 && h2.textContent.trim().length > 0;
+                    }).length;
+                    const checkpointQuestions = Array.from(document.querySelectorAll('.article-card-item .checkpoint-question'))
+                        .filter(el => el.textContent.trim().length > 5).length;
                     const checkpointCount = document.querySelectorAll('.article-card-item .techprep-checkpoint-box').length;
                     const mentorBtnCount = document.querySelectorAll('.article-card-item .btn-ask-ai-mentor').length;
                     const dupGrayTags = document.querySelectorAll('.article-card-item button[onclick*="filterByKeyword"]').length;
                     const mainVisible = Boolean(mainArea && !mainArea.classList.contains('hidden'));
 
+                    dataCounts.article_cards = cardCount;
+                    dataCounts.checkpoints = checkpointCount;
+                    dataCounts.mentor_buttons = mentorBtnCount;
+
                     s1.duration_ms = Math.round(performance.now() - t0);
-                    if (mainVisible && cardCount > 0 && checkpointCount > 0) {
-                        s1.status = dupGrayTags === 0 ? 'PASS' : 'WARN';
-                        s1.detail = `기사 카드 ${cardCount}건, 체크포인트 ${checkpointCount}건, AI 멘토 버튼 ${mentorBtnCount}건 확인 (중복 회색 태그 ${dupGrayTags}건)`;
+                    if (mainVisible && cardCount > 0 && nonEmptyTitles === cardCount && checkpointQuestions > 0 && mentorBtnCount > 0) {
+                        if (dupGrayTags === 0) {
+                            s1.status = 'PASS';
+                            s1.hint = '모든 노출 카드의 제목, 체크포인트 질문·AI 멘토 버튼이 정상 렌더링되었고 중복 회색 태그가 없습니다.';
+                        } else {
+                            s1.status = 'WARN';
+                            s1.hint = `카드 하단에 구형 회색 태그 버튼 ${dupGrayTags}건이 남아 있습니다. index.html 정적 파일 동기화를 확인하세요.`;
+                        }
+                        s1.detail = `기사 카드 ${cardCount}건(제목 ${nonEmptyTitles}건), 체크포인트 ${checkpointCount}건(질문 ${checkpointQuestions}건), AI 멘토 버튼 ${mentorBtnCount}건 확인`;
                         appendLiveTourHudLog(s1.status, `① 완료 (${s1.duration_ms}ms): ${s1.detail}`, tourLogs);
                     } else {
                         s1.status = 'FAIL';
-                        s1.detail = `메인 피드 표시 실패 (visible=${mainVisible}, cards=${cardCount}, checkpoints=${checkpointCount})`;
+                        s1.detail = `메인 피드 데이터/렌더링 이상 (visible=${mainVisible}, cards=${cardCount}, titles=${nonEmptyTitles}, checkpoints=${checkpointQuestions})`;
+                        s1.hint = '피드 JSON(/jobs_and_trends.json) 로딩 여부와 인증 상태(로그인 게이트 해제)를 점검하세요.';
                         appendLiveTourHudLog('FAIL', `① 실패: ${s1.detail}`, tourLogs);
                     }
                     updateLiveTourHudState(1, steps.length, s1.name, steps);
@@ -2812,9 +2966,10 @@ ${r.content}
                     const chatInput = document.getElementById('chat-input');
                     const chatCloseBtn = document.getElementById('chat-close-btn');
 
+                    const beforeHidden = Boolean(chatPanel && chatPanel.classList.contains('hidden'));
                     if (chatToggleBtn) {
                         await moveTourPointerTo(chatToggleBtn, '② 챗봇 위젯 클릭', true, stepDelay);
-                        if (chatPanel && chatPanel.classList.contains('hidden')) {
+                        if (beforeHidden) {
                             chatToggleBtn.click();
                         }
                         await sleepTour(Math.max(180, Math.round(stepDelay * 0.55)));
@@ -2822,7 +2977,7 @@ ${r.content}
 
                     const panelVisible = Boolean(chatPanel && !chatPanel.classList.contains('hidden'));
                     if (panelVisible && chatInput) {
-                        await moveTourPointerTo(chatInput, '② 챗봇 입력창 활성화 확인', true, stepDelay);
+                        await moveTourPointerTo(chatInput, '② 챗봇 입력창 상태·포커스 검증', true, stepDelay);
                         try { chatInput.focus(); } catch (e) {}
                     }
                     const inputVisible = Boolean(chatInput && chatInput.offsetParent !== null && !chatInput.disabled);
@@ -2836,15 +2991,23 @@ ${r.content}
                         }
                         await sleepTour(Math.max(120, Math.round(stepDelay * 0.35)));
                     }
+                    const restoredProperly = wasChatOpen || Boolean(chatPanel && chatPanel.classList.contains('hidden'));
 
                     s2.duration_ms = Math.round(performance.now() - t1);
-                    if (panelVisible && inputVisible) {
+                    if (panelVisible && inputVisible && restoredProperly) {
                         s2.status = 'PASS';
-                        s2.detail = '챗봇 패널(#chat-panel) 오픈 및 입력창(#chat-input) 활성화·포커스 정상 확인 후 원복 완료';
-                        appendLiveTourHudLog('PASS', `② 완료 (${s2.duration_ms}ms): 챗봇 위젯·입력창 정상`, tourLogs);
+                        s2.detail = '챗봇 패널 오픈 상태 전환 및 입력창(#chat-input) 활성화·포커스 후 원상 복원 검증 완료';
+                        s2.hint = '챗봇 토글 클릭에 따른 DOM 가시성 전환 및 입력 가능 상태가 정상입니다.';
+                        appendLiveTourHudLog('PASS', `② 완료 (${s2.duration_ms}ms): 챗봇 상태 전환·입력창 정상`, tourLogs);
+                    } else if (panelVisible && inputVisible) {
+                        s2.status = 'WARN';
+                        s2.detail = '챗봇 오픈·입력창은 정상이나 점검 후 자동 닫힘 복원이 완료되지 않았습니다.';
+                        s2.hint = '#chat-close-btn 이벤트 바인딩 상태를 확인하세요.';
+                        appendLiveTourHudLog('WARN', `② 경고: ${s2.detail}`, tourLogs);
                     } else {
                         s2.status = 'FAIL';
-                        s2.detail = `챗봇 위젯 점검 실패 (panelVisible=${panelVisible}, inputVisible=${inputVisible})`;
+                        s2.detail = `챗봇 위젯 상태 전환 실패 (panelVisible=${panelVisible}, inputVisible=${inputVisible})`;
+                        s2.hint = '#chat-toggle-btn 클릭 핸들러(toggleChat) 및 #chat-input disabled 속성을 점검하세요.';
                         appendLiveTourHudLog('FAIL', `② 실패: ${s2.detail}`, tourLogs);
                     }
                     updateLiveTourHudState(2, steps.length, s2.name, steps);
@@ -2876,10 +3039,12 @@ ${r.content}
                         await sleepTour(Math.max(200, Math.round(stepDelay * 0.6)));
                     }
 
+                    const dashView = document.getElementById('adm-view-dashboard');
                     const reportView = document.getElementById('adm-view-report');
                     const dlMdBtn = document.getElementById('btn-download-ai-report');
                     const dlJsonRulesBtn = document.getElementById('btn-download-login-rules-json');
                     const reportVisible = Boolean(reportView && !reportView.classList.contains('hidden'));
+                    const dashHidden = Boolean(dashView && dashView.classList.contains('hidden'));
                     const dlVisible = Boolean(dlMdBtn && dlMdBtn.offsetParent !== null);
 
                     if (dlVisible) {
@@ -2887,13 +3052,17 @@ ${r.content}
                     }
 
                     s3.duration_ms = Math.round(performance.now() - t2);
-                    if (reportVisible && dlVisible) {
-                        s3.status = 'PASS';
-                        s3.detail = `관제탑 오픈(admin 행=${adminRowPresent ? '확인' : '로딩중'}) ➔ [오늘의 AI 리포트] 전환, .md 저장 및 .json 버튼(${dlJsonRulesBtn ? '확인' : '누락'}) 렌더링 정상`;
-                        appendLiveTourHudLog('PASS', `③ 완료 (${s3.duration_ms}ms): 관제탑·AI 리포트 탭 전환 정상`, tourLogs);
+                    if (reportVisible && dashHidden && dlVisible) {
+                        s3.status = adminRowPresent ? 'PASS' : 'WARN';
+                        s3.detail = `관제탑 오픈(admin 행=${adminRowPresent ? '확인' : '대기'}) ➔ [오늘의 AI 리포트] 전환(#adm-view-dashboard 숨김/#adm-view-report 표시), .md·.json 버튼 렌더링 정상`;
+                        s3.hint = adminRowPresent
+                            ? '관리자 테이블 및 서브뷰 전환 상태가 일관되게 동작합니다.'
+                            : '회원 테이블에 admin 계정이 아직 로드되지 않았습니다. /api/admin/stats 응답을 확인하세요.';
+                        appendLiveTourHudLog(s3.status, `③ 완료 (${s3.duration_ms}ms): 관제탑·AI 리포트 탭 전환 정상`, tourLogs);
                     } else {
                         s3.status = 'FAIL';
-                        s3.detail = `관제탑 또는 AI 리포트 탭 렌더링 실패 (reportVisible=${reportVisible}, dlVisible=${dlVisible})`;
+                        s3.detail = `관제탑 또는 AI 리포트 탭 상태 전환 실패 (reportVisible=${reportVisible}, dashHidden=${dashHidden}, dlVisible=${dlVisible})`;
+                        s3.hint = 'switchAdminSubView("report") 및 #btn-subview-report 클릭 핸들러를 점검하세요.';
                         appendLiveTourHudLog('FAIL', `③ 실패: ${s3.detail}`, tourLogs);
                     }
                     updateLiveTourHudState(3, steps.length, s3.name, steps);
@@ -2917,32 +3086,57 @@ ${r.content}
 
                     let statusHttp = 0;
                     let meHttp = 0;
+                    let datesHttp = 0;
+                    let statusValid = false;
+                    let meValid = false;
+                    let datesValid = false;
                     let apiErrMsg = '';
                     try {
-                        const [resStatus, resMe] = await Promise.all([
+                        const [resStatus, resMe, resDates] = await Promise.all([
                             fetch(`${BACKEND_BASE_URL}/api/status`, { headers: getAuthHeaders() }),
-                            fetch(`${BACKEND_BASE_URL}/api/auth/me`, { headers: getAuthHeaders() })
+                            fetch(`${BACKEND_BASE_URL}/api/auth/me`, { headers: getAuthHeaders() }),
+                            fetch(`${BACKEND_BASE_URL}/api/admin/reports/dates`, { headers: getAuthHeaders() })
                         ]);
                         statusHttp = resStatus.status;
                         meHttp = resMe.status;
+                        datesHttp = resDates.status;
+
+                        const statusJson = await resStatus.json().catch(() => ({}));
+                        const meJson = await resMe.json().catch(() => ({}));
+                        const datesJson = await resDates.json().catch(() => ({}));
+
+                        statusValid = Boolean(statusHttp === 200 && statusJson && typeof statusJson.status === 'string');
+                        meValid = Boolean(meHttp === 200 && meJson && meJson.authenticated === true && meJson.user && meJson.user.username);
+                        datesValid = Boolean(datesHttp === 200 && datesJson && Array.isArray(datesJson.dates));
+                        if (datesValid) {
+                            dataCounts.saved_report_dates = datesJson.dates.length;
+                        }
+                        apiChecks.push(
+                            { endpoint: '/api/status', status: statusHttp, ok: statusValid },
+                            { endpoint: '/api/auth/me', status: meHttp, ok: meValid },
+                            { endpoint: '/api/admin/reports/dates', status: datesHttp, ok: datesValid }
+                        );
                     } catch (e) {
                         apiErrMsg = e && e.message ? e.message : String(e);
                     }
 
                     s4.duration_ms = Math.round(performance.now() - t3);
-                    if (statusHttp === 200 && meHttp === 200 && runtimeErrors.length === 0) {
+                    if (statusValid && meValid && datesValid && runtimeErrors.length === 0) {
                         s4.status = 'PASS';
-                        s4.detail = `GET /api/status (HTTP 200), GET /api/auth/me (HTTP 200), 투어 중 런타임 에러 0건 확인`;
-                        appendLiveTourHudLog('PASS', `④ 완료 (${s4.duration_ms}ms): 백엔드 API·세션·런타임 정상`, tourLogs);
-                    } else if (statusHttp === 200 && runtimeErrors.length === 0) {
+                        s4.detail = `/api/status(200), /api/auth/me(200·인증됨), /api/admin/reports/dates(200·${dataCounts.saved_report_dates}건), 런타임 에러 0건 검증`;
+                        s4.hint = '핵심 백엔드 API 스키마·인증 세션·리포트 목록 조회가 모두 정상입니다.';
+                        appendLiveTourHudLog('PASS', `④ 완료 (${s4.duration_ms}ms): API 응답·필수 필드·런타임 정상`, tourLogs);
+                    } else if (statusValid && runtimeErrors.length === 0) {
                         s4.status = 'WARN';
-                        s4.detail = `GET /api/status (HTTP ${statusHttp}), GET /api/auth/me (HTTP ${meHttp}), 런타임 에러 0건`;
+                        s4.detail = `/api/status=${statusHttp}(${statusValid}), /api/auth/me=${meHttp}(${meValid}), /api/admin/reports/dates=${datesHttp}(${datesValid}), 런타임 에러 0건`;
+                        s4.hint = '일부 관리자 인증/리포트 API 응답 필드를 확인하세요(세션 만료 또는 권한 문제 가능).';
                         appendLiveTourHudLog('WARN', `④ 경고: ${s4.detail}`, tourLogs);
                     } else {
                         s4.status = 'FAIL';
                         s4.detail = apiErrMsg
                             ? `백엔드 상태 API 호출 오류: ${apiErrMsg}`
-                            : `API 상태 이상 (/api/status=${statusHttp}, /api/auth/me=${meHttp}, runtimeErrors=${runtimeErrors.length})`;
+                            : `API 검증 실패 (/api/status=${statusHttp}, /api/auth/me=${meHttp}, /api/admin/reports/dates=${datesHttp}, runtimeErrors=${runtimeErrors.length})`;
+                        s4.hint = '백엔드 프로세스 기동 여부, DB 연결 상태 및 브라우저 콘솔 런타임 에러를 점검하세요.';
                         appendLiveTourHudLog('FAIL', `④ 실패: ${s4.detail}`, tourLogs);
                     }
                     updateLiveTourHudState(4, steps.length, s4.name, steps);
@@ -2963,11 +3157,56 @@ ${r.content}
                 let overallStatus = 'PASS';
                 if (liveTourAbortRequested) {
                     overallStatus = 'ABORTED';
-                    steps.forEach(s => { if (s.status === 'PENDING' || s.status === 'RUNNING') { s.status = 'ABORTED'; s.detail = '사용자 요청으로 중단됨'; } });
+                    steps.forEach(s => { if (s.status === 'PENDING' || s.status === 'RUNNING') { s.status = 'ABORTED'; s.detail = '사용자 요청으로 중단됨'; s.hint = '사용자가 투어를 중단했습니다.'; } });
                 } else if (failed > 0) {
                     overallStatus = 'FAIL';
                 } else if (warned > 0) {
                     overallStatus = 'WARN';
+                }
+
+                // AI 진단 요약 요청 (LLM 실패·미설정 시 백엔드 또는 클라이언트 안전 규칙 폴백)
+                let aiDiagnosis = null;
+                if (!liveTourAbortRequested) {
+                    appendLiveTourHudLog('INFO', '점검 결과를 바탕으로 AI 진단 및 권장 조치를 생성 중입니다...', tourLogs);
+                    try {
+                        const diagRes = await fetch(`${BACKEND_BASE_URL}/api/healthcheck/ai-diagnosis`, {
+                            method: 'POST',
+                            headers: getAuthHeaders(),
+                            body: JSON.stringify({
+                                overall_status: overallStatus,
+                                total_duration_ms: totalDurationMs,
+                                steps,
+                                api_checks: apiChecks,
+                                data_counts: dataCounts,
+                                runtime_errors: runtimeErrors
+                            })
+                        });
+                        if (diagRes.ok) {
+                            aiDiagnosis = await diagRes.json();
+                        }
+                    } catch (diagErr) {
+                        console.warn('AI diagnosis endpoint fallback:', diagErr);
+                    }
+                    if (!aiDiagnosis) {
+                        aiDiagnosis = {
+                            diagnosis_mode: 'rule_fallback',
+                            mode_label: '규칙 폴백',
+                            model: 'Client Telemetry Rule Engine',
+                            overall_status: overallStatus,
+                            summary: `총 ${steps.length}단계 점검 완료 (PASS ${passed} / WARN ${warned} / FAIL ${failed}, 소요 ${totalDurationMs}ms).`,
+                            recommended_actions: [
+                                failed > 0 ? '실패 단계의 원인 힌트와 API 응답 코드를 우선 점검하세요.' : '핵심 UI·API 흐름이 정상이므로 정기 스모크 진단을 유지하세요.',
+                                '필요 시 JSON/텍스트 리포트를 내려받아 운영 이력으로 보관하세요.'
+                            ],
+                            fallback_reason: '진단 API 미응답으로 클라이언트 규칙 폴백이 적용되었습니다.',
+                            generated_at: new Date().toLocaleString('ko-KR')
+                        };
+                    }
+                    appendLiveTourHudLog(
+                        aiDiagnosis.diagnosis_mode === 'ai_llm' ? 'PASS' : 'INFO',
+                        `진단 완료 [${aiDiagnosis.mode_label || aiDiagnosis.diagnosis_mode}]: ${aiDiagnosis.summary}`,
+                        tourLogs
+                    );
                 }
 
                 const completedAt = new Date().toLocaleString('ko-KR');
@@ -2976,9 +3215,12 @@ ${r.content}
                     totalDurationMs,
                     completedAt,
                     counts: { passed, warned, failed, total: steps.length },
+                    dataCounts,
+                    apiChecks,
                     steps,
                     logs: tourLogs,
-                    runtimeErrors
+                    runtimeErrors,
+                    aiDiagnosis
                 };
                 window.__lastLiveTourResult = finalSummary;
 

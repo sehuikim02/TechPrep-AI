@@ -459,3 +459,209 @@ def run_live_smoke_check(
         res = run_http_fallback_smoke_check(normalized_url, fallback_reason=reason)
         res["launch_options"] = {"headless": bool(headless), "slow_mo_ms": clamped_slow_mo}
         return res
+
+
+def _build_rule_fallback_healthcheck_diagnosis(
+    overall_status: str,
+    total_duration_ms: int,
+    steps: List[Dict[str, Any]],
+    api_checks: Optional[List[Dict[str, Any]]] = None,
+    data_counts: Optional[Dict[str, Any]] = None,
+    runtime_errors: Optional[List[str]] = None,
+    fallback_reason: Optional[str] = None,
+) -> Dict[str, Any]:
+    """LLM 미설정·오류·타임아웃 시 점검 텔레메트리 기반으로 안전한 규칙 폴백 진단을 생성합니다."""
+    failed_steps = [s for s in steps if str(s.get("status", "")).upper() == "FAIL"]
+    warn_steps = [s for s in steps if str(s.get("status", "")).upper() == "WARN"]
+    err_list = runtime_errors or []
+    counts = data_counts or {}
+
+    actions: List[str] = []
+    if failed_steps:
+        names = ", ".join(str(s.get("name") or s.get("id") or "단계") for s in failed_steps[:3])
+        summary = (
+            f"라이브 점검 투어에서 총 {len(failed_steps)}건의 실패({names})가 감지되어 즉시 조치가 필요합니다 "
+            f"(전체 상태: {overall_status}, 소요 {total_duration_ms:,}ms)."
+        )
+        for s in failed_steps[:2]:
+            hint = str(s.get("hint") or s.get("detail") or "DOM/API 상태를 점검하세요.")
+            actions.append(f"[{s.get('name', s.get('id', '실패 항목'))}] {hint}")
+    elif warn_steps or err_list:
+        names = ", ".join(str(s.get("name") or s.get("id") or "단계") for s in warn_steps[:3]) or "런타임 경고"
+        summary = (
+            f"핵심 화면 흐름은 동작하지만 경고 {len(warn_steps)}건({names}) 및 런타임 오류 {len(err_list)}건이 확인되었습니다."
+        )
+        for s in warn_steps[:2]:
+            hint = str(s.get("hint") or s.get("detail") or "세부 지표를 확인하세요.")
+            actions.append(f"[{s.get('name', s.get('id', '경고 항목'))}] {hint}")
+    else:
+        cards = counts.get("article_cards", "-")
+        checkpoints = counts.get("checkpoints", "-")
+        summary = (
+            f"피드(기사 카드 {cards}건, 체크포인트 {checkpoints}건)·챗봇·관제탑/AI 리포트·백엔드 API 등 "
+            f"모든 {len(steps)}단계 점검이 정상 통과했습니다 (런타임 오류 0건, 총 {total_duration_ms:,}ms)."
+        )
+        actions.append("현재 핵심 UI·API 흐름이 정상이므로 정기 스모크 진단 및 /api/admin/stats 추이를 지속 모니터링하세요.")
+
+    if err_list:
+        actions.append(f"감지된 브라우저 런타임 오류({len(err_list)}건: {str(err_list[0])[:90]})의 스택 트레이스를 감사 로그에서 확인하세요.")
+
+    api_failures = [a for a in (api_checks or []) if not a.get("ok", True)]
+    if api_failures:
+        ep = api_failures[0].get("endpoint", "API")
+        st = api_failures[0].get("status", "-")
+        actions.append(f"응답 이상이 감지된 {ep}(HTTP {st}) 엔드포인트의 백엔드 로그와 인증/DB 연결 상태를 점검하세요.")
+
+    if len(actions) < 2:
+        actions.append("배포 직후에는 [실시간 헬스체크] 탭에서 '서버 스모크 진단'과 '라이브 점검 투어'를 함께 실행해 회귀를 예방하세요.")
+
+    return {
+        "diagnosis_mode": "rule_fallback",
+        "mode_label": "규칙 폴백",
+        "model": "TechPrep Telemetry Rule Engine",
+        "overall_status": overall_status,
+        "summary": summary,
+        "recommended_actions": actions[:3],
+        "fallback_reason": fallback_reason,
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }
+
+
+def generate_healthcheck_ai_diagnosis(
+    overall_status: str,
+    total_duration_ms: int,
+    steps: List[Dict[str, Any]],
+    api_checks: Optional[List[Dict[str, Any]]] = None,
+    data_counts: Optional[Dict[str, Any]] = None,
+    runtime_errors: Optional[List[str]] = None,
+    llm_caller=None,
+) -> Dict[str, Any]:
+    """
+    라이브 인터랙티브 점검 투어 결과를 바탕으로 AI 진단 요약과 권장 조치 2~3가지를 생성합니다.
+    1순위: 프로젝트 기존 Gemini LLM 연동(`call_gemini_api`)
+    2순위: LLM 미설정·실패·타임아웃 시 500 에러 없이 규칙 기반 안전 폴백 반환
+    """
+    import json as _json
+    import re as _re
+
+    telemetry_snapshot = {
+        "overall_status": overall_status,
+        "total_duration_ms": total_duration_ms,
+        "steps": [
+            {
+                "id": s.get("id"),
+                "name": s.get("name"),
+                "status": s.get("status"),
+                "duration_ms": s.get("duration_ms"),
+                "detail": s.get("detail"),
+                "hint": s.get("hint"),
+            }
+            for s in (steps or [])
+        ],
+        "api_checks": api_checks or [],
+        "data_counts": data_counts or {},
+        "runtime_errors": (runtime_errors or [])[:10],
+    }
+
+    if llm_caller is None:
+        try:
+            from backend.main import call_gemini_api as _default_caller
+            llm_caller = _default_caller
+        except Exception as imp_err:
+            return _build_rule_fallback_healthcheck_diagnosis(
+                overall_status=overall_status,
+                total_duration_ms=total_duration_ms,
+                steps=steps,
+                api_checks=api_checks,
+                data_counts=data_counts,
+                runtime_errors=runtime_errors,
+                fallback_reason=f"LLM 호출기 로드 불가({imp_err.__class__.__name__})로 규칙 폴백으로 전환되었습니다.",
+            )
+
+    sys_prompt = (
+        "당신은 TechPrep-AI SRE/DevOps 진단 전문가입니다. "
+        "전달된 라이브 화면 점검 텔레메트리 JSON만 근거로 한국어 진단 요약(summary)과 "
+        "실행 가능한 권장 조치 2~3개(recommended_actions)를 반드시 순수 JSON 형식으로만 응답하세요. "
+        '형식: {"summary": "...", "recommended_actions": ["...", "..."]}'
+    )
+    user_prompt = (
+        "다음 라이브 인터랙티브 점검 투어 결과를 분석해 핵심 진단 요약과 권장 조치 2~3가지를 JSON으로 작성해 주세요:\n"
+        + _json.dumps(telemetry_snapshot, ensure_ascii=False, indent=2)
+    )
+
+    try:
+        reply_text, used_model, *_ = llm_caller(user_prompt, sys_prompt)
+    except Exception as exc:
+        return _build_rule_fallback_healthcheck_diagnosis(
+            overall_status=overall_status,
+            total_duration_ms=total_duration_ms,
+            steps=steps,
+            api_checks=api_checks,
+            data_counts=data_counts,
+            runtime_errors=runtime_errors,
+            fallback_reason=f"LLM 호출 예외({exc.__class__.__name__})로 규칙 폴백으로 전환되었습니다.",
+        )
+
+    if not reply_text:
+        return _build_rule_fallback_healthcheck_diagnosis(
+            overall_status=overall_status,
+            total_duration_ms=total_duration_ms,
+            steps=steps,
+            api_checks=api_checks,
+            data_counts=data_counts,
+            runtime_errors=runtime_errors,
+            fallback_reason="Gemini API 키 미설정 또는 외부 네트워크/할당량 제약으로 규칙 폴백으로 전환되었습니다.",
+        )
+
+    parsed_summary = ""
+    parsed_actions: List[str] = []
+    try:
+        cleaned = _re.sub(r"^```(?:json)?\s*|\s*```$", "", reply_text.strip(), flags=_re.IGNORECASE)
+        obj = _json.loads(cleaned)
+        if isinstance(obj, dict):
+            parsed_summary = str(obj.get("summary") or "").strip()
+            raw_actions = obj.get("recommended_actions")
+            if isinstance(raw_actions, list):
+                parsed_actions = [str(a).strip() for a in raw_actions if str(a).strip()][:3]
+    except Exception:
+        lines = [ln.strip(" -*•\t") for ln in reply_text.splitlines() if ln.strip()]
+        if lines:
+            parsed_summary = lines[0][:400]
+            parsed_actions = [ln[:240] for ln in lines[1:4] if ln]
+
+    if not parsed_summary:
+        return _build_rule_fallback_healthcheck_diagnosis(
+            overall_status=overall_status,
+            total_duration_ms=total_duration_ms,
+            steps=steps,
+            api_checks=api_checks,
+            data_counts=data_counts,
+            runtime_errors=runtime_errors,
+            fallback_reason="LLM 응답 파싱 실패로 규칙 폴백으로 전환되었습니다.",
+        )
+
+    if len(parsed_actions) < 2:
+        fb = _build_rule_fallback_healthcheck_diagnosis(
+            overall_status=overall_status,
+            total_duration_ms=total_duration_ms,
+            steps=steps,
+            api_checks=api_checks,
+            data_counts=data_counts,
+            runtime_errors=runtime_errors,
+        )
+        for act in fb["recommended_actions"]:
+            if len(parsed_actions) >= 3:
+                break
+            if act not in parsed_actions:
+                parsed_actions.append(act)
+
+    return {
+        "diagnosis_mode": "ai_llm",
+        "mode_label": "AI 진단",
+        "model": used_model or "Google Gemini",
+        "overall_status": overall_status,
+        "summary": parsed_summary,
+        "recommended_actions": parsed_actions[:3],
+        "fallback_reason": None,
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"),
+    }
