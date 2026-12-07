@@ -12,11 +12,13 @@ Antigravity MCP 클라이언트에 제공하는 Stdio MCP 서버입니다.
 4. 민감 컬럼 마스킹: `password_hash`, `password`, `secret`, `token`, `api_key` 자동 가림
 """
 
+import datetime
 import json
 import os
 import re
 import sqlite3
 import sys
+import threading
 from contextlib import contextmanager
 from typing import Any, Dict, List, Optional
 from urllib.parse import quote
@@ -45,6 +47,33 @@ _ALLOWED_START_PATTERN = re.compile(
 )
 _SAFE_TABLE_NAME_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _SENSITIVE_COLUMNS = {"password_hash", "password", "secret", "api_key", "access_token", "refresh_token"}
+_LOG_LOCK = threading.Lock()
+DEFAULT_MCP_LOG_PATH = os.path.join(PROJECT_ROOT, "logs", "mcp_calls.log")
+
+
+def get_mcp_calls_log_path() -> str:
+    """MCP 도구 호출 감사 로그 파일 경로를 반환합니다."""
+    return os.environ.get("MCP_CALLS_LOG_PATH", DEFAULT_MCP_LOG_PATH).strip() or DEFAULT_MCP_LOG_PATH
+
+
+def _record_mcp_call(tool_name: str, summary: str, status: str = "OK") -> None:
+    """
+    MCP 도구 호출마다 1줄씩 'MCP 경유' 호출 로그를 기록합니다.
+    비밀번호, API 키, DB 접속 문자열 등 민감 정보는 절대 기록하지 않습니다.
+    """
+    try:
+        log_path = get_mcp_calls_log_path()
+        parent_dir = os.path.dirname(os.path.abspath(log_path))
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+        ts = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        safe_summary = re.sub(r"[\r\n]+", " ", str(summary or "")).strip()[:240]
+        line = f"[{ts}] [MCP 경유] server=techprep-db tool={tool_name} status={status} {safe_summary}\n"
+        with _LOG_LOCK:
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(line)
+    except Exception as log_err:
+        print(f"⚠️ [techprep-db MCP] mcp_calls.log 기록 생략: {log_err}", file=sys.stderr)
 
 
 def validate_readonly_sql(sql: str) -> str:
@@ -144,6 +173,7 @@ def get_db_status() -> str:
         "sqlite_path": None if use_pg else (os.environ.get("SQLITE_DB_PATH", DB_PATH).strip() or DB_PATH),
         "tables": tables_info,
     }
+    _record_mcp_call("get_db_status", f"engine={result['engine']} tables={len(tables_info)}")
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
@@ -152,6 +182,7 @@ def describe_table(table_name: str) -> str:
     """지정된 테이블의 컬럼 스키마 정보를 읽기 전용으로 조회합니다."""
     tbl = (table_name or "").strip()
     if not _SAFE_TABLE_NAME_PATTERN.match(tbl):
+        _record_mcp_call("describe_table", "reason=invalid_table_name", status="BLOCKED")
         raise ValueError(f"유효하지 않은 테이블 이름입니다: {table_name}")
 
     use_pg = is_postgres()
@@ -169,6 +200,7 @@ def describe_table(table_name: str) -> str:
             cursor.execute(f"PRAGMA table_info({tbl})")
             cols = [format_row_dict(r) for r in cursor.fetchall()]
 
+    _record_mcp_call("describe_table", f"table={tbl} columns={len(cols)}")
     return json.dumps({"table": tbl, "columns": cols}, ensure_ascii=False, indent=2)
 
 
@@ -178,7 +210,12 @@ def query_readonly_sql(sql: str, max_rows: int = 50) -> str:
     읽기 전용 안전 모드에서 SELECT/WITH SQL 쿼리를 실행합니다.
     최대 반환 행 수(기본 50, 상한 200)가 강제되며 민감 컬럼(password_hash 등)은 자동 마스킹됩니다.
     """
-    safe_sql = validate_readonly_sql(sql)
+    try:
+        safe_sql = validate_readonly_sql(sql)
+    except ValueError:
+        _record_mcp_call("query_readonly_sql", "reason=readonly_guard_blocked", status="BLOCKED")
+        raise
+
     limit = max(1, min(int(max_rows), 200))
 
     with get_readonly_cursor() as cursor:
@@ -188,6 +225,7 @@ def query_readonly_sql(sql: str, max_rows: int = 50) -> str:
     truncated = len(rows) > limit
     safe_rows = [_redact_sensitive_fields(format_row_dict(r)) for r in rows[:limit]]
 
+    _record_mcp_call("query_readonly_sql", f"rows={len(safe_rows)} truncated={truncated}")
     return json.dumps(
         {
             "row_count": len(safe_rows),
@@ -216,6 +254,11 @@ def analyze_login_failure_rules(
         account_threshold=account_threshold,
         ip_threshold=ip_threshold,
     )
+    summary = res.get("summary", {})
+    _record_mcp_call(
+        "analyze_login_failure_rules",
+        f"lookback_days={lookback_days} attempts={summary.get('total_login_attempts', 0)} failures={summary.get('total_failures', 0)} bursts={summary.get('detected_burst_count', 0)}",
+    )
     return json.dumps(res, ensure_ascii=False, indent=2)
 
 
@@ -233,6 +276,11 @@ def extract_bookmarked_expiring_topics(
         retention_days=retention_days,
         expiring_soon_days=expiring_soon_days,
         top_n=top_n,
+    )
+    summary = res.get("summary", {})
+    _record_mcp_call(
+        "extract_bookmarked_expiring_topics",
+        f"retention_days={retention_days} expired_protected={summary.get('expired_protected_count', 0)} expiring_soon={summary.get('expiring_soon_bookmarked_count', 0)} cleanup_candidates={summary.get('unbookmarked_cleanup_candidate_count', 0)}",
     )
     return json.dumps(res, ensure_ascii=False, indent=2)
 

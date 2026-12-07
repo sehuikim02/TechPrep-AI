@@ -218,8 +218,11 @@ def test_expiring_bookmarked_topics_extraction(isolated_sqlite_db, monkeypatch):
     assert "인프라/DevOps" in [c["category"] for c in res["popular_categories"]]
 
 
-def test_db_mcp_readonly_guard_and_redaction(isolated_sqlite_db):
-    # 1. Dangerous / non-read SQL must be rejected
+def test_db_mcp_readonly_guard_and_redaction(isolated_sqlite_db, tmp_path, monkeypatch):
+    log_file = tmp_path / "mcp_calls.log"
+    monkeypatch.setenv("MCP_CALLS_LOG_PATH", str(log_file))
+
+    # 1. Dangerous / non-read SQL must be rejected (and logged as BLOCKED)
     for bad_sql in [
         "DELETE FROM users",
         "UPDATE users SET role='admin'",
@@ -231,6 +234,9 @@ def test_db_mcp_readonly_guard_and_redaction(isolated_sqlite_db):
         with pytest.raises(ValueError):
             db_mcp_server.validate_readonly_sql(bad_sql)
 
+    with pytest.raises(ValueError):
+        db_mcp_server.query_readonly_sql("DELETE FROM users")
+
     # 2. Safe SELECT works and redacts password_hash
     raw = db_mcp_server.query_readonly_sql("SELECT id, username, password_hash, role FROM users")
     parsed = json.loads(raw)
@@ -238,7 +244,7 @@ def test_db_mcp_readonly_guard_and_redaction(isolated_sqlite_db):
     assert parsed["rows"][0]["username"] == "admin"
     assert parsed["rows"][0]["password_hash"] == "***REDACTED***"
 
-    # 3. DB status & describe_table work in read-only mode
+    # 3. DB status, describe_table, and automation MCP tools work & append 'MCP 경유' logs
     status_data = json.loads(db_mcp_server.get_db_status())
     assert status_data["engine"] == "sqlite"
     assert status_data["readonly_mode"] is True
@@ -247,6 +253,20 @@ def test_db_mcp_readonly_guard_and_redaction(isolated_sqlite_db):
     desc_data = json.loads(db_mcp_server.describe_table("login_logs"))
     assert desc_data["table"] == "login_logs"
     assert any(c["name"] == "failure_reason" for c in desc_data["columns"])
+
+    rules_data = json.loads(db_mcp_server.analyze_login_failure_rules(lookback_days=0))
+    assert rules_data["status"] == "success"
+
+    topics_data = json.loads(db_mcp_server.extract_bookmarked_expiring_topics(retention_days=30))
+    assert topics_data["status"] == "success"
+
+    # 4. Verify mcp_calls.log contains 'MCP 경유' lines and leaks zero secrets
+    log_text = log_file.read_text(encoding="utf-8")
+    log_lines = log_text.splitlines()
+    assert len(log_lines) == 6  # 1 BLOCKED + 5 OK calls
+    assert all("MCP 경유" in ln for ln in log_lines)
+    assert "status=BLOCKED" in log_lines[0]
+    assert "secretFakeHashValueShouldNeverLeak" not in log_text
 
 
 def test_admin_automation_endpoints_require_auth_and_succeed(isolated_sqlite_db):

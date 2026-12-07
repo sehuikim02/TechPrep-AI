@@ -8,7 +8,8 @@
       ],
       "env": {
         "DB_READONLY": "true",
-        "SQLITE_DB_PATH": "/home/aws01/devops-copilot/data/app.db"
+        "SQLITE_DB_PATH": "/home/aws01/devops-copilot/data/app.db",
+        "MCP_CALLS_LOG_PATH": "/home/aws01/devops-copilot/logs/mcp_calls.log"
       }
     }
   }

@@ -55,6 +55,9 @@
 7. **DB MCP (읽기 전용 안전 모드) 및 DB 운영 자동화 2종 원칙**:
    - **DB MCP 플러그인 위치**: `.agents/plugins/techprep-db-mcp/plugin.json` 및 `.agents/plugins/techprep-db-mcp/mcp_config.json` (서버 키: `techprep-db`, 기존 `playwright-mcp`와 독립 분리).
    - **안전 모드 및 비밀키 보호**: [backend/db_mcp_server.py](./backend/db_mcp_server.py)는 로컬 SQLite(`data/app.db`, `mode=ro` + `PRAGMA query_only=ON`)와 외부 PostgreSQL(`DATABASE_URL` 환경변수 참조, `readonly=True` 세션) 양쪽을 읽기 전용으로 지원하며, `SELECT`/`WITH`/`PRAGMA table_info` 외 모든 쓰기·DDL·멀티 쿼리를 차단하고 `password_hash` 등 민감 컬럼을 자동 마스킹합니다. 접속 문자열·비밀번호는 절대 설정 파일이나 코드에 하드코딩하지 않습니다.
+   - **MCP 호출 감사 로그 (`logs/mcp_calls.log`) 및 Python 클라이언트 직접 검증**:
+     - DB MCP 도구가 호출될 때마다 `~/devops-copilot/logs/mcp_calls.log`(`MCP_CALLS_LOG_PATH` 환경변수로 경로 변경 가능, `.gitignore`의 `*.log`로 커밋 제외)에 `[MCP 경유]` 문구와 도구명·상태·비민감 요약이 1줄씩 기록됩니다(비밀번호/API 키/DB URL 미기록).
+     - 실제 Stdio MCP 프로토콜 직접 검증: `/home/aws01/miniconda3/envs/antigravity/bin/python -u scripts/verify_db_mcp_client.py` 실행 후 `tail -n 5 logs/mcp_calls.log`로 `'MCP 경유'` 로그 증가를 확인합니다.
    - **DB 기반 운영 자동화 2종 ([backend/db_automation.py](./backend/db_automation.py))**:
      1) **로그인 실패 급증 패턴 분석 및 보안 알림 규칙 생성**: MCP 도구 `analyze_login_failure_rules` 또는 관리자 API `GET /api/admin/automation/login-alert-rules`(?download=true 지원)로 시간대·계정·IP·원인·단기 급증(Burst) 패턴과 임계치 기반 규칙(`RULE-AUTH-001`~`004`)을 산출하며, '오늘의 AI 리포트' 생성 시 컨텍스트로 자동 연계됩니다.
      2) **30일 경과·만료 임박 기사 중 북마크 인기 주제 추출**: MCP 도구 `extract_bookmarked_expiring_topics` 또는 관리자 API `GET /api/admin/automation/expiring-bookmark-topics`(?download=true 지원) 및 `GET /api/admin/articles/cleanup-preview`(`bookmarked_popular_topics` 필드)로 북마크 보호 기사 및 만료 임박 기사의 인기 카테고리·키워드·기사 목록을 추출합니다.
