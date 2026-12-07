@@ -1061,22 +1061,42 @@ async def admin_generate_daily_report(
     reply_text = None
     used_model = None
     p_tok, c_tok, t_tok = 0, 0, 0
+    crew_fallback_text = None
+    crew_fallback_model = None
     try:
         from backend.crew_pipeline import run_devops_audit_pipeline
         crew_data = dict(date_data)
         crew_data["total_articles"] = total_articles_count
-        crew_res = run_devops_audit_pipeline(target_date, raw_data=crew_data)
-        if crew_res and crew_res.get("report_content"):
+        crew_res = await asyncio.to_thread(run_devops_audit_pipeline, target_date, crew_data)
+        if crew_res and crew_res.get("mode") == "crewai_multi_agent" and crew_res.get("report_content"):
             reply_text = crew_res["report_content"]
-            used_model = crew_res.get("model") or ("CrewAI Multi-Agent" if crew_res.get("mode") == "crewai_multi_agent" else "Rule-based Diagnostic Fallback")
+            used_model = crew_res.get("model") or "CrewAI (gemini-2.5-flash)"
+        elif crew_res and crew_res.get("report_content"):
+            err_cat = crew_res.get("error_category", "UNKNOWN")
+            err_detail = crew_res.get("error_detail", "")
+            print(f"⚠️ [Main] CrewAI 비정상 완료 (mode={crew_res.get('mode')}, category={err_cat}): {err_detail}")
+            crew_fallback_text = crew_res["report_content"]
+            crew_fallback_model = crew_res.get("model") or f"Rule-based Diagnostic Fallback ({err_cat})"
+            # 패키지 미설치/LLM 초기화 오류 등 API 키는 유효하나 CrewAI만 구동 불가한 경우에만 단일 Gemini 2차 시도
+            if err_cat in ("PACKAGE_MISSING", "LLM_INIT_ERROR"):
+                print("ℹ️ [Main] CrewAI 초기화 불가 상태이므로 단일 Gemini LLM 2차 폴백을 시도합니다.")
+                fb_reply, fb_model, p_tok, c_tok, t_tok = await asyncio.to_thread(
+                    call_gemini_api, prompt_content, system_instruction
+                )
+                if fb_reply:
+                    reply_text = fb_reply
+                    used_model = f"{fb_model} (Single-LLM Fallback)"
+            if not reply_text:
+                reply_text = crew_fallback_text
+                used_model = crew_fallback_model
     except Exception as crew_err:
-        print(f"⚠️ [Main] CrewAI 파이프라인 연동 예외 ({crew_err}). 단일 Gemini LLM 직접 호출로 전환합니다.")
+        import traceback
+        print(f"⚠️ [Main] CrewAI 파이프라인 연동 예외 ({crew_err}). 단일 Gemini LLM 직접 호출로 전환합니다.\n{traceback.format_exc()}")
 
-    # CrewAI에서 내용이 도출되지 않았을 경우 기존 단일 LLM 호출 폴백
+    # CrewAI에서 내용이 전혀 도출되지 않았을 경우 기존 단일 LLM 호출 폴백
     if not reply_text:
-        reply_text, used_model, p_tok, c_tok, t_tok = call_gemini_api(
-            full_prompt=prompt_content,
-            system_prompt=system_instruction
+        reply_text, used_model, p_tok, c_tok, t_tok = await asyncio.to_thread(
+            call_gemini_api, prompt_content, system_instruction
         )
 
     # 폴백 리포트 (API 키 미설정 또는 호출 실패 시 안전 처리)

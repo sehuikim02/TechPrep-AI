@@ -29,9 +29,9 @@ def test_agentic_navigation_to_article(page_with_telemetry):
     page.click("#chat-toggle-btn")
     expect(page.locator("#chat-panel")).to_be_visible()
 
-    # 3. Ask navigation query
+    # 3. Ask navigation query (use high-coverage domain keyword resilient to 30-day cleanup)
     chat_input = page.locator("#chat-input")
-    chat_input.fill("쿠버네티스 관련 기사 찾아서 보여줘")
+    chat_input.fill("AWS 관련 기사 찾아서 보여줘")
     chat_input.press("Enter")
 
     # Wait for answer and UI action badge to be rendered

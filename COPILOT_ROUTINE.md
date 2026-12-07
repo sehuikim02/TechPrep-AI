@@ -36,7 +36,8 @@
    - `frontend/index.html`을 수정한 경우, 배포 루트의 `index.html`에도 동일하게 반영(`cp frontend/index.html index.html`)합니다.
 4. **CrewAI 멀티 에이전트 파이프라인 및 '오늘의 AI 리포트' 연동 원칙**:
    - `crew_pipeline.py` 등 CrewAI 모듈 구동 시 원격 OTLP 전송 및 대화형 프롬프트 대기로 인한 블로킹을 원천 차단하기 위해 `CREWAI_TRACING_ENABLED=false`, `CREWAI_DISABLE_TELEMETRY=true`, `OTEL_SDK_DISABLED=true`, `CREWAI_TESTING=true`를 필수로 적용합니다.
-   - CrewAI `LLM` 설정 시 Google GenAI 클라이언트 옵션에 `retry_options=HttpRetryOptions(attempts=1)` 및 타임아웃을 명시하고, 각 Agent에 `max_iter`, `max_retry_limit`, `max_execution_time`을 엄격히 부여하여 할당량 소진(429)이나 네트워크 장애 시에도 수십 초 내에 안전한 Fallback 리포트로 즉시 전환되도록 합니다.
+   - CrewAI `LLM` 설정 시 Google GenAI 클라이언트 옵션에 `retry_options=HttpRetryOptions(attempts=1)` 및 `timeout`(밀리초 환산)을 명시하고, 각 Agent에 `max_iter`, `max_retry_limit`, `max_execution_time`을 엄격히 부여하여 할당량 소진(429)이나 네트워크 장애 시에도 수십 초 내에 안전한 Fallback 리포트로 즉시 전환되도록 합니다.
+   - **의존성 정합성 및 에러 마스킹 금지 원칙**: 배포 환경(`requirements.txt`)에는 `crewai`, `python-dotenv`, `google-genai>=1.0.0`을 반드시 유지하며, 로컬 실행 시 `crewai`가 설치된 `antigravity` 가상환경(`/home/aws01/miniconda3/envs/antigravity/bin/python`)을 사용합니다. 예외 발생 시 `"CrewAI LLM 미설정"`으로 일괄 마스킹하지 않고 전체 Traceback을 서버 로그에 남기며, 원인 유형(`MISSING_API_KEY`, `PACKAGE_MISSING`, `LLM_INIT_ERROR`, `QUOTA_EXCEEDED`, `AUTH_ERROR`, `TIMEOUT`, `NETWORK_ERROR`)을 Fallback 안내와 모델명에 정확히 구분 기록합니다.
    - **'오늘의 AI 리포트' 3단계 협업 에이전트 구조**:
      1) **지표 집계·검산 에이전트 (Audit Metrics Aggregator & Verifier)**: 대상 일자의 API 로그, 로그인 시도/실패, 토큰, 에러/차단 건수를 교차 검산하여 상단 요약 배너와 본문 수치 간 불일치를 원천 차단
      2) **보안·운영 분석 에이전트 (Security & DevOps Operations Analyst)**: 인증 실패 패턴, 비정상 차단, 프론트엔드 에러 스택, 30일 경과 기사 정리 현황에서 핵심 인사이트와 잠재 리스크 도출

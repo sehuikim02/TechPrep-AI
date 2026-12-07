@@ -15,7 +15,8 @@ CrewAI Multi-Agent Pipeline for TechPrep-AI
 
 import os
 import sys
-from typing import Optional, Dict, Any
+import traceback
+from typing import Optional, Dict, Any, Tuple
 
 # 불필요한 외부 원격 통신 및 대화형 블로킹 방지 환경변수 기본 설정
 os.environ["CREWAI_TRACING_ENABLED"] = os.environ.get("CREWAI_TRACING_ENABLED", "false")
@@ -25,45 +26,162 @@ os.environ["CREWAI_DISABLE_VERSION_CHECK"] = os.environ.get("CREWAI_DISABLE_VERS
 os.environ["CREWAI_TESTING"] = os.environ.get("CREWAI_TESTING", "true")
 
 # 루트 경로 추가
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 
-from dotenv import load_dotenv
-load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
+
+def _clean_env_value(val: Optional[str]) -> Optional[str]:
+    """환경변수 값에서 앞뒤 공백, 따옴표, 개행 문자를 안전하게 정제합니다."""
+    if not val:
+        return None
+    cleaned = val.strip().strip('"').strip("'").strip().strip("\r").strip("\n").strip()
+    return cleaned if cleaned else None
+
+
+def _load_project_env() -> None:
+    """프로젝트 루트의 .env 파일을 로드합니다 (python-dotenv 미설치 환경 호환 포함)."""
+    env_path = os.path.join(PROJECT_ROOT, ".env")
+    if not os.path.exists(env_path):
+        return
+    try:
+        from dotenv import load_dotenv
+        load_dotenv(env_path, override=False)
+        return
+    except ImportError:
+        pass
+    except Exception as e:
+        print(f"⚠️ [CrewAI] dotenv 로드 중 예외 발생 ({e}). 수동 .env 파서로 폴백합니다.")
+
+    try:
+        with open(env_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                k_clean = k.strip()
+                v_clean = _clean_env_value(v)
+                if k_clean and v_clean and not os.environ.get(k_clean, "").strip():
+                    os.environ[k_clean] = v_clean
+    except Exception as e:
+        print(f"⚠️ [CrewAI] 수동 .env 파싱 실패: {e}")
+
+
+_load_project_env()
 
 from backend.database import get_logs_for_date
+
+
+def _resolve_gemini_api_key() -> Tuple[Optional[str], str]:
+    """GEMINI_API_KEY / GOOGLE_API_KEY를 정제하여 반환합니다."""
+    k1 = _clean_env_value(os.environ.get("GEMINI_API_KEY"))
+    if k1 and len(k1) > 5:
+        return k1, "GEMINI_API_KEY"
+    k2 = _clean_env_value(os.environ.get("GOOGLE_API_KEY"))
+    if k2 and len(k2) > 5:
+        return k2, "GOOGLE_API_KEY"
+    return None, "NOT_FOUND"
+
+
+def _classify_runtime_error(exc: Exception) -> Tuple[str, str]:
+    """
+    CrewAI 파이프라인 실행 중 발생한 예외를 원인 유형별로 분류하고,
+    사용자와 서버 로그에 명확한 한국어 진단 메시지를 반환합니다.
+    """
+    raw_msg = str(exc) or exc.__class__.__name__
+    lower_msg = raw_msg.lower()
+
+    if any(tok in lower_msg for tok in ("429", "resource_exhausted", "quota", "rate limit", "too many requests")):
+        return (
+            "QUOTA_EXCEEDED",
+            f"Gemini API 쿼터 초과(429 RESOURCE_EXHAUSTED)가 감지되어 룰 기반 Fallback 리포트로 전환했습니다. ({raw_msg[:180]})"
+        )
+    if any(tok in lower_msg for tok in ("401", "403", "api_key_invalid", "invalid api key", "permission_denied", "unauthenticated")):
+        return (
+            "AUTH_ERROR",
+            f"Gemini API 키 인증/권한 오류가 감지되어 룰 기반 Fallback 리포트로 전환했습니다. ({raw_msg[:180]})"
+        )
+    if isinstance(exc, TimeoutError) or any(tok in lower_msg for tok in ("timeout", "timed out", "deadlineexceeded", "max_execution_time")):
+        return (
+            "TIMEOUT",
+            f"CrewAI 에이전트 실행 타임아웃이 발생하여 룰 기반 Fallback 리포트로 전환했습니다. ({raw_msg[:180]})"
+        )
+    if any(tok in lower_msg for tok in ("name resolution", "connectionerror", "connecterror", "nodename nor servname", "network is unreachable", "failed to establish a new connection")):
+        return (
+            "NETWORK_ERROR",
+            f"외부 Gemini API 네트워크/DNS 연결 오류로 인해 룰 기반 Fallback 리포트로 전환했습니다. ({raw_msg[:180]})"
+        )
+    return (
+        "EXECUTION_ERROR",
+        f"CrewAI 에이전트 실행 중 오류({exc.__class__.__name__}: {raw_msg[:180]})가 감지되어 룰 기반 Fallback 리포트로 전환했습니다."
+    )
+
+
+def init_crewai_llm_with_reason(
+    model_name: Optional[str] = None,
+    timeout: int = 30
+) -> Tuple[Optional[Any], Optional[str], Optional[str]]:
+    """
+    CrewAI용 LLM 인스턴스를 초기화하고 (llm, error_category, error_detail) 튜플을 반환합니다.
+    예외를 단순 None으로 삼키지 않고, 실패 유형과 상세 Traceback을 명확히 기록합니다.
+    """
+    api_key, _ = _resolve_gemini_api_key()
+    if not api_key:
+        msg = "GEMINI_API_KEY / GOOGLE_API_KEY 환경변수가 설정되지 않았습니다."
+        print(f"⚠️ [CrewAI] LLM 초기화 중단 (MISSING_API_KEY): {msg}")
+        return None, "MISSING_API_KEY", msg
+
+    try:
+        from crewai import LLM
+        import google.genai as genai
+    except ImportError as e:
+        tb = traceback.format_exc()
+        detail = f"{e} (Python: {sys.executable})"
+        print(f"⚠️ [CrewAI] 필수 패키지 미설치 (PACKAGE_MISSING): {detail}\n{tb}")
+        return None, "PACKAGE_MISSING", detail
+
+    try:
+        selected_model = model_name or "gemini/gemini-2.5-flash"
+        http_kwargs: Dict[str, Any] = {
+            "api_version": "v1beta",
+            "timeout": max(int(timeout), 5) * 1000,  # google-genai HttpOptions.timeout is in milliseconds
+        }
+        if hasattr(genai.types, "HttpRetryOptions"):
+            http_kwargs["retry_options"] = genai.types.HttpRetryOptions(attempts=1)
+
+        http_options = genai.types.HttpOptions(**http_kwargs)
+
+        llm = LLM(
+            model=selected_model,
+            api_key=api_key,
+            client_params={"http_options": http_options}
+        )
+        return llm, None, None
+    except Exception as e:
+        tb = traceback.format_exc()
+        detail = f"{e.__class__.__name__}: {e}"
+        print(f"⚠️ [CrewAI] LLM 초기화 오류 (LLM_INIT_ERROR): {detail}\n{tb}")
+        return None, "LLM_INIT_ERROR", detail
+
 
 def get_crewai_llm(model_name: Optional[str] = None, timeout: int = 30):
     """
     CrewAI용 LLM 인스턴스를 프로젝트 환경변수(GEMINI_API_KEY)와 연결합니다.
     Gemini 2.5/2.0 계열 모델의 Developer Instruction 및 Thinking 기능을 지원하도록
     api_version='v1beta'를 지정하고, 무한 대기(hang)를 방지하기 위해 단일 요청 재시도(attempts=1)
-    및 타임아웃을 설정합니다.
-    API 키가 없거나 미설정 시 None을 반환하여 규칙 기반 mock/fallback 모드로 동작할 수 있게 합니다.
+    및 타임아웃(밀리초 환산)을 설정합니다.
+    초기화 실패 시 None을 반환하며, 상세 원인은 init_crewai_llm_with_reason()에서 기록합니다.
     """
-    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not api_key:
-        return None
+    llm, _, _ = init_crewai_llm_with_reason(model_name=model_name, timeout=timeout)
+    return llm
 
-    try:
-        from crewai import LLM
-        import google.genai as genai
 
-        selected_model = model_name or "gemini/gemini-2.5-flash"
-        http_options = genai.types.HttpOptions(
-            api_version="v1beta",
-            retry_options=genai.types.HttpRetryOptions(attempts=1)
-        )
-
-        return LLM(
-            model=selected_model,
-            api_key=api_key,
-            client_params={"http_options": http_options}
-        )
-    except Exception as e:
-        print(f"⚠️ [CrewAI] LLM 초기화 실패 ({e}). Fallback 모드로 전환합니다.")
-        return None
-
-def build_devops_audit_crew(target_date: str, raw_data: Optional[Dict[str, Any]] = None):
+def build_devops_audit_crew(
+    target_date: str,
+    raw_data: Optional[Dict[str, Any]] = None,
+    llm: Optional[Any] = None
+):
     """
     '오늘의 AI 리포트' 전용 3단계 CrewAI 멀티 에이전트 파이프라인(크루)을 구성합니다.
     무한 루프나 대기를 차단하기 위해 max_iter, max_retry_limit, max_execution_time을 명시합니다.
@@ -71,10 +189,12 @@ def build_devops_audit_crew(target_date: str, raw_data: Optional[Dict[str, Any]]
     try:
         from crewai import Agent, Task, Crew, Process
     except ImportError as e:
-        raise RuntimeError("CrewAI 패키지가 설치되어 있지 않습니다. `pip install crewai` 필요") from e
+        raise RuntimeError(
+            f"CrewAI 패키지가 설치되어 있지 않습니다. `pip install -r requirements.txt` 필요 (Python: {sys.executable})"
+        ) from e
 
     data = raw_data or get_logs_for_date(target_date)
-    llm = get_crewai_llm()
+    effective_llm = llm if llm is not None else get_crewai_llm()
 
     # 1. 지표 집계·검산 에이전트
     metrics_verifier = Agent(
@@ -90,7 +210,7 @@ def build_devops_audit_crew(target_date: str, raw_data: Optional[Dict[str, Any]]
         ),
         verbose=False,
         allow_delegation=False,
-        llm=llm,
+        llm=effective_llm,
         max_iter=2,
         max_retry_limit=1,
         max_execution_time=25
@@ -109,7 +229,7 @@ def build_devops_audit_crew(target_date: str, raw_data: Optional[Dict[str, Any]]
         ),
         verbose=False,
         allow_delegation=False,
-        llm=llm,
+        llm=effective_llm,
         max_iter=2,
         max_retry_limit=1,
         max_execution_time=25
@@ -129,7 +249,7 @@ def build_devops_audit_crew(target_date: str, raw_data: Optional[Dict[str, Any]]
         ),
         verbose=False,
         allow_delegation=False,
-        llm=llm,
+        llm=effective_llm,
         max_iter=2,
         max_retry_limit=1,
         max_execution_time=25
@@ -179,8 +299,8 @@ Recent Usage / Error Log Samples:
     task_write_report = Task(
         description=(
             f"Using the verified metric baseline and operational findings, draft the definitive "
-            f"'오늘의 AI 리포트' (Daily AI Audit Report) for {target_date} in professional Korean Markdown.\n"
-            "The report MUST follow this exact section structure:\n"
+            f"'TechPrep-AI 오늘의 AI 리포트' (Daily AI Audit Report) for {target_date} in professional Korean Markdown.\n"
+            "Start with a title containing 'TechPrep-AI' and the date, and follow this exact section structure:\n"
             "### 1. 오늘의 종합 운영 요약 (Executive Summary)\n"
             "### 2. 보안 및 인증/차단 이슈 분석 (Security Assessment)\n"
             "### 3. 시스템 안정성 및 에러/정리 진단 (Stability & Telemetry)\n"
@@ -199,6 +319,7 @@ Recent Usage / Error Log Samples:
     )
 
     return crew
+
 
 def generate_rule_engine_report(target_date: str, data: Dict[str, Any], note: str = "") -> str:
     """규칙 기반 엔진 리포트 생성기 (안전 Fallback)"""
@@ -225,53 +346,75 @@ def generate_rule_engine_report(target_date: str, data: Dict[str, Any], note: st
 2. 클라이언트 에러가 감지되었을 경우 실시간 감사 로그(FRONTEND_ERROR)의 스택 트레이스를 확인하십시오.
 """
 
+
+def _build_init_fallback_note(error_category: Optional[str], error_detail: Optional[str]) -> str:
+    """LLM 초기화 실패 원인별로 정확한 안내 문구를 생성합니다."""
+    if error_category == "MISSING_API_KEY":
+        return "GEMINI_API_KEY / GOOGLE_API_KEY 환경변수가 누락되어 룰 기반 진단 리포트를 생성했습니다."
+    if error_category == "PACKAGE_MISSING":
+        return (
+            f"실행 환경에 CrewAI/Google GenAI 패키지가 설치되지 않아({error_detail}) "
+            "룰 기반 진단 리포트를 생성했습니다. (`pip install -r requirements.txt` 필요)"
+        )
+    if error_category == "LLM_INIT_ERROR":
+        return f"CrewAI LLM 초기화 오류({error_detail})가 발생하여 룰 기반 진단 리포트를 생성했습니다."
+    return f"CrewAI LLM 준비 중 알 수 없는 오류({error_detail or 'Unknown'})가 발생하여 룰 기반 진단 리포트를 생성했습니다."
+
+
 def run_devops_audit_pipeline(target_date: str, raw_data: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """
     CrewAI 파이프라인을 실행하여 '오늘의 AI 리포트' 결과를 반환합니다.
-    API 키가 없거나 외부 통신/쿼터 제한(429) 등 예외 발생 시 신속하고 비파괴적인 fallback 리포트를 반환합니다.
+    API 키 누락, 패키지 미설치, LLM 초기화 오류, 쿼터 초과(429), 타임아웃 등
+    예외 원인을 정확히 구분하여 로깅하고 비파괴적인 Fallback 리포트를 반환합니다.
     """
     data = raw_data or get_logs_for_date(target_date)
-    llm = get_crewai_llm()
+    llm, init_err_category, init_err_detail = init_crewai_llm_with_reason()
 
     if not llm:
-        fallback_content = generate_rule_engine_report(
-            target_date, data, "CrewAI LLM 미설정으로 인해 룰 기반 멀티 에이전트 진단기가 생성한 보고서입니다."
-        )
+        note = _build_init_fallback_note(init_err_category, init_err_detail)
+        fallback_content = generate_rule_engine_report(target_date, data, note)
         return {
-            "status": "success",
+            "status": "warning" if init_err_category != "MISSING_API_KEY" else "success",
             "mode": "fallback_rule_engine",
-            "model": "Rule-based Diagnostic Fallback",
+            "model": f"Rule-based Diagnostic Fallback ({init_err_category or 'UNAVAILABLE'})",
+            "error_category": init_err_category or "UNKNOWN_INIT_ERROR",
+            "error_detail": init_err_detail,
             "target_date": target_date,
             "metrics": data,
             "report_content": fallback_content
         }
 
     try:
-        crew = build_devops_audit_crew(target_date, raw_data=data)
+        crew = build_devops_audit_crew(target_date, raw_data=data, llm=llm)
         result = crew.kickoff()
-        output_text = str(result)
+        output_text = str(result).strip()
+        if not output_text:
+            raise RuntimeError("CrewAI 파이프라인이 빈 리포트 본문을 반환했습니다.")
+        actual_model_name = getattr(llm, "model", None) or "gemini-2.5-flash"
         return {
             "status": "success",
             "mode": "crewai_multi_agent",
-            "model": "CrewAI (Gemini Multi-Agent)",
+            "model": f"CrewAI ({actual_model_name})",
             "target_date": target_date,
             "metrics": data,
             "report_content": output_text
         }
     except Exception as e:
-        print(f"⚠️ [CrewAI] 파이프라인 실행 중 예외 감지 ({e}). 신속한 비파괴 Fallback 리포트로 즉시 전환합니다.")
-        fallback_content = generate_rule_engine_report(
-            target_date, data, f"CrewAI 에이전트 실행 중 오류({e})가 감지되어 신속하게 Fallback 진단 리포트를 생성했습니다."
-        )
+        tb = traceback.format_exc()
+        err_category, note = _classify_runtime_error(e)
+        print(f"⚠️ [CrewAI] 파이프라인 실행 중 예외 감지 ({err_category}: {e}). Fallback 리포트로 전환합니다.\n{tb}")
+        fallback_content = generate_rule_engine_report(target_date, data, note)
         return {
             "status": "warning",
             "mode": "fallback_on_error",
-            "model": "CrewAI Fallback Diagnostic",
+            "model": f"CrewAI Fallback Diagnostic ({err_category})",
+            "error_category": err_category,
             "error_detail": str(e),
             "target_date": target_date,
             "metrics": data,
             "report_content": fallback_content
         }
+
 
 if __name__ == "__main__":
     import datetime
@@ -280,4 +423,6 @@ if __name__ == "__main__":
     print(f"🚀 Running TechPrep-AI CrewAI Audit Pipeline for: {arg_date}...")
     res = run_devops_audit_pipeline(arg_date)
     print("\n--- [Pipeline Result Mode: {} | Model: {}] ---".format(res.get("mode"), res.get("model")))
-    print(res["report_content"][:500] + ("..." if len(res["report_content"]) > 500 else ""))
+    if res.get("error_category"):
+        print(f"--- [Error Category: {res.get('error_category')} | Detail: {res.get('error_detail')}] ---")
+    print(res["report_content"][:800] + ("..." if len(res["report_content"]) > 800 else ""))
