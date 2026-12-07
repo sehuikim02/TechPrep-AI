@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "techprep-db": {
+      "command": "/home/aws01/miniconda3/envs/antigravity/bin/python",
+      "args": [
+        "-u",
+        "/home/aws01/devops-copilot/backend/db_mcp_server.py"
+      ],
+      "env": {
+        "DB_READONLY": "true",
+        "SQLITE_DB_PATH": "/home/aws01/devops-copilot/data/app.db"
+      }
+    }
+  }
+}

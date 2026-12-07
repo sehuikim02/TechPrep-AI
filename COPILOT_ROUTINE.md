@@ -52,6 +52,12 @@
    - 설정 위치: `.agents/plugins/playwright-mcp/plugin.json` 및 `.agents/plugins/playwright-mcp/mcp_config.json` (프로젝트 단위 스코프, 민감 정보·비밀키 기재 금지).
    - 기존 Python E2E Playwright(`antigravity` conda env)와의 충돌을 차단하기 위해 Node.js(`npx -y @playwright/mcp@latest`) 별도 프로세스로 실행하되, `--browser chromium`, `--headless`, `--isolated`, `--no-sandbox`, `--executable-path /home/aws01/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`, `--output-dir /tmp/playwright-mcp-output` 및 `LD_LIBRARY_PATH=/home/aws01/miniconda3/envs/antigravity/lib` 격리 옵션을 유지합니다.
    - 실행 방법: Antigravity 세션 재시작/재연결(또는 UI **Additional Options (`...`) > MCP Servers**에서 `playwright` 활성화 확인) 후 로컬 서버(`/home/aws01/miniconda3/envs/antigravity/bin/python backend/serve_all.py`)를 띄우고 `http://127.0.0.1:8000`에서 관리자 화면 전환(`#btn-admin-dash` ➔ `#btn-subview-report`) 및 `.md 저장`(`#btn-download-ai-report`) 등을 대화형으로 검증합니다.
+7. **DB MCP (읽기 전용 안전 모드) 및 DB 운영 자동화 2종 원칙**:
+   - **DB MCP 플러그인 위치**: `.agents/plugins/techprep-db-mcp/plugin.json` 및 `.agents/plugins/techprep-db-mcp/mcp_config.json` (서버 키: `techprep-db`, 기존 `playwright-mcp`와 독립 분리).
+   - **안전 모드 및 비밀키 보호**: [backend/db_mcp_server.py](./backend/db_mcp_server.py)는 로컬 SQLite(`data/app.db`, `mode=ro` + `PRAGMA query_only=ON`)와 외부 PostgreSQL(`DATABASE_URL` 환경변수 참조, `readonly=True` 세션) 양쪽을 읽기 전용으로 지원하며, `SELECT`/`WITH`/`PRAGMA table_info` 외 모든 쓰기·DDL·멀티 쿼리를 차단하고 `password_hash` 등 민감 컬럼을 자동 마스킹합니다. 접속 문자열·비밀번호는 절대 설정 파일이나 코드에 하드코딩하지 않습니다.
+   - **DB 기반 운영 자동화 2종 ([backend/db_automation.py](./backend/db_automation.py))**:
+     1) **로그인 실패 급증 패턴 분석 및 보안 알림 규칙 생성**: MCP 도구 `analyze_login_failure_rules` 또는 관리자 API `GET /api/admin/automation/login-alert-rules`로 시간대·계정·IP·원인·단기 급증(Burst) 패턴과 임계치 기반 규칙(`RULE-AUTH-001`~`004`)을 산출하며, '오늘의 AI 리포트' 생성 시 컨텍스트로 자동 연계됩니다.
+     2) **30일 경과·만료 임박 기사 중 북마크 인기 주제 추출**: MCP 도구 `extract_bookmarked_expiring_topics` 또는 관리자 API `GET /api/admin/automation/expiring-bookmark-topics` 및 `GET /api/admin/articles/cleanup-preview`(`bookmarked_popular_topics` 필드)로 북마크 보호 기사 및 만료 임박 기사의 인기 카테고리·키워드·기사 목록을 추출합니다.
 
 ### [3단계: 보고 및 문서 자동 업데이트]
 1. **문서 동기화**:

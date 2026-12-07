@@ -272,6 +272,10 @@ Recent Login Log Samples:
 Recent Usage / Error Log Samples:
 {data.get('sample_usage_logs', [])[:15]}
 """
+    if data.get("login_alert_rules_summary"):
+        data_context += f"\n[Automated Login Failure Alert Rules Context]:\n{data['login_alert_rules_summary']}\n"
+    if data.get("expiring_bookmark_topics_summary"):
+        data_context += f"\n[Automated Expiring Bookmarked Topics Context]:\n{data['expiring_bookmark_topics_summary']}\n"
 
     # 태스크 1: 지표 검산 및 정합성 기준표 작성
     task_verify_metrics = Task(

@@ -902,8 +902,53 @@ async def admin_get_article_cleanup_preview(
     retention_days: int = 30,
     admin: dict = Depends(require_admin_user)
 ):
-    """30일(또는 지정된 retention_days) 경과 삭제 대상 기사 목록 및 건수 미리보기"""
-    return preview_article_cleanup(retention_days=retention_days)
+    """30일(또는 지정된 retention_days) 경과 삭제 대상 기사 목록 및 건수 미리보기 + 북마크 인기 주제 연계"""
+    preview = preview_article_cleanup(retention_days=retention_days)
+    try:
+        from backend.db_automation import extract_expiring_bookmarked_topics
+        bm_topics = extract_expiring_bookmarked_topics(retention_days=retention_days)
+        preview["bookmarked_popular_topics"] = {
+            "expired_protected_count": bm_topics["summary"]["expired_protected_count"],
+            "expiring_soon_bookmarked_count": bm_topics["summary"]["expiring_soon_bookmarked_count"],
+            "popular_categories": bm_topics["popular_categories"][:5],
+            "popular_keywords": bm_topics["popular_keywords"][:8],
+            "popular_articles": bm_topics["popular_articles"][:5],
+        }
+    except Exception as ex:
+        print(f"⚠️ [Cleanup Preview] Bookmarked topic enrichment skipped: {ex}")
+    return preview
+
+@app.get("/api/admin/automation/login-alert-rules")
+async def admin_get_login_alert_rules(
+    lookback_days: int = 30,
+    burst_window_minutes: int = 15,
+    account_threshold: int = 3,
+    ip_threshold: int = 5,
+    admin: dict = Depends(require_admin_user)
+):
+    """[DB 자동화 ①] 로그인 실패 급증 패턴 분석 및 임계치 기반 보안 알림 규칙 초안 생성"""
+    from backend.db_automation import analyze_login_failure_patterns_and_rules
+    return analyze_login_failure_patterns_and_rules(
+        lookback_days=lookback_days,
+        burst_window_minutes=burst_window_minutes,
+        account_threshold=account_threshold,
+        ip_threshold=ip_threshold,
+    )
+
+@app.get("/api/admin/automation/expiring-bookmark-topics")
+async def admin_get_expiring_bookmark_topics(
+    retention_days: int = 30,
+    expiring_soon_days: int = 7,
+    top_n: int = 10,
+    admin: dict = Depends(require_admin_user)
+):
+    """[DB 자동화 ②] 30일 경과(북마크 보호) 및 만료 임박 기사 중 북마크 인기 주제·키워드·기사 추출"""
+    from backend.db_automation import extract_expiring_bookmarked_topics
+    return extract_expiring_bookmarked_topics(
+        retention_days=retention_days,
+        expiring_soon_days=expiring_soon_days,
+        top_n=top_n,
+    )
 
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
@@ -1067,6 +1112,17 @@ async def admin_generate_daily_report(
         from backend.crew_pipeline import run_devops_audit_pipeline
         crew_data = dict(date_data)
         crew_data["total_articles"] = total_articles_count
+        try:
+            from backend.db_automation import (
+                analyze_login_failure_patterns_and_rules,
+                extract_expiring_bookmarked_topics,
+            )
+            login_rules_res = analyze_login_failure_patterns_and_rules(lookback_days=30)
+            expiring_bm_res = extract_expiring_bookmarked_topics(retention_days=30)
+            crew_data["login_alert_rules_summary"] = login_rules_res.get("markdown_summary", "")
+            crew_data["expiring_bookmark_topics_summary"] = expiring_bm_res.get("markdown_summary", "")
+        except Exception as auto_err:
+            print(f"⚠️ [Main] DB 자동화 인사이트 보강 생략 ({auto_err})")
         crew_res = await asyncio.to_thread(run_devops_audit_pipeline, target_date, crew_data)
         if crew_res and crew_res.get("mode") == "crewai_multi_agent" and crew_res.get("report_content"):
             reply_text = crew_res["report_content"]
