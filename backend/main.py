@@ -19,6 +19,8 @@ from backend.database import (
     verify_password,
     create_access_token,
     decode_access_token,
+    decode_access_token_with_status,
+    get_token_expire_minutes,
     get_user_by_username,
     create_user,
     update_user_api_status,
@@ -52,6 +54,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Auth-Expired"],
 )
 
 # Gemini API Client 초기화
@@ -602,10 +605,22 @@ def get_client_ip(request: Request) -> str:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 
-def get_current_user_optional(authorization: Optional[str] = Header(None)) -> Optional[dict]:
+def _build_session_expired_message() -> str:
+    mins = get_token_expire_minutes()
+    return f"로그인 유효 시간({mins}분)이 만료되어 자동 로그아웃되었습니다. 다시 로그인해 주세요."
+
+
+def _extract_bearer_token(authorization: Optional[str]) -> Optional[str]:
     if not authorization:
         return None
-    token = authorization.replace("Bearer ", "").strip()
+    token = authorization.replace("Bearer ", "").replace("bearer ", "").strip()
+    return token or None
+
+
+def get_current_user_optional(authorization: Optional[str] = Header(None)) -> Optional[dict]:
+    token = _extract_bearer_token(authorization)
+    if not token:
+        return None
     payload = decode_access_token(token)
     if not payload:
         return None
@@ -616,11 +631,32 @@ def get_current_user_optional(authorization: Optional[str] = Header(None)) -> Op
     return user
 
 def get_current_user_required(authorization: Optional[str] = Header(None)) -> dict:
-    user = get_current_user_optional(authorization)
+    token = _extract_bearer_token(authorization)
+    if not token:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="로그인이 필요합니다. 유효한 인증 토큰을 전달해 주세요.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    payload, err_code = decode_access_token_with_status(token)
+    if err_code == "EXPIRED":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=_build_session_expired_message(),
+            headers={"WWW-Authenticate": "Bearer", "X-Auth-Expired": "true"},
+        )
+    if not payload or not payload.get("sub"):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="유효하지 않은 인증 토큰입니다. 다시 로그인해 주세요.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    user = get_user_by_username(payload["sub"])
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="로그인이 필요합니다. 유효한 인증 토큰을 전달해 주세요."
+            detail="사용자 정보를 찾을 수 없습니다. 다시 로그인해 주세요.",
+            headers={"WWW-Authenticate": "Bearer"},
         )
     return user
 
@@ -694,11 +730,13 @@ async def register(req: RegisterRequest, request: Request):
     record_usage_log(username, client_ip, "REGISTER", "SUCCESS", details="New user registered with pending status")
     record_login_log(username, client_ip, "SUCCESS", failure_reason="Initial registration auto-login")
 
+    expire_minutes = get_token_expire_minutes()
+    expire_dt = datetime.now(timezone.utc) + timedelta(minutes=expire_minutes)
     token = create_access_token({
         "sub": user["username"],
         "role": user["role"],
         "api_status": user["api_status"]
-    })
+    }, expires_delta=timedelta(minutes=expire_minutes))
 
     return {
         "message": "회원가입이 완료되었습니다. 관리자 승인 후 GEMINI AI 챗봇 기능을 사용할 수 있습니다.",
@@ -707,7 +745,10 @@ async def register(req: RegisterRequest, request: Request):
             "role": user["role"],
             "api_status": user["api_status"]
         },
-        "token": token
+        "token": token,
+        "expires_in_minutes": expire_minutes,
+        "expires_in_seconds": expire_minutes * 60,
+        "expires_at": expire_dt.isoformat()
     }
 
 @app.post("/api/auth/login")
@@ -758,11 +799,13 @@ async def login(req: LoginRequest, request: Request):
     # Record successful login
     record_login_log(username, client_ip, "SUCCESS")
 
+    expire_minutes = get_token_expire_minutes()
+    expire_dt = datetime.now(timezone.utc) + timedelta(minutes=expire_minutes)
     token = create_access_token({
         "sub": user["username"],
         "role": user["role"],
         "api_status": user["api_status"]
-    })
+    }, expires_delta=timedelta(minutes=expire_minutes))
 
     return {
         "message": "로그인 성공",
@@ -771,16 +814,39 @@ async def login(req: LoginRequest, request: Request):
             "role": user["role"],
             "api_status": user["api_status"]
         },
-        "token": token
+        "token": token,
+        "expires_in_minutes": expire_minutes,
+        "expires_in_seconds": expire_minutes * 60,
+        "expires_at": expire_dt.isoformat()
     }
 
 @app.get("/api/auth/me")
 async def get_me(authorization: Optional[str] = Header(None)):
-    user = get_current_user_optional(authorization)
+    token = _extract_bearer_token(authorization)
+    if not token:
+        return {"authenticated": False}
+    payload, err_code = decode_access_token_with_status(token)
+    if err_code == "EXPIRED":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=_build_session_expired_message(),
+            headers={"WWW-Authenticate": "Bearer", "X-Auth-Expired": "true"},
+        )
+    if not payload or not payload.get("sub"):
+        return {"authenticated": False}
+    user = get_user_by_username(payload["sub"])
     if not user:
         return {"authenticated": False}
+    exp_ts = payload.get("exp")
+    expires_at_iso = (
+        datetime.fromtimestamp(exp_ts, tz=timezone.utc).isoformat()
+        if isinstance(exp_ts, (int, float))
+        else None
+    )
     return {
         "authenticated": True,
+        "expires_in_minutes": get_token_expire_minutes(),
+        "expires_at": expires_at_iso,
         "user": {
             "username": user["username"],
             "role": user["role"],
@@ -1719,6 +1785,15 @@ async def chat_with_mentor(
         raise HTTPException(status_code=400, detail="메시지를 입력해 주세요.")
 
     client_ip = get_client_ip(request)
+    bearer_token = _extract_bearer_token(authorization)
+    if bearer_token:
+        _, token_err = decode_access_token_with_status(bearer_token)
+        if token_err == "EXPIRED":
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail=_build_session_expired_message(),
+                headers={"WWW-Authenticate": "Bearer", "X-Auth-Expired": "true"},
+            )
     current_user = get_current_user_optional(authorization)
     username = current_user["username"] if current_user else "anonymous"
 

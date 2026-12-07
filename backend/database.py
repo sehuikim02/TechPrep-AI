@@ -38,7 +38,24 @@ DB_PATH = os.environ.get("SQLITE_DB_PATH", DEFAULT_DB_PATH).strip()
 
 SECRET_KEY = os.environ.get("JWT_SECRET_KEY", "techprep-ai-super-secret-jwt-key-2026-secure-32bytes")
 ALGORITHM = "HS256"
-TOKEN_EXPIRE_HOURS = 72
+DEFAULT_TOKEN_EXPIRE_MINUTES = 30
+
+
+def get_token_expire_minutes() -> int:
+    """JWT 세션 유효 시간(분)을 환경변수 TOKEN_EXPIRE_MINUTES에서 읽습니다 (기본값: 30분)."""
+    raw = os.environ.get("TOKEN_EXPIRE_MINUTES", "").strip()
+    if raw:
+        try:
+            val = int(raw)
+            if val > 0:
+                return val
+        except ValueError:
+            pass
+    return DEFAULT_TOKEN_EXPIRE_MINUTES
+
+
+TOKEN_EXPIRE_MINUTES = get_token_expire_minutes()
+TOKEN_EXPIRE_HOURS = TOKEN_EXPIRE_MINUTES / 60.0
 
 # PostgreSQL 전역 커넥션 풀
 _PG_POOL: Optional[Any] = None
@@ -148,22 +165,36 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     except Exception:
         return False
 
-def create_access_token(data: dict) -> str:
+def create_access_token(data: dict, expires_delta: Optional[datetime.timedelta] = None) -> str:
     if not JWT_AVAILABLE or jwt is None:
         raise RuntimeError("jwt is required for token generation but is not installed.")
     to_encode = data.copy()
-    expire = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=TOKEN_EXPIRE_HOURS)
-    to_encode.update({"exp": expire})
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    delta = expires_delta if expires_delta is not None else datetime.timedelta(minutes=get_token_expire_minutes())
+    expire = now_utc + delta
+    to_encode.update({"iat": now_utc, "exp": expire})
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
-def decode_access_token(token: str) -> Optional[dict]:
+
+def decode_access_token_with_status(token: str) -> tuple[Optional[dict], Optional[str]]:
+    """
+    JWT 토큰을 검증하고 (payload, error_code)를 반환합니다.
+    error_code: None(정상), 'EXPIRED'(유효 시간 만료), 'INVALID'(서명/형식 오류)
+    """
     if not JWT_AVAILABLE or jwt is None:
-        return None
+        return None, "INVALID"
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
-        return payload
+        return payload, None
+    except jwt.ExpiredSignatureError:
+        return None, "EXPIRED"
     except Exception:
-        return None
+        return None, "INVALID"
+
+
+def decode_access_token(token: str) -> Optional[dict]:
+    payload, _ = decode_access_token_with_status(token)
+    return payload
 
 def init_db():
     """서버 시작 시 1회만 호출되어 테이블을 보장하고 관리자를 시딩합니다."""

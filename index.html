@@ -673,6 +673,159 @@
         let currentUser = null;
         let authToken = localStorage.getItem('techprep_auth_token') || null;
         let currentAuthMode = 'login'; // 'login' or 'register'
+        const SESSION_EXPIRE_DEFAULT_MINUTES = 30;
+        const AUTH_EXPIRES_AT_KEY = 'techprep_auth_expires_at';
+        const SESSION_EXPIRED_DEFAULT_MSG = '로그인 유효 시간(30분)이 만료되어 자동 로그아웃되었습니다. 다시 로그인해 주세요.';
+        let sessionExpiryTimer = null;
+        let isHandlingSessionExpiry = false;
+
+        function parseJwtExpMs(token) {
+            if (!token || typeof token !== 'string') return null;
+            try {
+                const parts = token.split('.');
+                if (parts.length < 2) return null;
+                const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+                const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+                const payload = JSON.parse(atob(padded));
+                if (payload && typeof payload.exp === 'number') {
+                    return payload.exp * 1000;
+                }
+            } catch (e) {
+                return null;
+            }
+            return null;
+        }
+
+        function resolveSessionExpiresAtMs(token, apiExpiresAt) {
+            if (apiExpiresAt) {
+                const parsed = Date.parse(apiExpiresAt);
+                if (!Number.isNaN(parsed)) return parsed;
+            }
+            const jwtExp = parseJwtExpMs(token);
+            if (jwtExp) return jwtExp;
+            const stored = Number(localStorage.getItem(AUTH_EXPIRES_AT_KEY));
+            if (stored && !Number.isNaN(stored)) return stored;
+            return Date.now() + SESSION_EXPIRE_DEFAULT_MINUTES * 60 * 1000;
+        }
+
+        function clearSessionExpiryTimer() {
+            if (sessionExpiryTimer) {
+                clearTimeout(sessionExpiryTimer);
+                sessionExpiryTimer = null;
+            }
+        }
+
+        function showSessionNoticeToast(message) {
+            const existing = document.getElementById('session-expiry-toast');
+            if (existing) existing.remove();
+            const toast = document.createElement('div');
+            toast.id = 'session-expiry-toast';
+            toast.setAttribute('role', 'alert');
+            toast.className = 'fixed top-5 right-5 z-[9999] max-w-md bg-rose-600 text-white px-4 py-3 rounded-2xl shadow-2xl border border-rose-400/50 flex items-start gap-2.5 text-xs font-semibold';
+            toast.innerHTML = `
+                <i class="fa-solid fa-clock-rotate-left text-amber-200 text-sm mt-0.5 shrink-0"></i>
+                <span class="leading-relaxed flex-1"></span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-white/80 hover:text-white ml-1"><i class="fa-solid fa-xmark"></i></button>
+            `;
+            toast.querySelector('span').textContent = message || SESSION_EXPIRED_DEFAULT_MSG;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                const el = document.getElementById('session-expiry-toast');
+                if (el) el.remove();
+            }, 6000);
+        }
+
+        function scheduleSessionExpiration(expiresAtMs) {
+            clearSessionExpiryTimer();
+            if (!authToken || !expiresAtMs) return;
+            localStorage.setItem(AUTH_EXPIRES_AT_KEY, String(expiresAtMs));
+            const remainingMs = expiresAtMs - Date.now();
+            if (remainingMs <= 0) {
+                handleSessionExpired(SESSION_EXPIRED_DEFAULT_MSG);
+                return;
+            }
+            // JS setTimeout max safe delay guard
+            const delayMs = Math.min(remainingMs, 2147483647);
+            sessionExpiryTimer = setTimeout(() => {
+                if (Date.now() >= expiresAtMs) {
+                    handleSessionExpired(SESSION_EXPIRED_DEFAULT_MSG);
+                } else {
+                    scheduleSessionExpiration(expiresAtMs);
+                }
+            }, delayMs);
+        }
+
+        function checkSessionExpirationNow() {
+            if (!authToken) return false;
+            const expMs = resolveSessionExpiresAtMs(authToken, null);
+            if (expMs && Date.now() >= expMs) {
+                handleSessionExpired(SESSION_EXPIRED_DEFAULT_MSG);
+                return true;
+            }
+            return false;
+        }
+
+        function handleSessionExpired(customMessage) {
+            if (isHandlingSessionExpiry) return;
+            isHandlingSessionExpiry = true;
+            try {
+                clearSessionExpiryTimer();
+                localStorage.removeItem('techprep_auth_token');
+                localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+                authToken = null;
+                currentUser = null;
+                if (typeof userBookmarkedIds !== 'undefined' && userBookmarkedIds && userBookmarkedIds.clear) {
+                    userBookmarkedIds.clear();
+                }
+                isBookmarkOnlyFilter = false;
+                if (typeof updateBookmarkFilterUI === 'function') updateBookmarkFilterUI();
+                chatRooms = [];
+                activeRoomId = null;
+                const messagesContainer = document.getElementById('chat-messages');
+                if (messagesContainer) messagesContainer.innerHTML = '';
+                const adminModal = document.getElementById('admin-modal');
+                if (adminModal) adminModal.classList.add('hidden');
+                updateAuthUI(null);
+                const msg = customMessage || SESSION_EXPIRED_DEFAULT_MSG;
+                showGateAuthAlert('auth-error', msg);
+                showSessionNoticeToast(msg);
+            } finally {
+                setTimeout(() => { isHandlingSessionExpiry = false; }, 300);
+            }
+        }
+
+        // 전역 fetch 401 세션 만료 자동 감지 인터셉터 (로그인 상태의 보호 API 호출에만 적용)
+        (function installAuthFetchInterceptor() {
+            if (window.__techprepFetchWrapped || typeof window.fetch !== 'function') return;
+            window.__techprepFetchWrapped = true;
+            const nativeFetch = window.fetch.bind(window);
+            window.fetch = async function(input, init) {
+                const urlStr = typeof input === 'string' ? input : (input && input.url ? input.url : '');
+                const hadToken = Boolean(authToken);
+                const res = await nativeFetch(input, init);
+                const isApiCall = urlStr.includes('/api/');
+                const isAuthSubmit = urlStr.includes('/api/auth/login') || urlStr.includes('/api/auth/register');
+                if (hadToken && isApiCall && !isAuthSubmit && res.status === 401) {
+                    let expiredMsg = SESSION_EXPIRED_DEFAULT_MSG;
+                    try {
+                        const cloned = res.clone();
+                        const errBody = await cloned.json();
+                        if (errBody && errBody.detail) {
+                            expiredMsg = errBody.detail;
+                        }
+                    } catch (_) {}
+                    handleSessionExpired(expiredMsg);
+                }
+                return res;
+            };
+        })();
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkSessionExpirationNow();
+        });
+        window.addEventListener('focus', () => {
+            checkSessionExpirationNow();
+        });
 
         function getAuthHeaders() {
             const headers = { 'Content-Type': 'application/json' };
@@ -692,6 +845,12 @@
                 return;
             }
 
+            // 클라이언트 기준 이미 만료된 토큰이면 즉시 자동 로그아웃 처리
+            if (checkSessionExpirationNow()) {
+                if (checkingIndicator) checkingIndicator.classList.add('hidden');
+                return;
+            }
+
             // 토큰이 존재할 때는 검증 완료 시까지 로그인 카드 노출을 막고 로딩 인디케이터 표시
             if (checkingIndicator) checkingIndicator.classList.remove('hidden');
             if (guestGateBanner) guestGateBanner.classList.add('hidden');
@@ -700,10 +859,16 @@
                 const res = await fetch(`${BACKEND_BASE_URL}/api/auth/me`, {
                     headers: getAuthHeaders()
                 });
+                if (res.status === 401) {
+                    if (checkingIndicator) checkingIndicator.classList.add('hidden');
+                    return;
+                }
                 if (res.ok) {
                     const data = await res.json();
                     if (data.authenticated) {
                         currentUser = data.user;
+                        const expMs = resolveSessionExpiresAtMs(authToken, data.expires_at);
+                        scheduleSessionExpiration(expMs);
                         if (checkingIndicator) checkingIndicator.classList.add('hidden');
                         updateAuthUI(currentUser);
                         return;
@@ -713,6 +878,10 @@
                 console.log('Auth check error (running offline or backend cold start):', err);
             }
             // If failed to authenticate, clear invalid token
+            clearSessionExpiryTimer();
+            localStorage.removeItem('techprep_auth_token');
+            localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
+            authToken = null;
             currentUser = null;
             if (checkingIndicator) checkingIndicator.classList.add('hidden');
             updateAuthUI(null);
@@ -790,7 +959,9 @@
         }
 
         function handleLogout() {
+            clearSessionExpiryTimer();
             localStorage.removeItem('techprep_auth_token');
+            localStorage.removeItem(AUTH_EXPIRES_AT_KEY);
             authToken = null;
             currentUser = null;
             userBookmarkedIds.clear();
@@ -948,6 +1119,8 @@
                     authToken = data.token;
                     localStorage.setItem('techprep_auth_token', authToken);
                     currentUser = data.user;
+                    const expMs = resolveSessionExpiresAtMs(authToken, data.expires_at);
+                    scheduleSessionExpiration(expMs);
 
                     if (currentAuthMode === 'register') {
                         showGateAuthAlert('auth-success', '회원가입 완료! 잠시 후 대시보드로 진입합니다.');
@@ -1043,6 +1216,8 @@
                     authToken = data.token;
                     localStorage.setItem('techprep_auth_token', authToken);
                     currentUser = data.user;
+                    const expMs = resolveSessionExpiresAtMs(authToken, data.expires_at);
+                    scheduleSessionExpiration(expMs);
                     updateAuthUI(currentUser);
 
                     if (currentAuthMode === 'register') {
