@@ -1381,29 +1381,69 @@ ${r.content}
 
         function renderMarkdownToHtml(md) {
             if (!md) return '';
-            let html = md;
+            let html = String(md).replace(/\r\n/g, '\n');
 
-            // Code blocks
-            html = html.replace(/```([\s\S]*?)```/g, '<pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto">$1</pre>');
-            // Inline code
-            html = html.replace(/`([^`]+)`/g, '<code class="bg-slate-100 text-indigo-700 font-mono px-1.5 py-0.5 rounded text-xs border border-slate-200">$1</code>');
-            // Headers
+            // 1. XSS 방어: 마크다운 파싱 전 HTML 특수문자 선제 이스케이프
+            html = html
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+
+            // 2. 코드 블록 및 인라인 코드 보호 (내부 기호가 마크다운 정규식과 충돌하지 않도록 치환)
+            const codeBlocks = [];
+            html = html.replace(/```(?:[^\n`]*)\n?([\s\S]*?)```/g, (_, code) => {
+                const idx = codeBlocks.length;
+                codeBlocks.push(`<pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl font-mono text-xs overflow-x-auto my-2">${code.replace(/\n$/, '')}</pre>`);
+                return `\u0000CODEBLOCK_${idx}\u0000`;
+            });
+
+            const inlineCodes = [];
+            html = html.replace(/`([^`\n]+)`/g, (_, code) => {
+                const idx = inlineCodes.length;
+                inlineCodes.push(`<code class="bg-slate-100 text-indigo-700 font-mono px-1.5 py-0.5 rounded text-xs border border-slate-200">${code}</code>`);
+                return `\u0000INLINECODE_${idx}\u0000`;
+            });
+
+            // 3. 수평선(---)을 리스트·이탤릭보다 먼저 처리
+            html = html.replace(/^[ \t]*---+[ \t]*$/gm, '<hr class="my-4 border-slate-200">');
+
+            // 4. Headers
             html = html.replace(/^#### (.*?)$/gm, '<h4 class="text-sm font-bold text-slate-800 mt-4 mb-1 flex items-center gap-1.5">$1</h4>');
             html = html.replace(/^### (.*?)$/gm, '<h3 class="text-base font-extrabold text-slate-900 mt-5 mb-2 pb-1 border-b border-slate-200 flex items-center gap-1.5">$1</h3>');
             html = html.replace(/^## (.*?)$/gm, '<h2 class="text-lg font-black text-indigo-950 mt-6 mb-2 flex items-center gap-1.5">$1</h2>');
             html = html.replace(/^# (.*?)$/gm, '<h1 class="text-xl font-black text-slate-900 mt-6 mb-3">$1</h1>');
-            // Blockquotes
-            html = html.replace(/^> (.*?)$/gm, '<blockquote class="border-l-4 border-indigo-500 bg-indigo-50/60 p-2.5 rounded-r-xl text-xs text-slate-700 my-2">$1</blockquote>');
-            // Bold & Italic
-            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>');
-            html = html.replace(/\*(.*?)\*/g, '<em class="italic text-slate-600">$1</em>');
-            // Unordered list items
-            html = html.replace(/^- (.*?)$/gm, '<li class="ml-4 list-disc text-slate-700 text-xs py-0.5">$1</li>');
-            // Numbered list items
-            html = html.replace(/^\d+\. (.*?)$/gm, '<li class="ml-4 list-decimal text-slate-700 text-xs py-0.5">$1</li>');
-            // Line breaks
+
+            // 5. Blockquotes (이스케이프된 &gt; 매칭)
+            html = html.replace(/^&gt;\s?(.*?)$/gm, '<blockquote class="border-l-4 border-indigo-500 bg-indigo-50/60 p-2.5 rounded-r-xl text-xs text-slate-700 my-2">$1</blockquote>');
+
+            // 6. Unordered & Ordered list items (이탤릭 *...* 보다 먼저 처리해 * 불릿 충돌 원천 차단, 중첩 들여쓰기 지원)
+            html = html.replace(/^([ \t]*)[-*] (.*?)$/gm, (_, indent, content) => {
+                const spaces = indent.replace(/\t/g, '  ').length;
+                const level = Math.min(Math.floor(spaces / 2), 3);
+                const indentClasses = ['ml-4 list-disc', 'ml-8 list-[circle]', 'ml-12 list-[square]', 'ml-16 list-disc'];
+                return `<li class="${indentClasses[level]} text-slate-700 text-xs py-0.5">${content}</li>`;
+            });
+            html = html.replace(/^([ \t]*)\d+\. (.*?)$/gm, (_, indent, content) => {
+                const spaces = indent.replace(/\t/g, '  ').length;
+                const level = Math.min(Math.floor(spaces / 2), 3);
+                const indentClasses = ['ml-4', 'ml-8', 'ml-12', 'ml-16'];
+                return `<li class="${indentClasses[level]} list-decimal text-slate-700 text-xs py-0.5">${content}</li>`;
+            });
+
+            // 7. Bold & Italic (단일 줄 매칭으로 교차 줄 깨짐 방지)
+            html = html.replace(/\*\*([^*\n]+?)\*\*/g, '<strong class="font-bold text-slate-900">$1</strong>');
+            html = html.replace(/\*([^*\n]+?)\*/g, '<em class="italic text-slate-600">$1</em>');
+
+            // 8. Line breaks (블록 요소 직후 중복 <br> 억제)
             html = html.replace(/\n\n/g, '<div class="h-2"></div>');
             html = html.replace(/\n/g, '<br>');
+            html = html.replace(/(<\/(?:h[1-4]|blockquote|li)>|<hr[^>]*>)<br>/g, '$1');
+
+            // 9. 보호된 인라인 코드 및 코드 블록 복원
+            html = html.replace(/\u0000INLINECODE_(\d+)\u0000/g, (_, idx) => inlineCodes[Number(idx)]);
+            html = html.replace(/\u0000CODEBLOCK_(\d+)\u0000/g, (_, idx) => codeBlocks[Number(idx)]);
 
             return html;
         }
