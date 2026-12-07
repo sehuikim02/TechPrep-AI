@@ -501,10 +501,57 @@ async def periodic_article_cleanup_worker():
             print(f"⚠️ periodic_article_cleanup_worker error: {e}")
             await asyncio.sleep(60)
 
+_auto_monitor_task: Optional[asyncio.Task] = None
+
+
+async def periodic_auto_monitor_worker():
+    """백그라운드에서 설정된 주기(5/15/30/60분 등)마다 자동 점검·알림을 실행하는 워커 루프"""
+    from backend.auto_monitor import get_monitor_config, run_auto_monitor_check
+
+    # 기동 직후 초기 1회 점검 실행
+    try:
+        cfg = await asyncio.to_thread(get_monitor_config)
+        if cfg.get("enabled"):
+            await asyncio.to_thread(run_auto_monitor_check, triggered_by="startup")
+    except Exception as init_err:
+        print(f"⚠️ periodic_auto_monitor_worker initial run error: {init_err}")
+
+    while True:
+        try:
+            cfg = await asyncio.to_thread(get_monitor_config)
+            interval_sec = max(60, int(cfg.get("interval_minutes") or 15) * 60)
+            # 설정 변경에 빠르게 반응하기 위해 최대 30초 단위로 분할 대기
+            elapsed = 0
+            while elapsed < interval_sec:
+                await asyncio.sleep(min(30, interval_sec - elapsed))
+                elapsed += 30
+                latest_cfg = await asyncio.to_thread(get_monitor_config)
+                if not latest_cfg.get("enabled"):
+                    break
+                new_sec = max(60, int(latest_cfg.get("interval_minutes") or 15) * 60)
+                if new_sec != interval_sec:
+                    interval_sec = new_sec
+
+            latest_cfg = await asyncio.to_thread(get_monitor_config)
+            if latest_cfg.get("enabled"):
+                await asyncio.to_thread(run_auto_monitor_check, triggered_by="scheduler")
+        except asyncio.CancelledError:
+            break
+        except Exception as e:
+            print(f"⚠️ periodic_auto_monitor_worker error: {e}")
+            await asyncio.sleep(30)
+
+
 @app.on_event("startup")
 async def startup_event():
+    global _auto_monitor_task
     init_db()
+    from backend.auto_monitor import ensure_monitor_tables
+    ensure_monitor_tables()
     asyncio.create_task(autonomous_healing_worker())
+
+    if _auto_monitor_task is None or _auto_monitor_task.done():
+        _auto_monitor_task = asyncio.create_task(periodic_auto_monitor_worker())
 
     # 환경변수 제어 기반 30일 경과 기사 자동 정리 실행 및 백그라운드 워커 기동
     cleanup_enabled, retention_days = get_article_cleanup_config()
@@ -513,6 +560,18 @@ async def startup_event():
         asyncio.create_task(periodic_article_cleanup_worker())
     else:
         print("ℹ️ [Article Cleanup] ARTICLE_AUTO_CLEANUP_ENABLED is false. Auto cleanup skipped.")
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    global _auto_monitor_task
+    if _auto_monitor_task is not None and not _auto_monitor_task.done():
+        _auto_monitor_task.cancel()
+        try:
+            await _auto_monitor_task
+        except asyncio.CancelledError:
+            pass
+        _auto_monitor_task = None
 
 
 def call_gemini_api(full_prompt: str, system_prompt: str) -> tuple[Optional[str], Optional[str], int, int, int]:
@@ -1136,6 +1195,101 @@ async def healthcheck_ai_diagnosis(
         details=f"mode={result.get('diagnosis_mode')}, overall={req.overall_status}",
     )
     return result
+
+
+class MonitorConfigUpdateRequest(BaseModel):
+    enabled: Optional[bool] = None
+    interval_minutes: Optional[int] = None
+    min_articles: Optional[int] = None
+
+
+class MonitorAckRequest(BaseModel):
+    alert_id: Optional[int] = None
+
+
+@app.get("/api/admin/monitor/status")
+async def admin_get_monitor_status(
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 자동 점검 설정, 미확인 알림 목록, 최근 점검 이력을 조회합니다."""
+    from backend.auto_monitor import get_monitor_status_snapshot
+
+    return await asyncio.to_thread(get_monitor_status_snapshot)
+
+
+@app.post("/api/admin/monitor/run-now")
+async def admin_run_monitor_now(
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 자동 점검을 즉시 1회 수동 실행하고 결과 및 최신 스냅샷을 반환합니다."""
+    from backend.auto_monitor import get_monitor_status_snapshot, run_auto_monitor_check
+
+    result = await asyncio.to_thread(run_auto_monitor_check, triggered_by=f"manual:{admin['username']}")
+    snapshot = await asyncio.to_thread(get_monitor_status_snapshot)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="AUTO_MONITOR_RUN",
+        status="SUCCESS" if result.get("status") == "ok" else "WARNING",
+        details=f"status={result.get('status')}, alerts={len(result.get('alerts') or [])}",
+    )
+    return {"result": result, "status_snapshot": snapshot}
+
+
+@app.post("/api/admin/monitor/config")
+async def admin_update_monitor_config(
+    req: MonitorConfigUpdateRequest,
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 자동 주기 감시 ON/OFF, 점검 주기(분), 최소 기사 기준을 변경합니다."""
+    from backend.auto_monitor import get_monitor_status_snapshot, update_monitor_config
+
+    updated = await asyncio.to_thread(
+        update_monitor_config,
+        enabled=req.enabled,
+        interval_minutes=req.interval_minutes,
+        min_articles=req.min_articles,
+    )
+    snapshot = await asyncio.to_thread(get_monitor_status_snapshot)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="AUTO_MONITOR_CONFIG",
+        status="SUCCESS",
+        details=f"enabled={updated['enabled']}, interval={updated['interval_minutes']}m",
+    )
+    return {"config": updated, "status_snapshot": snapshot}
+
+
+@app.post("/api/admin/monitor/ack")
+async def admin_acknowledge_monitor_alerts(
+    req: Optional[MonitorAckRequest] = None,
+    request: Request = None,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 특정 또는 전체 미확인 알림을 확인(읽음) 처리합니다."""
+    from backend.auto_monitor import acknowledge_monitor_alerts, get_monitor_status_snapshot
+
+    target_id = req.alert_id if req else None
+    acked = await asyncio.to_thread(
+        acknowledge_monitor_alerts,
+        acknowledged_by=admin["username"],
+        alert_id=target_id,
+    )
+    snapshot = await asyncio.to_thread(get_monitor_status_snapshot)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="AUTO_MONITOR_ACK",
+        status="SUCCESS",
+        details=f"acknowledged_count={acked}, alert_id={target_id}",
+    )
+    return {"acknowledged_count": acked, "status_snapshot": snapshot}
 
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(

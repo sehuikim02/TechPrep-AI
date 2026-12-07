@@ -44,6 +44,12 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     page.click("#btn-test-n8n-notion")
     expect(page.locator("#adm-n8n-test-result")).to_be_visible(timeout=5000)
 
+    # Verify Auto Monitor & Alerting card inside [실시간 헬스체크]
+    expect(page.locator("#adm-auto-monitor-card")).to_be_visible()
+    expect(page.locator("#adm-monitor-unread-badge")).to_be_visible()
+    page.click("#btn-monitor-run-now")
+    expect(page.locator("#adm-monitor-runs-list")).not_to_be_empty(timeout=5000)
+
     # Verify 3-way switching ([실시간 헬스체크] -> [오늘의 AI 리포트] -> [관제 현황] -> [실시간 헬스체크])
     page.click("#btn-subview-report")
     expect(page.locator("#adm-view-report")).to_be_visible()
