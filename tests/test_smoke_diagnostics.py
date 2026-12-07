@@ -205,10 +205,10 @@ def test_healthcheck_subview_separated_and_live_tour_markup_present():
 
     assert 'id="btn-run-smoke-check"' not in dash_section
     assert 'id="adm-smoke-target-url"' not in dash_section
-    assert 'id="btn-run-smoke-check"' in health_section
-    assert 'id="adm-smoke-target-url"' in health_section
-    assert 'id="adm-smoke-headless"' in health_section
-    assert 'id="adm-smoke-slow-mo"' in health_section
+    assert 'id="btn-run-smoke-check"' not in health_section
+    assert 'id="adm-smoke-target-url"' not in health_section
+    assert 'id="adm-n8n-status-badge"' in health_section
+    assert 'id="btn-test-n8n-notion"' in health_section
 
     # Live Interactive Inspection Tour controls & floating overlays
     for token in (

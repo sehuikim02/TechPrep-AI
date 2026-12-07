@@ -25,13 +25,12 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     expect(page.locator("#top-main-header")).to_be_visible(timeout=10000)
     expect(page.locator(".article-card-item").first).to_be_visible(timeout=10000)
 
-    # 2. Open Admin Dashboard -> default subview is 'dashboard', healthcheck card is separated
+    # 2. Open Admin Dashboard -> default subview is 'dashboard'
     page.click("#btn-admin-dash")
     expect(page.locator("#admin-modal")).to_be_visible(timeout=5000)
     expect(page.locator("#adm-view-dashboard")).to_be_visible()
     expect(page.locator("#adm-view-report")).to_be_hidden()
     expect(page.locator("#adm-view-healthcheck")).to_be_hidden()
-    expect(page.locator("#btn-run-smoke-check")).to_be_hidden()
 
     # 3. Switch to [실시간 헬스체크] dedicated subview tab next to [오늘의 AI 리포트]
     expect(page.locator("#btn-subview-healthcheck")).to_be_visible()
@@ -40,9 +39,6 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     expect(page.locator("#adm-view-dashboard")).to_be_hidden()
     expect(page.locator("#adm-view-report")).to_be_hidden()
     expect(page.locator("#btn-start-live-tour")).to_be_visible()
-    expect(page.locator("#btn-run-smoke-check")).to_be_visible()
-    expect(page.locator("#adm-smoke-headless")).to_be_visible()
-    expect(page.locator("#adm-smoke-slow-mo")).to_be_visible()
     expect(page.locator("#adm-n8n-status-badge")).to_be_visible()
     expect(page.locator("#btn-test-n8n-notion")).to_be_visible()
     page.click("#btn-test-n8n-notion")
@@ -59,10 +55,6 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
 
     page.click("#btn-subview-healthcheck")
     expect(page.locator("#adm-view-healthcheck")).to_be_visible()
-
-    # Verify preset button updates target URL input cleanly
-    page.locator("#adm-view-healthcheck button", has_text="현재 서버").click()
-    expect(page.locator("#adm-smoke-target-url")).to_have_value(f"{BASE_URL}/")
 
     # 4. Run Live Interactive Inspection Tour (fast speed = 250ms)
     page.select_option("#adm-tour-speed", "250")
