@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "/home/aws01/miniconda3/bin/npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--browser",
+        "chromium",
+        "--headless",
+        "--isolated",
+        "--no-sandbox",
+        "--executable-path",
+        "/home/aws01/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+        "--output-dir",
+        "/tmp/playwright-mcp-output"
+      ],
+      "env": {
+        "LD_LIBRARY_PATH": "/home/aws01/miniconda3/envs/antigravity/lib"
+      }
+    }
+  }
+}

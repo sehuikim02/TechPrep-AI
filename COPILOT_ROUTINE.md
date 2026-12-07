@@ -48,6 +48,10 @@
      - 전체 E2E 스위트를 매번 돌리지 않고, 수정한 모듈의 파이썬 단위 테스트나 해당 기능 전용 타겟 E2E 테스트(예: `pytest tests/e2e/test_auth_flow.py`)만 먼저 빠르게 실행하여 피드백 루프를 단축합니다.
    - **중요/광범위 수정 (새 기능 추가, 스키마/엔드포인트 변경, 의존성 정리, 배포 전)**:
      - 전체 E2E 통합 테스트 스위트(`bash tests/e2e/run_e2e_tests.sh`)를 가동하여 100% 통과(Pass)를 필수로 확인합니다.
+6. **Playwright MCP 프로젝트 전용 플러그인 연동 및 격리 원칙**:
+   - 설정 위치: `.agents/plugins/playwright-mcp/plugin.json` 및 `.agents/plugins/playwright-mcp/mcp_config.json` (프로젝트 단위 스코프, 민감 정보·비밀키 기재 금지).
+   - 기존 Python E2E Playwright(`antigravity` conda env)와의 충돌을 차단하기 위해 Node.js(`npx -y @playwright/mcp@latest`) 별도 프로세스로 실행하되, `--browser chromium`, `--headless`, `--isolated`, `--no-sandbox`, `--executable-path /home/aws01/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`, `--output-dir /tmp/playwright-mcp-output` 및 `LD_LIBRARY_PATH=/home/aws01/miniconda3/envs/antigravity/lib` 격리 옵션을 유지합니다.
+   - 실행 방법: Antigravity 세션 재시작/재연결(또는 UI **Additional Options (`...`) > MCP Servers**에서 `playwright` 활성화 확인) 후 로컬 서버(`/home/aws01/miniconda3/envs/antigravity/bin/python backend/serve_all.py`)를 띄우고 `http://127.0.0.1:8000`에서 관리자 화면 전환(`#btn-admin-dash` ➔ `#btn-subview-report`) 및 `.md 저장`(`#btn-download-ai-report`) 등을 대화형으로 검증합니다.
 
 ### [3단계: 보고 및 문서 자동 업데이트]
 1. **문서 동기화**:
