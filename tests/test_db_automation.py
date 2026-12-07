@@ -276,3 +276,16 @@ def test_admin_automation_endpoints_require_auth_and_succeed(isolated_sqlite_db)
     b3 = r3.json()
     assert "cleanup_candidate_count" in b3
     assert "bookmarked_popular_topics" in b3
+
+    # ?download=true returns downloadable JSON attachment headers
+    r1_dl = client.get("/api/admin/automation/login-alert-rules?lookback_days=0&download=true", headers=headers)
+    assert r1_dl.status_code == 200
+    assert "attachment;" in r1_dl.headers.get("content-disposition", "")
+    assert "TechPrep-AI_login_alert_rules_" in r1_dl.headers.get("content-disposition", "")
+    assert json.loads(r1_dl.text)["status"] == "success"
+
+    r2_dl = client.get("/api/admin/automation/expiring-bookmark-topics?retention_days=30&download=true", headers=headers)
+    assert r2_dl.status_code == 200
+    assert "attachment;" in r2_dl.headers.get("content-disposition", "")
+    assert "TechPrep-AI_expiring_bookmark_topics_" in r2_dl.headers.get("content-disposition", "")
+    assert json.loads(r2_dl.text)["status"] == "success"

@@ -1379,6 +1379,57 @@ ${r.content}
             }
         }
 
+        async function downloadAutomationReportAsJson(kind, btnElem) {
+            const configMap = {
+                'login-alert-rules': {
+                    endpoint: '/api/admin/automation/login-alert-rules?lookback_days=30&burst_window_minutes=15',
+                    prefix: 'TechPrep-AI_login_alert_rules',
+                    label: '로그인 보안 규칙 .json 저장'
+                },
+                'expiring-bookmark-topics': {
+                    endpoint: '/api/admin/automation/expiring-bookmark-topics?retention_days=30&expiring_soon_days=7&top_n=10',
+                    prefix: 'TechPrep-AI_expiring_bookmark_topics',
+                    label: '만료·북마크 인기 주제 .json 저장'
+                }
+            };
+            const cfg = configMap[kind];
+            if (!cfg) return;
+
+            const textSpan = btnElem ? btnElem.querySelector('span') : null;
+            const prevText = textSpan ? textSpan.textContent : cfg.label;
+            if (btnElem) btnElem.disabled = true;
+            if (textSpan) textSpan.textContent = 'JSON 조회 중...';
+
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}${cfg.endpoint}`, {
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    alert(data.detail || 'DB 자동화 분석 결과 조회에 실패했습니다.');
+                    return;
+                }
+
+                const dateStr = (document.getElementById('adm-report-date-input')?.value) || currentReportDate || new Date().toISOString().slice(0, 10);
+                const jsonString = JSON.stringify(data, null, 2);
+                const blob = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = `${cfg.prefix}_${dateStr}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+            } catch (err) {
+                console.error(`Failed to download automation JSON (${kind}):`, err);
+                alert('JSON 파일 다운로드 중 네트워크 오류가 발생했습니다.');
+            } finally {
+                if (btnElem) btnElem.disabled = false;
+                if (textSpan) textSpan.textContent = prevText;
+            }
+        }
+
         function renderMarkdownToHtml(md) {
             if (!md) return '';
             let html = String(md).replace(/\r\n/g, '\n');
@@ -4225,6 +4276,35 @@ ${r.content}
                         >
                             <i class="fa-solid fa-download text-indigo-500"></i>
                             <span>.md 저장</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- DB Automation JSON Export Bar -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-2 text-slate-600">
+                        <i class="fa-solid fa-database text-indigo-500"></i>
+                        <span class="font-bold text-slate-800">DB 운영 자동화 진단 결과 (.json)</span>
+                        <span class="text-[11px] text-slate-400 hidden sm:inline">실제 DB 분석 결과를 JSON 파일로 즉시 내려받습니다.</span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <button
+                            id="btn-download-login-rules-json"
+                            onclick="downloadAutomationReportAsJson('login-alert-rules', this)"
+                            class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 hover:border-indigo-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                            title="최근 로그인 실패 급증 패턴 및 보안 알림 규칙 초안을 JSON 파일로 저장합니다"
+                        >
+                            <i class="fa-solid fa-shield-halved text-rose-500"></i>
+                            <span>로그인 보안 규칙 .json 저장</span>
+                        </button>
+                        <button
+                            id="btn-download-bookmark-topics-json"
+                            onclick="downloadAutomationReportAsJson('expiring-bookmark-topics', this)"
+                            class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 hover:border-indigo-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95 disabled:opacity-40 disabled:pointer-events-none"
+                            title="30일 경과·만료 임박 기사 중 북마크 인기 주제·키워드 분석 결과를 JSON 파일로 저장합니다"
+                        >
+                            <i class="fa-solid fa-bookmark text-amber-500"></i>
+                            <span>만료·북마크 인기 주제 .json 저장</span>
                         </button>
                     </div>
                 </div>

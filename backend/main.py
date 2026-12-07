@@ -8,7 +8,7 @@ import re
 import time
 import uuid
 from typing import Dict, List, Optional
-from fastapi import FastAPI, HTTPException, Header, Request, Depends, status
+from fastapi import FastAPI, HTTPException, Header, Request, Depends, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -924,31 +924,51 @@ async def admin_get_login_alert_rules(
     burst_window_minutes: int = 15,
     account_threshold: int = 3,
     ip_threshold: int = 5,
+    download: bool = False,
     admin: dict = Depends(require_admin_user)
 ):
     """[DB 자동화 ①] 로그인 실패 급증 패턴 분석 및 임계치 기반 보안 알림 규칙 초안 생성"""
     from backend.db_automation import analyze_login_failure_patterns_and_rules
-    return analyze_login_failure_patterns_and_rules(
+    result = analyze_login_failure_patterns_and_rules(
         lookback_days=lookback_days,
         burst_window_minutes=burst_window_minutes,
         account_threshold=account_threshold,
         ip_threshold=ip_threshold,
     )
+    if download:
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        filename = f"TechPrep-AI_login_alert_rules_{today_str}.json"
+        return Response(
+            content=json.dumps(result, ensure_ascii=False, indent=2),
+            media_type="application/json; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+    return result
 
 @app.get("/api/admin/automation/expiring-bookmark-topics")
 async def admin_get_expiring_bookmark_topics(
     retention_days: int = 30,
     expiring_soon_days: int = 7,
     top_n: int = 10,
+    download: bool = False,
     admin: dict = Depends(require_admin_user)
 ):
     """[DB 자동화 ②] 30일 경과(북마크 보호) 및 만료 임박 기사 중 북마크 인기 주제·키워드·기사 추출"""
     from backend.db_automation import extract_expiring_bookmarked_topics
-    return extract_expiring_bookmarked_topics(
+    result = extract_expiring_bookmarked_topics(
         retention_days=retention_days,
         expiring_soon_days=expiring_soon_days,
         top_n=top_n,
     )
+    if download:
+        today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        filename = f"TechPrep-AI_expiring_bookmark_topics_{today_str}.json"
+        return Response(
+            content=json.dumps(result, ensure_ascii=False, indent=2),
+            media_type="application/json; charset=utf-8",
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+    return result
 
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
