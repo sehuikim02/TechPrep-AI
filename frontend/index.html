@@ -5022,14 +5022,20 @@ ${r.content}
                 }
 
                 if (data.success) {
-                    btnElem.innerHTML = '<i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> <span>Notion 저장 완료</span>';
+                    const isUpdated = data.action === 'updated';
+                    const btnDoneLabel = isUpdated ? 'Notion 갱신 완료' : 'Notion 저장 완료';
+                    const defaultSuccessMsg = isUpdated
+                        ? '기존 Notion 항목이 최신 내용으로 갱신되었습니다.'
+                        : (data.message || 'Notion에 저장되었습니다.');
+                    btnElem.innerHTML = `<i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> <span>${btnDoneLabel}</span>`;
                     btnElem.className = 'btn-save-to-notion inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700 font-bold text-[10px] transition';
+                    btnElem.disabled = false;
                     if (feedbackEl) {
                         const linkHtml = data.notion_url
                             ? ` <a href="${escapeHtml(data.notion_url)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-indigo-700 ml-1">Notion에서 열기 ↗</a>`
                             : '';
                         feedbackEl.className = 'notion-archive-feedback text-[10px] mt-1 px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium';
-                        feedbackEl.innerHTML = `✅ ${escapeHtml(data.message || 'Notion에 저장되었습니다.')}${linkHtml}`;
+                        feedbackEl.innerHTML = `✅ ${escapeHtml(isUpdated ? '기존 Notion 항목이 최신 내용으로 갱신되었습니다.' : defaultSuccessMsg)}${linkHtml}`;
                     }
                 } else {
                     btnElem.innerHTML = originalHtml;
