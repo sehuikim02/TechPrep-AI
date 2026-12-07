@@ -1,18 +1,86 @@
 {
   "metadata": {
     "title": "TechPrep-AI: 개발자 취업 및 면접 대비 실시간 IT 트렌드 브리핑",
-    "last_updated": "2026-12-07 03:29:33 UTC",
-    "total_articles": 1806,
+    "last_updated": "2026-12-07 04:38:20 UTC",
+    "total_articles": 1868,
     "categories": {
-      "AI/머신러닝": 1040,
-      "클라우드 아키텍처": 198,
+      "클라우드 아키텍처": 209,
+      "AI/머신러닝": 1043,
       "IT 트렌드": 231,
       "보안/침해사고": 263,
-      "인프라/DevOps": 74
-    },
-    "last_cleanup": "2026-12-07 04:35:32 UTC"
+      "인프라/DevOps": 122
+    }
   },
   "articles": [
+    {
+      "title": "틸론, 대신정보통신과 전국 총판 업무협약 체결…가상화·클라우드 시장 공략 확대",
+      "link": "https://www.etnews.com/20261207000233",
+      "source": "전자신문 (AI·SW)",
+      "published": "Mon, 7 Dec 2026 13:01:40 +0900",
+      "category": "클라우드 아키텍처",
+      "summary": "클라우드 가상화 전문기업 틸론(대표 최백준)은 지난 2일 대신정보통신(대표 이재원)과 가상화 및 클라우드 컴퓨팅 솔루션의 국내 시장 확대를 위한 전국 총판 업무협약을 체결했다고 밝혔다. 협약은 틸론이 보유한 가상화·클라우드 기술력과 대신정보통신의 전국 단위 영업 및 유통 역량을 결합해 데스크톱 가상화 솔루션 '디스테이션(Dstation)'의 시장 공급을 확...",
+      "keywords": [
+        "가상화",
+        "클라우드",
+        "전국",
+        "시장"
+      ],
+      "interview_question": "클라우드와 가상화를 활용한 '틸론, 대신정보통신과 전국 총판 업무협약 체결' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "클라우드",
+        "가상화",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "클라우드와 가상화를 활용한 '틸론, 대신정보통신과 전국 총판 업무협약 체결' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "클라우드 가상화 전문기업 틸론(대표 최백준)은 지난 2일 대신정보통신(대표 이재원)과 가상화 및 클라우드 컴퓨팅 솔루션의 국내 시장 확대를 위한 전국 총판 업무협약을 체결했다고 밝혔다. 협약은 틸론이 보유한 가상화·클라우드 기술력과 대신정보통신의 전국 단위 영업 및 유통 역량을 결합해 데스크톱 가상화 솔루션 '디스테이션(Dstation)'의 시장 공급을 확대하고, 양사 간 지속 가능한 사업 협력 체계를 구축하기 위해 마련됐다. 협약에 따라 대신"
+    },
+    {
+      "title": "LG CNS 비상 대응...“클라우드PC 침해 여부 확인”",
+      "link": "https://www.etnews.com/20261207000225",
+      "source": "전자신문 (AI·SW)",
+      "published": "Mon, 7 Dec 2026 12:28:56 +0900",
+      "category": "클라우드 아키텍처",
+      "summary": "LG에너지솔루션이 사이버 공격을 받아 국내외 생산 활동을 멈춘 가운데 계열사에 클라우드PC 서비스를 제공하는 LG CNS가 관련 정황을 확인하기 위해 비상 대응 체계를 가동했다. LG CNS는 7일 입장문을 통해 “6일 자사가 운영 중인 일부 LG 계열사의 가상 데스크톱 인프라(VDI), 즉 클라우드PC 환경에서 사이버 침해가 의심되는 정황을 확인했다”며 ...",
+      "keywords": [
+        "LG",
+        "클라우드PC",
+        "비상",
+        "대응"
+      ],
+      "interview_question": "클라우드와 LG 중심의 'LG CNS 비상 대응...클라우드PC 침해 여부 확인' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "answer_keywords": [
+        "클라우드",
+        "LG",
+        "위협 인텔리전스·탐지 자동화"
+      ],
+      "interview_insight": "클라우드와 LG 중심의 'LG CNS 비상 대응...클라우드PC 침해 여부 확인' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "target_role": "보안 관제 / SecOps",
+      "raw_snippet": "LG에너지솔루션이 사이버 공격을 받아 국내외 생산 활동을 멈춘 가운데 계열사에 클라우드PC 서비스를 제공하는 LG CNS가 관련 정황을 확인하기 위해 비상 대응 체계를 가동했다. LG CNS는 7일 입장문을 통해 “6일 자사가 운영 중인 일부 LG 계열사의 가상 데스크톱 인프라(VDI), 즉 클라우드PC 환경에서 사이버 침해가 의심되는 정황을 확인했다”며 “추가 피해 가능성에 대비한 예방적 조치로 해당 시스템을 즉시 차단하고, 계열사 임직원의"
+    },
+    {
+      "title": "'AI 서울시 백과'에 물으면…70년 치 자료서 원문까지 찾아준다",
+      "link": "https://www.etnews.com/20261207000220",
+      "source": "전자신문 (AI·SW)",
+      "published": "Mon, 7 Dec 2026 12:11:09 +0900",
+      "category": "AI/머신러닝",
+      "summary": "“서울형 기초보장 대상은?”, “어린이도 따릉이 탈 수 있어?”, “연도별로 서울의 65세 이상 결핵 신환자율은?” 서울시가 70여 년간 축적한 행정·정책자료를 인공지능(AI)으로 검색할 수 있게 된다. 시민이 일상 언어로 질문하면 AI가 서울시 발간자료 2만6000여 권에서 해당 내용을 찾아 답한다. 답변 문장마다 출처를 표시하고 근거가 된 원본 페이지와...",
+      "keywords": [
+        "AI",
+        "서울시",
+        "백과",
+        "물으면"
+      ],
+      "interview_question": "'AI 서울시 백과에 물으면'처럼 AI와 백과 기반 맞춤형 서비스를 운영할 때 실시간 응답 지연(Latency)과 데이터 품질 저하를 방지하는 설계는?",
+      "answer_keywords": [
+        "AI",
+        "백과",
+        "출력 가드레일·감사 추적성"
+      ],
+      "interview_insight": "'AI 서울시 백과에 물으면'처럼 AI와 백과 기반 맞춤형 서비스를 운영할 때 실시간 응답 지연(Latency)과 데이터 품질 저하를 방지하는 설계는?",
+      "target_role": "AI 서비스 / 컴플라이언스 엔지니어",
+      "raw_snippet": "“서울형 기초보장 대상은?”, “어린이도 따릉이 탈 수 있어?”, “연도별로 서울의 65세 이상 결핵 신환자율은?” 서울시가 70여 년간 축적한 행정·정책자료를 인공지능(AI)으로 검색할 수 있게 된다. 시민이 일상 언어로 질문하면 AI가 서울시 발간자료 2만6000여 권에서 해당 내용을 찾아 답한다. 답변 문장마다 출처를 표시하고 근거가 된 원본 페이지와 인용 구절을 같은 화면에 보여준다. 서울도서관은 8일부터 서울도서관 홈페이지에서 검색증강"
+    },
     {
       "title": "플리토, 미국 현지법인 '보글 AI' 설립…2000만달러 수출 겨냥",
       "link": "https://www.etnews.com/20261207000146",
@@ -824,22 +892,22 @@
       "source": "전자신문 (AI·SW)",
       "published": "Sun, 6 Dec 2026 10:00:00 +0900",
       "category": "IT 트렌드",
-      "summary": "기능성 소재 기업 이녹스첨단소재가 영림원소프트랩의 시스템을 기반으로 인공지능(AI) 시대에 걸맞게 AI 전환(AX)에 본격 나섰다. 이녹스 첨단 소재는 경경영 판단의 근거가 되는 데이터 플랫폼으로 영림원의 전사적자원관리(ERP)를 활용하고 있다. 2022년 시스템 가동 이후 품번 단위의 원가와 생산·판매 데이터를 정합성 있게 쌓아 왔고 경영진은 이 데이터로...",
+      "summary": "기능성 소재 기업 이녹스첨단소재가 영림원소프트랩의 시스템을 기반으로 인공지능(AI) 시대에 걸맞게 AI 전환(AX)에 본격 나섰다. 이녹스첨단소재는 경경 판단의 근거가 되는 데이터 플랫폼으로 영림원의 전사적자원관리(ERP)를 활용하고 있다. 2022년 시스템 가동 이후 품번 단위의 원가와 생산·판매 데이터를 정합성 있게 쌓아 왔고 경영진은 이 데이터로 계획...",
       "keywords": [
         "AI",
         "AX",
         "데이터",
         "전환"
       ],
-      "interview_question": "'이녹스첨단소재 ERP는 AX의 기반이자 출발점' 사례에서 AI와 AX 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
+      "interview_question": "AI 기반의 AX 재편('이녹스첨단소재 ERP는 AX의 기반이자 출발점') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
       "answer_keywords": [
         "AI",
         "AX",
         "ROI 지표·레거시 단계적 통합"
       ],
-      "interview_insight": "'이녹스첨단소재 ERP는 AX의 기반이자 출발점' 사례에서 AI와 AX 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
+      "interview_insight": "AI 기반의 AX 재편('이녹스첨단소재 ERP는 AX의 기반이자 출발점') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
       "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "기능성 소재 기업 이녹스첨단소재가 영림원소프트랩의 시스템을 기반으로 인공지능(AI) 시대에 걸맞게 AI 전환(AX)에 본격 나섰다. 이녹스 첨단 소재는 경경영 판단의 근거가 되는 데이터 플랫폼으로 영림원의 전사적자원관리(ERP)를 활용하고 있다. 2022년 시스템 가동 이후 품번 단위의 원가와 생산·판매 데이터를 정합성 있게 쌓아 왔고 경영진은 이 데이터로 계획 대비 실적과 손익을 확인한다. 올초부터 그룹 차원의 AX를 추진하면서 이 데이터의"
+      "raw_snippet": "기능성 소재 기업 이녹스첨단소재가 영림원소프트랩의 시스템을 기반으로 인공지능(AI) 시대에 걸맞게 AI 전환(AX)에 본격 나섰다. 이녹스첨단소재는 경경 판단의 근거가 되는 데이터 플랫폼으로 영림원의 전사적자원관리(ERP)를 활용하고 있다. 2022년 시스템 가동 이후 품번 단위의 원가와 생산·판매 데이터를 정합성 있게 쌓아 왔고 경영진은 이 데이터로 계획 대비 실적과 손익을 확인한다. 올초부터 그룹 차원의 AX를 추진하면서 이 데이터의 가치가"
     },
     {
       "title": "[AX 시대 프런티어]이녹스첨단소재 “AX의 출발점은 영림원 ERP 데이터”",
@@ -980,32 +1048,9 @@
       "raw_snippet": "정부가 부처별 대학 인공지능(AI) 인재양성 지원사업 간 연계를 강화한다. 초·중학교부터 대학까지 아우르는 국가 차원 AI 인재양성 전략도 수립한다. 과학기술정보통신부와 교육부는 4일 서울역 인근에서 두 부처 차관 공동 주재로 'AI 인재양성 협력 전담팀(TF)' 제2차 회의를 열고 이같은 내용을 논의했다. TF는 두 부처 차관을 공동 단장으로 AI 교육·인재양성 분야 협력과제를 구체화하고 추진 상황을 점검하는 협의체다. 앞서 5월부터 네 차례"
     },
     {
-      "title": "NC AI, 게임 AI 플랫폼 '버스에잇'과 게임잼 연다",
-      "link": "https://www.etnews.com/20261204000338",
-      "source": "전자신문 (AI·SW)",
-      "published": "Fri, 4 Dec 2026 18:55:09 +0900",
-      "category": "AI/머신러닝",
-      "summary": "NC AI가 인공지능(AI) 게임 플랫폼 버스에잇과 '크리스마스 게임잼'을 개최한다고 4일 밝혔다. 버스에잇 모델 콘텍스트 프로토콜(MCP)에 사운드 생성 AI 플랫폼 '바르코 사운드'를 연동했다. AI 에이전트에 효과음 생성을 요청하면 게임에 필요한 효과음 등을 생성한다. 별도 제작 도구 없이 캐릭터 움직임과 상황별 연출에 따른 사운드를 구현한다. 크리스...",
-      "keywords": [
-        "AI",
-        "플랫폼",
-        "NC",
-        "게임"
-      ],
-      "interview_question": "AI 기반의 버스에잇 재편('NC AI, 게임 AI 플랫폼 버스에잇과 게임잼 연다') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "버스에잇",
-        "도구 권한 격리·루프 가드레일"
-      ],
-      "interview_insight": "AI 기반의 버스에잇 재편('NC AI, 게임 AI 플랫폼 버스에잇과 게임잼 연다') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "NC AI가 인공지능(AI) 게임 플랫폼 버스에잇과 '크리스마스 게임잼'을 개최한다고 4일 밝혔다. 버스에잇 모델 콘텍스트 프로토콜(MCP)에 사운드 생성 AI 플랫폼 '바르코 사운드'를 연동했다. AI 에이전트에 효과음 생성을 요청하면 게임에 필요한 효과음 등을 생성한다. 별도 제작 도구 없이 캐릭터 움직임과 상황별 연출에 따른 사운드를 구현한다. 크리스마스 게임잼은 오는 8일부터 29일까지 열린다. 참가자는 앤트로픽 '클로드 코드' 등 AI"
-    },
-    {
       "title": "한국해킹보안협회, 11일 '시큐어코리아 2026' 개최",
       "link": "https://www.etnews.com/20261204000337",
-      "source": "전자신문 (AI·SW)",
+      "source": "전자신문 (보안)",
       "published": "Fri, 4 Dec 2026 18:40:37 +0900",
       "category": "보안/침해사고",
       "summary": "한국해킹보안협회는 오는 11일 오후 1시30분 국회의원회관 제1소회의실에서 윤재옥 국회의원실과 공동으로 '제17회 시큐어코리아 2026 컨퍼런스'를 개최한다. 시큐어코리아는 국민의 정보보호 의식을 높이고 사이버 위협 대응 방안을 공유하기 위해 매년 열리는 행사다. 올해는 '대한민국을 방어하라'를 주제로 과학기술정보통신부가 인공지능(AI) 확산에 따른 사이버...",
@@ -1026,32 +1071,9 @@
       "raw_snippet": "한국해킹보안협회는 오는 11일 오후 1시30분 국회의원회관 제1소회의실에서 윤재옥 국회의원실과 공동으로 '제17회 시큐어코리아 2026 컨퍼런스'를 개최한다. 시큐어코리아는 국민의 정보보호 의식을 높이고 사이버 위협 대응 방안을 공유하기 위해 매년 열리는 행사다. 올해는 '대한민국을 방어하라'를 주제로 과학기술정보통신부가 인공지능(AI) 확산에 따른 사이버 위협 변화와 정부 정책 방향을 발표한다. 정보보안 전문가들은 AI가 만든 비대칭 전장의"
     },
     {
-      "title": "코난테크놀로지, 일본 국제포럼에 AI 동시통역 '링고엑스' 지원",
-      "link": "https://www.etnews.com/20261204000328",
-      "source": "전자신문 (AI·SW)",
-      "published": "Fri, 4 Dec 2026 17:56:11 +0900",
-      "category": "AI/머신러닝",
-      "summary": "코난테크놀로지는 일본 니가타시에서 열린 '한일 교류 포럼'에 인공지능(AI) 동시통역 솔루션 '링고엑스 컨퍼런스'를 지원했다고 4일 밝혔다. 포럼은 주니가타 한국 총영사관과 니가타일보사, 니가타현립대학이 주최했다. 링고엑스 컨퍼런스는 'AI와 지역 활성화'를 주제로 지난달 27일 진행된 발표와 토론에서 한국어·일본어 발언을 통역했다. 컨퍼런스 실시간 통역에...",
-      "keywords": [
-        "링고엑스",
-        "일본",
-        "AI",
-        "동시통역"
-      ],
-      "interview_question": "'코난테크놀로지, 일본 국제포럼에 AI 동시통역 링고엑스 지원'에서 선보인 AI와 동시통역 기능을 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점에서 검토해야 할 트레이드오프는?",
-      "answer_keywords": [
-        "AI",
-        "동시통역",
-        "링고엑스"
-      ],
-      "interview_insight": "'코난테크놀로지, 일본 국제포럼에 AI 동시통역 링고엑스 지원'에서 선보인 AI와 동시통역 기능을 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점에서 검토해야 할 트레이드오프는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "코난테크놀로지는 일본 니가타시에서 열린 '한일 교류 포럼'에 인공지능(AI) 동시통역 솔루션 '링고엑스 컨퍼런스'를 지원했다고 4일 밝혔다. 포럼은 주니가타 한국 총영사관과 니가타일보사, 니가타현립대학이 주최했다. 링고엑스 컨퍼런스는 'AI와 지역 활성화'를 주제로 지난달 27일 진행된 발표와 토론에서 한국어·일본어 발언을 통역했다. 컨퍼런스 실시간 통역에 3단계 정밀 음성인식 기술을 적용했다. 스트리밍 음성 인식으로 발언 내용을 화면에 표시한"
-    },
-    {
       "title": "파이오링크, '700만불 수출의 탑' 수상…日 매출 2년 새 50%↑",
       "link": "https://www.etnews.com/20261204000322",
-      "source": "전자신문 (AI·SW)",
+      "source": "전자신문 (보안)",
       "published": "Fri, 4 Dec 2026 17:09:47 +0900",
       "category": "IT 트렌드",
       "summary": "파이오링크가 일본 시장에서의 성장세를 발판으로 해외 시장 다변화와 수출 비중 확대에 속도를 낸다. 파이오링크는 제63회 무역의 날 기념식에서 '700만불 수출의 탑'을 수상했다고 7일 밝혔다. 지난 2023년 '500만불 수출의 탑'을 수상한 지 3년 만이다. 올해 수출의 탑은 지난해 7월부터 올해 6월까지 수출 실적을 기준으로 수여됐다. 수출 확대를 견인...",
@@ -2015,6 +2037,29 @@
       "raw_snippet": "티쓰리큐(대표 박병훈)는 디지털 및 인공지능 전환(DX·AI) 플랫폼인 'EDPP'로 2026 대한민국 SW기술대상에서 최고상인 대상(부총리 겸 과학기술정보통신부 장관상)을 수상했다고 밝혔다. EDPP는 조직 내외부에 분산된 정형·비정형·멀티모달 데이터를 수집·분석하고 지식 자산으로 전환해 실제 업무 혁신과 의사결정을 지원하는 AI 에이전트 플랫폼이다. 데이터 수집부터 지식화, AI 모델 학습 및 활용, AI Agent 개발·배포·운영까지 전주"
     },
     {
+      "title": "60주년 맞는 CES, 화두는 '현장 속 AI'…한국관 184개사 출격",
+      "link": "https://www.etnews.com/20261207000232",
+      "source": "전자신문 (정책·사회)",
+      "published": "Mon, 7 Dec 2026 12:52:33 +0900",
+      "category": "AI/머신러닝",
+      "summary": "60주년을 맞는 세계 최대 정보통신·가전 전시회 'CES 2027'이 내년 1월 6일부터 나흘간 미국 라스베이거스에서 열린다. 이번 전시회의 핵심은 시연과 구현을 넘어 실제 산업과 일상에서 성과를 내는 '현장 속 인공지능(AI)'이다. 산업통상부와 대한무역투자진흥공사(KOTRA·코트라)는 CES 2027 주요 트렌드와 관전 요소, 통합한국관 구성 등을 담은...",
+      "keywords": [
+        "CES",
+        "2027",
+        "맞는",
+        "현장"
+      ],
+      "interview_question": "'60주년 맞는 CES, 화두는 현장 속 AI'처럼 현장 속 인공지능(AI)와 현장 속 AI 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
+      "answer_keywords": [
+        "현장 속 인공지능(AI)",
+        "현장 속 AI",
+        "저지연 라우팅·장애 페일오버"
+      ],
+      "interview_insight": "'60주년 맞는 CES, 화두는 현장 속 AI'처럼 현장 속 인공지능(AI)와 현장 속 AI 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
+      "target_role": "네트워크 / 인프라 엔지니어",
+      "raw_snippet": "60주년을 맞는 세계 최대 정보통신·가전 전시회 'CES 2027'이 내년 1월 6일부터 나흘간 미국 라스베이거스에서 열린다. 이번 전시회의 핵심은 시연과 구현을 넘어 실제 산업과 일상에서 성과를 내는 '현장 속 인공지능(AI)'이다. 산업통상부와 대한무역투자진흥공사(KOTRA·코트라)는 CES 2027 주요 트렌드와 관전 요소, 통합한국관 구성 등을 담은 'CES 2027 미리보기' 보고서를 9일 발간한다. 주최 측인 미국소비자기술협회(CTA"
+    },
+    {
       "title": "'대학 동아리 활동을 취업 전략으로'…미래와소프트웨어, 취업 맞춤형 캠프 '2026 트렌드 특강 넥스트 웨이브' 성료",
       "link": "https://www.etnews.com/20261207000175",
       "source": "전자신문 (정책·사회)",
@@ -2197,6 +2242,29 @@
       "interview_insight": "'내년 수출 1조4000억달러 전망' 맥락에서 돌파 내년 우리나라 수출이 인공지능(AI)와 1조달러 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
       "target_role": "AI/ML / 데이터 엔지니어",
       "raw_snippet": "내년 우리나라 수출이 인공지능(AI) 수요 확대에 힘입어 1조4000억달러에 달할 것이라는 전망이 나왔다. 올해 사상 첫 1조달러를 돌파한 데 이어 2년 연속 1조달러 시대를 이어간다는 관측이다. 한국무역협회(KITA) 국제무역통상연구원은 6일 '2026년 수출입 평가 및 2027년 전망' 보고서를 발표하고 내년 수출이 올해(잠정 1조1800억달러) 대비 18.6% 증가한 1조4000억달러를 기록할 것으로 내다봤다. 수입은 5.7% 늘어난 83"
+    },
+    {
+      "title": "LG CNS, 계열사 클라우드PC 해킹 정황…일부는 복구",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002743",
+      "source": "IT조선",
+      "published": "2026-12-07 12:07:36",
+      "category": "클라우드 아키텍처",
+      "summary": "LG CNS가 운영하는 일부 LG 계열사의 클라우드PC에서 사이버 침해 의심 정황이 확인됐다. LG CNS는 추가 피해를 막기 위해 해당 시스템을 차단했으며 현재 일부 시스템을 복구해 운영 중이다.LG CNS는 7일 입장문을 내고 전날 일부 LG 계열사의 클라우드PC(VDI) 환경에서 사이버 침해 의심 정황을 확인했다고 밝혔다. 예방적 조치로 해당 시스템을...",
+      "keywords": [
+        "LG",
+        "클라우드PC",
+        "일부",
+        "시스템을"
+      ],
+      "interview_question": "'LG CNS, 계열사 클라우드PC 해킹 정황' 사례처럼 클라우드 환경의 LG 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "answer_keywords": [
+        "클라우드",
+        "LG",
+        "위협 인텔리전스·탐지 자동화"
+      ],
+      "interview_insight": "'LG CNS, 계열사 클라우드PC 해킹 정황' 사례처럼 클라우드 환경의 LG 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "target_role": "보안 관제 / SecOps",
+      "raw_snippet": "LG CNS가 운영하는 일부 LG 계열사의 클라우드PC에서 사이버 침해 의심 정황이 확인됐다. LG CNS는 추가 피해를 막기 위해 해당 시스템을 차단했으며 현재 일부 시스템을 복구해 운영 중이다.LG CNS는 7일 입장문을 내고 전날 일부 LG 계열사의 클라우드PC(VDI) 환경에서 사이버 침해 의심 정황을 확인했다고 밝혔다. 예방적 조치로 해당 시스템을 즉시 차단하고 계열사 임직원의 클라우드PC 접속을 일시 중단했다.클라우드PC는 중앙 서버에 가상의 PC 환경을 구현하고 임직원이 원격으로 접속해 업무를 수행하는 방식이다.LG C"
     },
     {
       "title": "LG, 사이버 침해 의심에 비상 대응 가동",
@@ -2841,29 +2909,6 @@
       "interview_insight": "AI·빌트인 이슈('유럽 빌트인 매출 10배 노리는 LG전자')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
       "target_role": "AI/ML / 데이터 엔지니어",
       "raw_snippet": "LG전자가 2030년까지 유럽 빌트인 가전 매출을 10배로 늘리겠다는 목표를 세우고 인공지능(AI) 가전과 현지 영업망 강화에 나섰다. 그러나 보쉬와 밀레 등 유럽 전통 가전업체들도 기존 시장 지배력을 바탕으로 AI 기술을 강화하고 있다. LG전자가 AI를 활용한 제품 차별화로 기존 업체들의 높은 진입장벽을 넘어설 수 있을지 주목된다.6일 가전업계에 따르면 LG전자는 올해 유럽 빌트인 전문 영업인력을 전년 대비 2배 가까이 늘리고 유럽 전역의 가전·인테리어·가구업체 등 3000여개 매장에 빌트인 가전 전시를 확대한다는 계획을 세웠다"
-    },
-    {
-      "title": "‘30대 상무·40대 부사장’…재계, 젊은 리더에 ‘AI’ 담았다",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002622",
-      "source": "IT조선",
-      "published": "2026-12-06 07:00:00",
-      "category": "AI/머신러닝",
-      "summary": "삼성·SK·LG 등 국내 주요 그룹이 2027년 정기 임원인사에서 30~40대 인재를 발탁하며 세대교체 기조를 이어갔다. 전체 승진 규모는 그룹별로 엇갈렸지만 인공지능(AI)과 연구개발(R&D) 등 미래 성장사업을 이끌 기술 인재를 중용했다는 공통점이 있다. 연공서열보다 기술 전문성과 현장 경험을 중시하는 인사 기조가 뚜렷해졌다.6일 재계에 따르면 삼성전자...",
-      "keywords": [
-        "40대",
-        "인재를",
-        "AI",
-        "2027년"
-      ],
-      "interview_question": "'재계, 젊은 리더에 AI 담았다' 사례에서 AI와 30대 상무·40대 부사장 전환을 추진할 때 기존 서비스 중단을 막고 문제해결 스토리·아키텍처 검증을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "30대 상무·40대 부사장",
-        "문제해결 스토리·아키텍처 검증"
-      ],
-      "interview_insight": "'재계, 젊은 리더에 AI 담았다' 사례에서 AI와 30대 상무·40대 부사장 전환을 추진할 때 기존 서비스 중단을 막고 문제해결 스토리·아키텍처 검증을 달성하는 단계적 이행 전략은?",
-      "target_role": "소프트웨어 엔지니어 / 테크 리드",
-      "raw_snippet": "삼성·SK·LG 등 국내 주요 그룹이 2027년 정기 임원인사에서 30~40대 인재를 발탁하며 세대교체 기조를 이어갔다. 전체 승진 규모는 그룹별로 엇갈렸지만 인공지능(AI)과 연구개발(R&D) 등 미래 성장사업을 이끌 기술 인재를 중용했다는 공통점이 있다. 연공서열보다 기술 전문성과 현장 경험을 중시하는 인사 기조가 뚜렷해졌다.6일 재계에 따르면 삼성전자는 임원 승진 규모를 10년 만에 최소 수준으로 줄이면서도 30~40대 인재를 발탁했다. 삼성전자의 2027년 정기 임원 승진자는 총 131명으로 전년(161명)보다 30명(18."
     },
     {
       "title": "“한국 사진가 8인이 그린 창작의 세계” 후지필름 코리아, GFX 특별전 '가면의 섬' 개막",
@@ -4936,6 +4981,236 @@
       "raw_snippet": "Most of the cost of adopting something new isn’t the new thing, it’s the move. Moving a Hive table to Apache Iceberg has typically meant weeks of engineering work. Last week, Amazon S3 Tables turned that into three steps: start, sync as often as you need, complete. The source stays writable except f"
     },
     {
+      "title": "Amazon S3 Tables now offer managed migration of Apache Hive tables to Apache Iceberg",
+      "link": "https://aws.amazon.com/blogs/aws/amazon-s3-tables-now-offer-managed-migration-of-apache-hive-tables-to-apache-iceberg/",
+      "source": "AWS Architecture & News",
+      "published": "Wed, 04 Nov 2026 23:34:52 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "You can now migrate existing Apache Hive datasets in Amazon S3 to fully managed Apache Iceberg tables in Amazon S3 Tables, with no pipelines to build or compute to provision, while production workload...",
+      "keywords": [
+        "Apache",
+        "to",
+        "Amazon",
+        "S3"
+      ],
+      "interview_question": "S3·Apache Hive 이슈('Amazon S3 Tables now offer')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "S3",
+        "Apache Hive",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "S3·Apache Hive 이슈('Amazon S3 Tables now offer')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "You can now migrate existing Apache Hive datasets in Amazon S3 to fully managed Apache Iceberg tables in Amazon S3 Tables, with no pipelines to build or compute to provision, while production workloads keep running."
+    },
+    {
+      "title": "AWS Weekly Roundup: GPT-6.1 Terra on Bedrock, Step Functions as agent tools, and more (November 2, 2026)",
+      "link": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-gpt-6-1-terra-on-bedrock-step-functions-as-agent-tools-and-more-november-2-2026/",
+      "source": "AWS Architecture & News",
+      "published": "Mon, 02 Nov 2026 16:45:48 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "The agentic launches that stayed with me last week had nothing to do with how capable a model is. They were about reach. AWS Step Functions, which already orchestrates over 220 AWS services, can now b...",
+      "keywords": [
+        "AWS",
+        "Step",
+        "Functions",
+        "as"
+      ],
+      "interview_question": "AWS·Bedrock 이슈('GPT-6.1 Terra on Bedrock, Step')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "AWS",
+        "Bedrock",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "AWS·Bedrock 이슈('GPT-6.1 Terra on Bedrock, Step')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "The agentic launches that stayed with me last week had nothing to do with how capable a model is. They were about reach. AWS Step Functions, which already orchestrates over 220 AWS services, can now be handed to an agent as a tool, so workflows teams already trust became callable without a rewrite. "
+    },
+    {
+      "title": "AWS Weekly Roundup: Amazon Polly Generative engine, TorchNeuron for Trainium, and more (October 26, 2026)",
+      "link": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-amazon-polly-generative-engine-torchneuron-for-trainium-and-more-october-26-2026/",
+      "source": "AWS Architecture & News",
+      "published": "Mon, 26 Oct 2026 15:02:24 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "A few weeks ago I presented to a small group of commercial and technology leaders from Brazilian agribusiness at the AWS office in São Paulo. My talk ran through where generative AI fits across the di...",
+      "keywords": [
+        "the",
+        "and",
+        "AWS",
+        "to"
+      ],
+      "interview_question": "AWS·Trainium 이슈('Amazon Polly Generative engine')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "AWS",
+        "Trainium",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "AWS·Trainium 이슈('Amazon Polly Generative engine')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "A few weeks ago I presented to a small group of commercial and technology leaders from Brazilian agribusiness at the AWS office in São Paulo. My talk ran through where generative AI fits across the different stages of an agribusiness operation, and the point I kept returning to is that the markets w"
+    },
+    {
+      "title": "AWS Continuum for code vulnerabilities is now generally available",
+      "link": "https://aws.amazon.com/blogs/aws/aws-continuum-for-code-vulnerabilities-is-now-generally-available/",
+      "source": "AWS Architecture & News",
+      "published": "Thu, 22 Oct 2026 20:33:10 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "AWS Continuum for code vulnerabilities is a new security service that uses AI to automatically find, validate, and prioritize code vulnerabilities in your environment, then delivers ready-to-review fi...",
+      "keywords": [
+        "code",
+        "vulnerabilities",
+        "AWS",
+        "Continuum"
+      ],
+      "interview_question": "AWS Continuum과 vulnerabilities를 활용한 'AWS Continuum for code' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "AWS Continuum",
+        "vulnerabilities",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "AWS Continuum과 vulnerabilities를 활용한 'AWS Continuum for code' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "AWS Continuum for code vulnerabilities is a new security service that uses AI to automatically find, validate, and prioritize code vulnerabilities in your environment, then delivers ready-to-review fixes as pull requests replacing what previously took hours of manual investigation and days of cross-"
+    },
+    {
+      "title": "Introducing Amazon ECS Gateway: A fully-managed ingress solution for ECS services",
+      "link": "https://aws.amazon.com/blogs/aws/introducing-amazon-ecs-gateway-a-fully-managed-ingress-solution-for-ecs-services/",
+      "source": "AWS Architecture & News",
+      "published": "Tue, 20 Oct 2026 17:03:38 +0000",
+      "category": "인프라/DevOps",
+      "summary": "Try Amazon ECS Gateway, a new account-level resource that simplifies ingress networking for containerized workloads by dynamically provisioning and managing the necessary infrastructure on your behalf...",
+      "keywords": [
+        "ECS",
+        "Amazon",
+        "Gateway",
+        "ingress"
+      ],
+      "interview_question": "'A fully-managed ingress solution' 맥락에서 ECS와 Gateway 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "ECS",
+        "Gateway",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'A fully-managed ingress solution' 맥락에서 ECS와 Gateway 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Try Amazon ECS Gateway, a new account-level resource that simplifies ingress networking for containerized workloads by dynamically provisioning and managing the necessary infrastructure on your behalf, with all resources created directly in your account."
+    },
+    {
+      "title": "AWS Weekly Roundup: AWS Lambda Web Functions, Amazon S3 on the Vercel Marketplace, and more (October 19, 2026)",
+      "link": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-aws-lambda-web-functions-amazon-s3-on-the-vercel-marketplace-and-more-october-19-2026/",
+      "source": "AWS Architecture & News",
+      "published": "Mon, 19 Oct 2026 15:34:59 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "Nothing last week added a new kind of compute. What it did instead was shorten the distance between the code you already have and that code being live. AWS Lambda learned to run a plain HTTP server wi...",
+      "keywords": [
+        "the",
+        "AWS",
+        "and",
+        "Lambda"
+      ],
+      "interview_question": "AWS·Vercel Marketplace 이슈('AWS Lambda Web Functions, Amazon')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "AWS",
+        "Vercel Marketplace",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "AWS·Vercel Marketplace 이슈('AWS Lambda Web Functions, Amazon')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Nothing last week added a new kind of compute. What it did instead was shorten the distance between the code you already have and that code being live. AWS Lambda learned to run a plain HTTP server with no adapter in front of it, and Amazon S3 became something you can provision from inside the […]"
+    },
+    {
+      "title": "Amazon S3 is now available on the Vercel Marketplace and v0 by Vercel",
+      "link": "https://aws.amazon.com/blogs/aws/amazon-s3-vercel-marketplace-v0/",
+      "source": "AWS Architecture & News",
+      "published": "Wed, 14 Oct 2026 19:30:48 +0000",
+      "category": "AI/머신러닝",
+      "summary": "Amazon Simple Storage Service (Amazon S3), including Amazon S3 Tables and Amazon S3 Vectors, is natively available on the Vercel Marketplace and v0 by Vercel.",
+      "keywords": [
+        "Amazon",
+        "S3",
+        "Vercel",
+        "and"
+      ],
+      "interview_question": "'Amazon S3 is now available on the' 기반 Vercel과 S3 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "answer_keywords": [
+        "Vercel",
+        "S3",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Amazon S3 is now available on the' 기반 Vercel과 S3 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Amazon Simple Storage Service (Amazon S3), including Amazon S3 Tables and Amazon S3 Vectors, is natively available on the Vercel Marketplace and v0 by Vercel."
+    },
+    {
+      "title": "AWS Weekly Roundup: Prime Day 2026 by the numbers, Claude Haiku 5.5, Amazon Nova 2.5 Sonic, and more (October 13, 2026)",
+      "link": "https://aws.amazon.com/blogs/aws/aws-weekly-roundup-prime-day-2026-by-the-numbers-claude-haiku-5-5-amazon-nova-2-5-sonic-and-more-october-13-2026/",
+      "source": "AWS Architecture & News",
+      "published": "Tue, 13 Oct 2026 15:59:06 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "Some numbers are hard to picture until you sit with them for a moment. Last week we published the Prime Day 2026 metrics, and the one that stuck with me is 2.3 quadrillion: the daily requests Amazon E...",
+      "keywords": [
+        "the",
+        "Prime",
+        "Day",
+        "2026"
+      ],
+      "interview_question": "Prime Day 2026·AWS Weekly Roundup 이슈('Prime Day 2026 by the numbers')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Prime Day 2026",
+        "AWS Weekly Roundup",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "Prime Day 2026·AWS Weekly Roundup 이슈('Prime Day 2026 by the numbers')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Some numbers are hard to picture until you sit with them for a moment. Last week we published the Prime Day 2026 metrics, and the one that stuck with me is 2.3 quadrillion: the daily requests Amazon ElastiCache peaked at during the event. Prime Day ran back in June, so this post always lands as […]"
+    },
+    {
+      "title": "Announcing AWS Lambda Web Functions",
+      "link": "https://aws.amazon.com/blogs/aws/announcing-aws-lambda-web-functions-for-fast-consistent-web-app-performance-anywhere/",
+      "source": "AWS Architecture & News",
+      "published": "Mon, 12 Oct 2026 22:34:47 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "AWS Lambda Web Functions is a serverless compute primitive that runs your HTTP framework natively, delivering fast, consistent responses through multi-concurrent execution and automated global distrib...",
+      "keywords": [
+        "AWS",
+        "Lambda",
+        "Web",
+        "Functions"
+      ],
+      "interview_question": "'Announcing AWS Lambda Web' 사례의 AWS와 Functions 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "AWS",
+        "Functions",
+        "콜드 스타트·동시성 제어"
+      ],
+      "interview_insight": "'Announcing AWS Lambda Web' 사례의 AWS와 Functions 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "클라우드 / 백엔드 엔지니어",
+      "raw_snippet": "AWS Lambda Web Functions is a serverless compute primitive that runs your HTTP framework natively, delivering fast, consistent responses through multi-concurrent execution and automated global distribution."
+    },
+    {
+      "title": "All the numbers: Amazon Prime Day 2026 powered by AWS",
+      "link": "https://aws.amazon.com/blogs/aws/all-the-numbers-amazon-prime-day-2026-powered-by-aws/",
+      "source": "AWS Architecture & News",
+      "published": "Tue, 06 Oct 2026 16:09:36 +0000",
+      "category": "클라우드 아키텍처",
+      "summary": "Amazon Prime Day 2026 was exclusively for Prime members and ran June 23–26, 2026 with millions of deals across more than 35 categories. As part of our annual tradition of sharing how AWS powered Prime...",
+      "keywords": [
+        "Prime",
+        "Day",
+        "2026",
+        "and"
+      ],
+      "interview_question": "'Amazon Prime Day 2026 powered by' 사례의 AWS와 Prime 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "AWS",
+        "Prime",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "'Amazon Prime Day 2026 powered by' 사례의 AWS와 Prime 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Amazon Prime Day 2026 was exclusively for Prime members and ran June 23–26, 2026 with millions of deals across more than 35 categories. As part of our annual tradition of sharing how AWS powered Prime Day (2016, 2017, 2019, 2020, 2021, 2022, 2023, 2024, and 2025), I want to share the services and ch"
+    },
+    {
       "title": "Beyond CPU Utilization: Using PSI to Diagnose Kubernetes Resource Contention",
       "link": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
       "source": "Kubernetes Official Blog",
@@ -5003,6 +5278,1087 @@
       "interview_insight": "'Scheduling the removal of the' 사례의 IPVS API와 backend 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
       "target_role": "DevOps / SRE 엔지니어",
       "raw_snippet": "The ipvs backend for kube-proxy was an experiment in providing a service proxy implementation with better performance than the iptables backend. While it succeeded in that goal, the kernel IPVS API has turned out to be a bad match for the Kubernetes Services API, and the ipvs backend was never able "
+    },
+    {
+      "title": "From Working Group to SIG Architecture: spotlight on AI Conformance",
+      "link": "https://kubernetes.io/blog/2026/10/29/sig-arch-ai-conformance-2026/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 29 Oct 2026 05:00:00 +0000",
+      "category": "인프라/DevOps",
+      "summary": "In this SIG Architecture spotlight we talked with Janet Kuo (Google) and Yuan Tang (TensorScale AI) about the journey of AI Conformance in Kubernetes, from the initial Working Group to the integration...",
+      "keywords": [
+        "the",
+        "AI",
+        "to",
+        "and"
+      ],
+      "interview_question": "AI·SIG Architecture 이슈('From Working Group to SIG')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "AI",
+        "SIG Architecture",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "AI·SIG Architecture 이슈('From Working Group to SIG')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "In this SIG Architecture spotlight we talked with Janet Kuo (Google) and Yuan Tang (TensorScale AI) about the journey of AI Conformance in Kubernetes, from the initial Working Group to the integration SIG Architecture as a subproject. Introductions Frederico Muñoz and Kirti Goyal (FK): Hi Janet, Yua"
+    },
+    {
+      "title": "Announcing the Workload Conformance Working Group",
+      "link": "https://kubernetes.io/blog/2026/10/27/announcing-workload-conformance-wg/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 27 Oct 2026 04:30:00 +0000",
+      "category": "인프라/DevOps",
+      "summary": "We are excited to announce that the Kubernetes community now has a Workload Conformance Working Group . The working group is writing a shared standard for how workloads behave at runtime on Kubernetes...",
+      "keywords": [
+        "the",
+        "and",
+        "to",
+        "Kubernetes"
+      ],
+      "interview_question": "'Announcing the Workload' 사례의 Working와 Group 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Working",
+        "Group",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Announcing the Workload' 사례의 Working와 Group 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "We are excited to announce that the Kubernetes community now has a Workload Conformance Working Group . The working group is writing a shared standard for how workloads behave at runtime on Kubernetes. To get it right, we need input from the people who build those workloads and from the people who r"
+    },
+    {
+      "title": "Why Is My Kubernetes Job Still Pending? Tracing Kueue Admission with Headlamp",
+      "link": "https://kubernetes.io/blog/2026/10/14/tracing-kueue-admission-with-headlamp/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 14 Oct 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "You submit a Kubernetes Job and wait for its Pods to appear. A minute passes. Then another. The Job is still suspended, there are no application logs, and there may not even be a Pod to inspect. In a ...",
+      "keywords": [
+        "the",
+        "and",
+        "Workload",
+        "Kueue"
+      ],
+      "interview_question": "Tracing Kueue Admission·Kubernetes Job Still 이슈('Why Is My Kubernetes Job Still')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Tracing Kueue Admission",
+        "Kubernetes Job Still",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Tracing Kueue Admission·Kubernetes Job Still 이슈('Why Is My Kubernetes Job Still')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "You submit a Kubernetes Job and wait for its Pods to appear. A minute passes. Then another. The Job is still suspended, there are no application logs, and there may not even be a Pod to inspect. In a cluster managed by Kueue , this can be completely normal. Kueue may still be deciding whether the Jo"
+    },
+    {
+      "title": "The Shift to cgroup v2 in Kubernetes: What You Need to Know",
+      "link": "https://kubernetes.io/blog/2026/10/06/kubernetes-cgroups-v2-shift/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 06 Oct 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "In Linux, cgroups (control groups) are a kernel feature used for managing system resources. Kubernetes uses cgroups to allocate resources like CPU and memory to containers, ensuring that applications ...",
+      "keywords": [
+        "cgroup",
+        "the",
+        "to",
+        "v1"
+      ],
+      "interview_question": "resources·to 이슈('The Shift to cgroup v2 in')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "resources",
+        "to",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "resources·to 이슈('The Shift to cgroup v2 in')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "In Linux, cgroups (control groups) are a kernel feature used for managing system resources. Kubernetes uses cgroups to allocate resources like CPU and memory to containers, ensuring that applications run smoothly without interfering with each other. With the release of Kubernetes v1.31, support for "
+    },
+    {
+      "title": "Scaling Kubernetes Workloads with Node Swap",
+      "link": "https://kubernetes.io/blog/2026/10/05/scaling-kubernetes-workloads-with-node-swap/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 05 Oct 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Memory is often the first hard limit a Kubernetes cluster hits. Nodes run out of RAM long before they run out of CPU, and the new wave of agentic AI workloads makes this worse. These workloads demand ...",
+      "keywords": [
+        "the",
+        "swap",
+        "memory",
+        "and"
+      ],
+      "interview_question": "Workloads·Swap 이슈('Scaling Kubernetes Workloads with')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Workloads",
+        "Swap",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Workloads·Swap 이슈('Scaling Kubernetes Workloads with')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Memory is often the first hard limit a Kubernetes cluster hits. Nodes run out of RAM long before they run out of CPU, and the new wave of agentic AI workloads makes this worse. These workloads demand large memory footprints to start up and run untrusted code, then sit idle waiting for the next promp"
+    },
+    {
+      "title": "Spotlight on SIG Apps",
+      "link": "https://kubernetes.io/blog/2026/09/22/sig-apps-spotlight/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 22 Sep 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "As Kubernetes adoption has grown, the conversation has shifted beyond running containers to managing increasingly complex application lifecycles. Modern platforms support stateless web services, state...",
+      "keywords": [
+        "the",
+        "and",
+        "to",
+        "SIG"
+      ],
+      "interview_question": "'Spotlight on SIG Apps' 맥락에서 containers와 SIG 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "containers",
+        "SIG",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Spotlight on SIG Apps' 맥락에서 containers와 SIG 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "As Kubernetes adoption has grown, the conversation has shifted beyond running containers to managing increasingly complex application lifecycles. Modern platforms support stateless web services, stateful databases, batch processing, AI workloads, and platform services. At the same time, they must re"
+    },
+    {
+      "title": "Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)",
+      "link": "https://kubernetes.io/blog/2026/09/21/kubernetes-v1-37-pvc-last-used-time/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 21 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by default). With this feature, the PersistentVolumeClaim (PVC) protection controller adds an Unused co...",
+      "keywords": [
+        "the",
+        "to",
+        "PVC",
+        "Unused"
+      ],
+      "interview_question": "'Tracking When a' 맥락에서 PersistentVolumeClaim과 laim Was Last Used (Beta) 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "PersistentVolumeClaim",
+        "laim Was Last Used (Beta)",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Tracking When a' 맥락에서 PersistentVolumeClaim과 laim Was Last Used (Beta) 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by default). With this feature, the PersistentVolumeClaim (PVC) protection controller adds an Unused condition to each PVC, telling you whether any running pod currently references it — no custom tooling"
+    },
+    {
+      "title": "Kubernetes v1.37: Hardening Container Storage with Bind Mount Options and EmptyDir Permissions",
+      "link": "https://kubernetes.io/blog/2026/09/16/kubernetes-v1-37-hardening-container-storage/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 16 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes v1.37 brings important storage security features: emptyDir permission modes and bind mount options. They help application programmers and security professionals implement rigorous security ...",
+      "keywords": [
+        "the",
+        "to",
+        "and",
+        "emptyDir"
+      ],
+      "interview_question": "Storage와 Container을 활용한 'Hardening Container Storage with' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Storage",
+        "Container",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Storage와 Container을 활용한 'Hardening Container Storage with' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes v1.37 brings important storage security features: emptyDir permission modes and bind mount options. They help application programmers and security professionals implement rigorous security policies, for example, prohibiting deletion of files across containers or execution of arbitrary bin"
+    },
+    {
+      "title": "Kubernetes v1.37: Pod-Level Resource Managers graduated to Beta",
+      "link": "https://kubernetes.io/blog/2026/09/15/kubernetes-v1-37-pod-level-resource-managers-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 15 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "With the release of Kubernetes v1.37, the Pod-Level Resource Managers feature has graduated to Beta status (disabled by default)! First introduced as an Alpha feature in Kubernetes v1.36 , this enhanc...",
+      "keywords": [
+        "to",
+        "Pod",
+        "and",
+        "level"
+      ],
+      "interview_question": "'Pod-Level Resource Managers' 기반 Resource와 to 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "answer_keywords": [
+        "Resource",
+        "to",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Pod-Level Resource Managers' 기반 Resource와 to 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "With the release of Kubernetes v1.37, the Pod-Level Resource Managers feature has graduated to Beta status (disabled by default)! First introduced as an Alpha feature in Kubernetes v1.36 , this enhancement builds on Pod-Level Resources by equipping Kubelet's Topology Manager, CPU Manager, and Memory"
+    },
+    {
+      "title": "Kubernetes Changed Block Tracking API - Beta Differences",
+      "link": "https://kubernetes.io/blog/2026/09/14/csi-changed-block-tracking-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 14 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Changed Block Tracking (CBT) support for CSI drivers shipped as Alpha in September 2025. With the March 2026 v1.0.0 release of the external-snapshot-metadata project, the feature moved to Beta . If yo...",
+      "keywords": [
+        "the",
+        "to",
+        "is",
+        "and"
+      ],
+      "interview_question": "'Kubernetes Changed Block Tracking' 기반 Tracking API와 Kubernetes Changed Block 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "answer_keywords": [
+        "Tracking API",
+        "Kubernetes Changed Block",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Kubernetes Changed Block Tracking' 기반 Tracking API와 Kubernetes Changed Block 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Changed Block Tracking (CBT) support for CSI drivers shipped as Alpha in September 2025. With the March 2026 v1.0.0 release of the external-snapshot-metadata project, the feature moved to Beta . If you aren't yet familiar with changed block tracking for storage in Kubernetes, the Alpha announcement "
+    },
+    {
+      "title": "Kubernetes v1.37: Memory QoS Graduates to Beta",
+      "link": "https://kubernetes.io/blog/2026/09/14/kubernetes-v1-37-memory-qos-graduates-to-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 14 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Memory QoS has graduated to Beta in Kubernetes v1.37 and is now enabled by default. On Linux nodes running cgroup v2, the feature uses the memory controller to give the kernel better guidance on how t...",
+      "keywords": [
+        "memory",
+        "to",
+        "the",
+        "is"
+      ],
+      "interview_question": "'Memory QoS Graduates to Beta' 사례의 Memory와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Memory",
+        "to",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Memory QoS Graduates to Beta' 사례의 Memory와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Memory QoS has graduated to Beta in Kubernetes v1.37 and is now enabled by default. On Linux nodes running cgroup v2, the feature uses the memory controller to give the kernel better guidance on how to treat container memory. It was first introduced as Alpha in v1.22, and expanded in v1.36 with tier"
+    },
+    {
+      "title": "Kubernetes v1.37: Native Histograms Graduates to Beta",
+      "link": "https://kubernetes.io/blog/2026/09/11/kubernetes-v1-37-native-histograms-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 11 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "I'm excited to announce that native histogram support for Kubernetes metrics is graduating to Beta and is enabled by default in Kubernetes v1.37! Native histograms (previously introduced as Alpha in K...",
+      "keywords": [
+        "histogram",
+        "and",
+        "histograms",
+        "the"
+      ],
+      "interview_question": "Histograms·Kubernetes 이슈('Native Histograms Graduates to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Histograms",
+        "Kubernetes",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Histograms·Kubernetes 이슈('Native Histograms Graduates to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "I'm excited to announce that native histogram support for Kubernetes metrics is graduating to Beta and is enabled by default in Kubernetes v1.37! Native histograms (previously introduced as Alpha in Kubernetes v1.36 under KEP-5808 ) bring high-resolution, low-cardinality observability to Kubernetes "
+    },
+    {
+      "title": "Kubernetes v1.37: Scheduler Preemption for In-Place Pod Resize (Alpha)",
+      "link": "https://kubernetes.io/blog/2026/09/10/kubernetes-v1-37-scheduler-preemption-for-in-place-pod-resize-alpha/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 10 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "In Kubernetes, resource allocation has historically been a static decision made during a Pod's initial scheduling and placement. With the graduation of the core in-Place Pod resize feature to General ...",
+      "keywords": [
+        "the",
+        "priority",
+        "to",
+        "Pod"
+      ],
+      "interview_question": "'Scheduler Preemption for In-Place' 맥락에서 Pod와 Scheduler Preemption 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Pod",
+        "Scheduler Preemption",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Scheduler Preemption for In-Place' 맥락에서 Pod와 Scheduler Preemption 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "In Kubernetes, resource allocation has historically been a static decision made during a Pod's initial scheduling and placement. With the graduation of the core in-Place Pod resize feature to General Availability in v1.35, application developers and cluster operators gained the powerful ability to d"
+    },
+    {
+      "title": "Kubernetes v1.37: Introducing Node Lifecycle Conditions",
+      "link": "https://kubernetes.io/blog/2026/09/09/kubernetes-v1-37-node-lifecycle-conditions/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 09 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes has many ways to describe what is happening on a Node. Readiness, taints, Pod state, labels, annotations, and provider-specific APIs each expose part of the picture. What has been missing i...",
+      "keywords": [
+        "the",
+        "Node",
+        "to",
+        "is"
+      ],
+      "interview_question": "Node·taints 이슈('Introducing Node Lifecycle')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Node",
+        "taints",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Node·taints 이슈('Introducing Node Lifecycle')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes has many ways to describe what is happening on a Node. Readiness, taints, Pod state, labels, annotations, and provider-specific APIs each expose part of the picture. What has been missing is a shared, Kubernetes-owned way to say that a Node is draining , undergoing maintenance, or undergo"
+    },
+    {
+      "title": "Kubernetes v1.37: Advancing Workload-Aware Scheduling",
+      "link": "https://kubernetes.io/blog/2026/09/08/kubernetes-v1-37-advancing-workload-aware-scheduling/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 08 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "AI/ML and complex batch workloads continue to push the boundaries of Kubernetes scheduling. Following the foundational workload-centric enhancements introduced in previous releases, Kubernetes v1.37 d...",
+      "keywords": [
+        "the",
+        "and",
+        "scheduling",
+        "to"
+      ],
+      "interview_question": "'Advancing Workload-Aware'에서 선보인 Scheduling와 Kubernetes 기능을 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점에서 검토해야 할 트레이드오프는?",
+      "answer_keywords": [
+        "Scheduling",
+        "Kubernetes",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Advancing Workload-Aware'에서 선보인 Scheduling와 Kubernetes 기능을 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점에서 검토해야 할 트레이드오프는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "AI/ML and complex batch workloads continue to push the boundaries of Kubernetes scheduling. Following the foundational workload-centric enhancements introduced in previous releases, Kubernetes v1.37 delivers the next major milestone in the Workload-Aware Scheduling (WAS) journey. In this release, th"
+    },
+    {
+      "title": "Kubernetes v1.37: KubeletInUserNamespace (aka Rootless mode) Graduates to Beta",
+      "link": "https://kubernetes.io/blog/2026/09/04/kubernetes-v1-37-rootless-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 04 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes v1.37 promotes the KubeletInUserNamespace feature gate to beta. With this feature enabled, all of the node components (kubelet, CRI and OCI runtimes, CNI plugins, and kube-proxy) can run as...",
+      "keywords": [
+        "the",
+        "Kubernetes",
+        "to",
+        "in"
+      ],
+      "interview_question": "Kubernetes·to 이슈('KubeletInUserNamespace (aka')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Kubernetes",
+        "to",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Kubernetes·to 이슈('KubeletInUserNamespace (aka')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes v1.37 promotes the KubeletInUserNamespace feature gate to beta. With this feature enabled, all of the node components (kubelet, CRI and OCI runtimes, CNI plugins, and kube-proxy) can run as a non-root user on the host, using a Linux user namespace . This technique is also known as rootles"
+    },
+    {
+      "title": "Kubernetes v1.37: DRA Updates",
+      "link": "https://kubernetes.io/blog/2026/09/03/kubernetes-v1-37-dra-updates/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 03 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes 1.37 is here and Dynamic Resource Allocation (DRA) keeps pushing past where it started! This release brings DRA Extended Resource support to GA, a milestone the team has been building towar...",
+      "keywords": [
+        "the",
+        "to",
+        "and",
+        "in"
+      ],
+      "interview_question": "DRA와 Resource를 활용한 'DRA Updates' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "DRA",
+        "Resource",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "DRA와 Resource를 활용한 'DRA Updates' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Kubernetes 1.37 is here and Dynamic Resource Allocation (DRA) keeps pushing past where it started! This release brings DRA Extended Resource support to GA, a milestone the team has been building toward for three straight releases. Several more features graduate to Beta or GA. A fresh batch of alpha "
+    },
+    {
+      "title": "Kubernetes v1.37: Scale Workloads to Zero with HorizontalPodAutoscaler",
+      "link": "https://kubernetes.io/blog/2026/09/02/kubernetes-v1-37-hpa-scale-to-zero-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 02 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes v1.37 includes API support for horizontal autoscaling of workloads down to zero replicas. This feature is now Beta and enabled by default. A HorizontalPodAutoscaler (HPA) that uses a suitab...",
+      "keywords": [
+        "the",
+        "to",
+        "and",
+        "zero"
+      ],
+      "interview_question": "'Scale Workloads to Zero with' 사례의 Zero와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Zero",
+        "to",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Scale Workloads to Zero with' 사례의 Zero와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes v1.37 includes API support for horizontal autoscaling of workloads down to zero replicas. This feature is now Beta and enabled by default. A HorizontalPodAutoscaler (HPA) that uses a suitable object metric or external metric can now scale a workload to zero replicas, then bring it back wh"
+    },
+    {
+      "title": "Kubernetes v1.37: etcd RangeStream Cuts Memory Use on Large List Reads",
+      "link": "https://kubernetes.io/blog/2026/09/01/kubernetes-v1-37-etcd-range-stream/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 01 Sep 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "I am excited to announce that etcd RangeStream is graduating to beta in Kubernetes v1.37. Paired with etcd v3.7, it reduces the memory the API server and etcd need to read a large collection, and make...",
+      "keywords": [
+        "the",
+        "etcd",
+        "is",
+        "and"
+      ],
+      "interview_question": "etcd·RangeStream Cuts Memory 이슈('etcd RangeStream Cuts Memory Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "etcd",
+        "RangeStream Cuts Memory",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "etcd·RangeStream Cuts Memory 이슈('etcd RangeStream Cuts Memory Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "I am excited to announce that etcd RangeStream is graduating to beta in Kubernetes v1.37. Paired with etcd v3.7, it reduces the memory the API server and etcd need to read a large collection, and makes peak usage more predictable. The cost of large reads The API server serves most list and watch req"
+    },
+    {
+      "title": "Kubernetes v1.37: Storage Version Migration Enabled by Default",
+      "link": "https://kubernetes.io/blog/2026/08/31/kubernetes-v1-37-storage-version-migration-ga/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 31 Aug 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "I am excited that storage version migration (SVM) has graduated to General Availability (GA) in Kubernetes v1.37! After a number of releases of work and testing, the built-in StorageVersionMigration A...",
+      "keywords": [
+        "the",
+        "storage",
+        "version",
+        "to"
+      ],
+      "interview_question": "Storage와 neral Availability (GA)를 활용한 'Storage Version Migration Enabled' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Storage",
+        "neral Availability (GA)",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Storage와 neral Availability (GA)를 활용한 'Storage Version Migration Enabled' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "I am excited that storage version migration (SVM) has graduated to General Availability (GA) in Kubernetes v1.37! After a number of releases of work and testing, the built-in StorageVersionMigration API ( storagemigration.k8s.io/v1 ) and control plane controller are now fully stable and enabled by d"
+    },
+    {
+      "title": "Kubernetes v1.37: Pod Certificates and Cluster Trust Bundles",
+      "link": "https://kubernetes.io/blog/2026/08/28/kubernetes-v1-37-pod-certificates-and-cluster-trust-bundles/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 28 Aug 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes brings a wealth of features that make it easy to run your production workloads securely and reliably. While aspects like scheduling, health checks and resource limits are probably at the fr...",
+      "keywords": [
+        "the",
+        "and",
+        "to",
+        "of"
+      ],
+      "interview_question": "'Pod Certificates and Cluster' 맥락에서 Cluster Trust Bundles와 Pod Certificates 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Cluster Trust Bundles",
+        "Pod Certificates",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Pod Certificates and Cluster' 맥락에서 Cluster Trust Bundles와 Pod Certificates 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Kubernetes brings a wealth of features that make it easy to run your production workloads securely and reliably. While aspects like scheduling, health checks and resource limits are probably at the front of your mind, one other important feature of Kubernetes is production identity — how your worklo"
+    },
+    {
+      "title": "Kubernetes v1.37: Metrics API graduates to stable",
+      "link": "https://kubernetes.io/blog/2026/08/27/kubernetes-v1-37-metrics-api-ga/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 27 Aug 2026 10:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes v1.37 promotes the metrics.k8s.io API to stable ( v1 ). This API provides CPU and memory usage for nodes and Pods, and is the API behind commands such as kubectl top and resource-metrics-ba...",
+      "keywords": [
+        "API",
+        "the",
+        "v1",
+        "metrics"
+      ],
+      "interview_question": "'Metrics API graduates to stable' 사례의 API와 resource-metrics-ba 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "API",
+        "resource-metrics-ba",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Metrics API graduates to stable' 사례의 API와 resource-metrics-ba 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Kubernetes v1.37 promotes the metrics.k8s.io API to stable ( v1 ). This API provides CPU and memory usage for nodes and Pods, and is the API behind commands such as kubectl top and resource-metrics-based autoscaling. For cluster operators and application developers, this graduation means that the AP"
+    },
+    {
+      "title": "Kubernetes v1.37: Garhwal",
+      "link": "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 26 Aug 2026 00:00:00 +0000",
+      "category": "인프라/DevOps",
+      "summary": "Editors: Arsh Sharma, Christopher Tineo, Kirti Goyal, Sophia Ugochukwu, Swathi Rao, Troy Connor Similar to previous releases, the release of Kubernetes v1.37 introduces new Stable, Beta, and Alpha fea...",
+      "keywords": [
+        "the",
+        "to",
+        "and",
+        "of"
+      ],
+      "interview_question": "Kubernetes와 v1.37을 활용한 'Kubernetes v1.37' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Kubernetes",
+        "v1.37",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Kubernetes와 v1.37을 활용한 'Kubernetes v1.37' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Editors: Arsh Sharma, Christopher Tineo, Kirti Goyal, Sophia Ugochukwu, Swathi Rao, Troy Connor Similar to previous releases, the release of Kubernetes v1.37 introduces new Stable, Beta, and Alpha features. The consistent delivery of high-quality releases underscores the strength of our development "
+    },
+    {
+      "title": "How to Pretty-Print Your Kubernetes YAML as KYAML and Why You'd Want To",
+      "link": "https://kubernetes.io/blog/2026/08/11/how-to-pretty-print-kubernetes-yaml-as-kyaml/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 11 Aug 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "YAML has been the standard way to write Kubernetes manifests for years. Every example, tutorial, and configuration file you come across is written in it. The problem isn't that YAML is a bad format. I...",
+      "keywords": [
+        "the",
+        "to",
+        "YAML",
+        "KYAML"
+      ],
+      "interview_question": "To·YAML 이슈('How to Pretty-Print Your')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "To",
+        "YAML",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "To·YAML 이슈('How to Pretty-Print Your')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "YAML has been the standard way to write Kubernetes manifests for years. Every example, tutorial, and configuration file you come across is written in it. The problem isn't that YAML is a bad format. It's that YAML gives you a lot of choices, and not all of them are equally good for writing Kubernete"
+    },
+    {
+      "title": "Gateway API v1.6: TCPRoute and UDPRoute Graduate to Standard",
+      "link": "https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 03 Aug 2026 08:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "The Kubernetes SIG Network community is thrilled to share the release of Gateway API v1.6.0 , which was released on June 30th of this year! Gateway API has become the standard for modern, role-oriente...",
+      "keywords": [
+        "the",
+        "and",
+        "to",
+        "Gateway"
+      ],
+      "interview_question": "Gateway API와 to를 활용한 'TCPRoute and UDPRoute Graduate to' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Gateway API",
+        "to",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Gateway API와 to를 활용한 'TCPRoute and UDPRoute Graduate to' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "The Kubernetes SIG Network community is thrilled to share the release of Gateway API v1.6.0 , which was released on June 30th of this year! Gateway API has become the standard for modern, role-oriented, and expressive service networking in Kubernetes. In previous releases, Gateway API established a "
+    },
+    {
+      "title": "Kubernetes v1.37 Sneak Peek",
+      "link": "https://kubernetes.io/blog/2026/07/31/kubernetes-v1-37-sneak-peek/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 31 Jul 2026 08:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "As we get closer to the release date for Kubernetes v1.37, the project develops and matures, features may be deprecated, removed, or replaced with better ones for the project's overall health. This bl...",
+      "keywords": [
+        "the",
+        "to",
+        "v1",
+        "Kubernetes"
+      ],
+      "interview_question": "'Kubernetes v1.37 Sneak Peek' 기반 Kubernetes와 v1.37 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "answer_keywords": [
+        "Kubernetes",
+        "v1.37",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Kubernetes v1.37 Sneak Peek' 기반 Kubernetes와 v1.37 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "As we get closer to the release date for Kubernetes v1.37, the project develops and matures, features may be deprecated, removed, or replaced with better ones for the project's overall health. This blog outlines some of the planned changes for the Kubernetes v1.37 release that the release team feels"
+    },
+    {
+      "title": "How the controller-runtime Cache Actually Works, and Why Your Controller Does Not Crash the API Server",
+      "link": "https://kubernetes.io/blog/2026/07/29/controller-runtime-cache-explained/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 29 Jul 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "This article has been revised since it was first published, to correct several significant technical inaccuracies in the original text. Kubernetes has long been the default platform for distributed wo...",
+      "keywords": [
+        "the",
+        "is",
+        "and",
+        "in"
+      ],
+      "interview_question": "API·Cache Actually Works 이슈('How the controller-runtime Cache')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "API",
+        "Cache Actually Works",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "API·Cache Actually Works 이슈('How the controller-runtime Cache')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "This article has been revised since it was first published, to correct several significant technical inaccuracies in the original text. Kubernetes has long been the default platform for distributed workloads, and writing your own controller for it is now a matter of a few hours. The common path — Go"
+    },
+    {
+      "title": "Building a Custom Metrics Exporter for Kubernetes",
+      "link": "https://kubernetes.io/blog/2026/07/14/custom-metrics-exporter-kubernetes/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 14 Jul 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes ships with built-in awareness of CPU and memory, but most real-world scaling decisions depend on signals that live entirely outside that narrow window: how many messages are waiting in a qu...",
+      "keywords": [
+        "the",
+        "exporter",
+        "and",
+        "is"
+      ],
+      "interview_question": "'Building a Custom Metrics' 사례의 Custom Metrics Exporter과 waiting 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Custom Metrics Exporter",
+        "waiting",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Building a Custom Metrics' 사례의 Custom Metrics Exporter과 waiting 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes ships with built-in awareness of CPU and memory, but most real-world scaling decisions depend on signals that live entirely outside that narrow window: how many messages are waiting in a queue, how long the last batch job took, how many active WebSocket connections a pod is holding. When "
+    },
+    {
+      "title": "Operating AI/ML Workloads on Kubernetes: A Headlamp Plugin for Kubeflow",
+      "link": "https://kubernetes.io/blog/2026/07/13/introducing-headlamp-plugin-for-kubeflow/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 13 Jul 2026 12:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Kubernetes has quietly become the default platform for AI and machine learning. Whether you run notebook servers for data scientists, schedule distributed training jobs, tune hyperparameters, or orche...",
+      "keywords": [
+        "and",
+        "the",
+        "resources",
+        "Kubernetes"
+      ],
+      "interview_question": "'Operating AI/ML Workloads on' 맥락에서 Operating AI와 AI/ML 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Operating AI",
+        "AI/ML",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Operating AI/ML Workloads on' 맥락에서 Operating AI와 AI/ML 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Kubernetes has quietly become the default platform for AI and machine learning. Whether you run notebook servers for data scientists, schedule distributed training jobs, tune hyperparameters, or orchestrate multi-step ML pipelines, those workloads increasingly land on a Kubernetes cluster. Kubeflow "
+    },
+    {
+      "title": "Kubernetes Dashboard to Headlamp: A Step-by-Step Guide",
+      "link": "https://kubernetes.io/blog/2026/07/13/kubernetes-dashboard-to-headlamp/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 13 Jul 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "1. Before you start: know what is changing Kubernetes Dashboard and Headlamp both show what is running in a cluster, but they work differently. When Headlamp runs on the desktop, it uses your existing...",
+      "keywords": [
+        "the",
+        "Headlamp",
+        "and",
+        "you"
+      ],
+      "interview_question": "Kubernetes Dashboard·Headlamp 이슈('Kubernetes Dashboard to Headlamp')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Kubernetes Dashboard",
+        "Headlamp",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Kubernetes Dashboard·Headlamp 이슈('Kubernetes Dashboard to Headlamp')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "1. Before you start: know what is changing Kubernetes Dashboard and Headlamp both show what is running in a cluster, but they work differently. When Headlamp runs on the desktop, it uses your existing kubeconfig to connect to one or more clusters and can be extended with plugins. When Headlamp runs "
+    },
+    {
+      "title": "Announcing etcd v3.7.0",
+      "link": "https://kubernetes.io/blog/2026/07/08/announcing-etcd-3.7/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 08 Jul 2026 20:00:00 +0800",
+      "category": "인프라/DevOps",
+      "summary": "This article is a mirror of the original announcement Today, SIG etcd is releasing etcd v3.7.0 , the latest minor release of the popular distributed key-value store and core Kubernetes component. v3.7...",
+      "keywords": [
+        "the",
+        "etcd",
+        "and",
+        "to"
+      ],
+      "interview_question": "'Announcing etcd v3.7.0'에서 선보인 etcd와 v3.7.0 기능을 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점에서 검토해야 할 트레이드오프는?",
+      "answer_keywords": [
+        "etcd",
+        "v3.7.0",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Announcing etcd v3.7.0'에서 선보인 etcd와 v3.7.0 기능을 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점에서 검토해야 할 트레이드오프는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "This article is a mirror of the original announcement Today, SIG etcd is releasing etcd v3.7.0 , the latest minor release of the popular distributed key-value store and core Kubernetes component. v3.7 ships the long-requested RangeStream feature, delivers several other performance improvements, remo"
+    },
+    {
+      "title": "Open source maintainership in the age of AI",
+      "link": "https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 26 Jun 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "AI has really changed the game around software development. More people are leveraging AI than ever to contribute patches to projects they use. To me, this is a good thing as more folks will contribut...",
+      "keywords": [
+        "to",
+        "AI",
+        "the",
+        "of"
+      ],
+      "interview_question": "'Open source maintainership in the' 사례의 AI와 source 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "AI",
+        "source",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Open source maintainership in the' 사례의 AI와 source 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "AI has really changed the game around software development. More people are leveraging AI than ever to contribute patches to projects they use. To me, this is a good thing as more folks will contribute patches rather than fork or not fix them. The main problem is that AI has made generating code fas"
+    },
+    {
+      "title": "Introducing the Cluster API plugin for Headlamp",
+      "link": "https://kubernetes.io/blog/2026/06/25/headlamp-cluster-api-plugin/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 25 Jun 2026 14:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Headlamp is an open-source, extensible Kubernetes SIG UI project designed to let you explore, manage, and debug cluster resources directly from a browser. Cluster API (CAPI) is a Kubernetes sub-projec...",
+      "keywords": [
+        "and",
+        "the",
+        "Cluster",
+        "API"
+      ],
+      "interview_question": "'Introducing the Cluster API' 맥락에서 Cluster API와 open-source 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Cluster API",
+        "open-source",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Introducing the Cluster API' 맥락에서 Cluster API와 open-source 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Headlamp is an open-source, extensible Kubernetes SIG UI project designed to let you explore, manage, and debug cluster resources directly from a browser. Cluster API (CAPI) is a Kubernetes sub-project that brings declarative, Kubernetes-style APIs to cluster lifecycle management. It lets platform t"
+    },
+    {
+      "title": "Inspect Volcano workloads faster with Headlamp",
+      "link": "https://kubernetes.io/blog/2026/06/25/visual-context-volcano-headlamp-plugin/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 25 Jun 2026 12:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Volcano is a cloud native batch scheduler for Kubernetes, built for high-performance computing, AI/ML, and other batch workloads. Headlamp is an extensible Kubernetes web UI. With its plugin system, H...",
+      "keywords": [
+        "and",
+        "the",
+        "Volcano",
+        "to"
+      ],
+      "interview_question": "'Inspect Volcano workloads faster' 사례의 Volcano와 AI/ML 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Volcano",
+        "AI/ML",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Inspect Volcano workloads faster' 사례의 Volcano와 AI/ML 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Volcano is a cloud native batch scheduler for Kubernetes, built for high-performance computing, AI/ML, and other batch workloads. Headlamp is an extensible Kubernetes web UI. With its plugin system, Headlamp can surface APIs and workflows beyond the built-in Kubernetes resources. The Volcano plugin "
+    },
+    {
+      "title": "See your serverless: introducing the Headlamp plugin for Knative",
+      "link": "https://kubernetes.io/blog/2026/06/25/headlamp-knative-plugin/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 25 Jun 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Headlamp is an open-source, extensible Kubernetes SIG UI project designed to let you explore, manage, and debug cluster resources. Knative brings serverless workloads to Kubernetes, handling traffic r...",
+      "keywords": [
+        "and",
+        "the",
+        "Knative",
+        "to"
+      ],
+      "interview_question": "'introducing the Headlamp plugin' 맥락에서 Knative와 open-source 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Knative",
+        "open-source",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'introducing the Headlamp plugin' 맥락에서 Knative와 open-source 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Headlamp is an open-source, extensible Kubernetes SIG UI project designed to let you explore, manage, and debug cluster resources. Knative brings serverless workloads to Kubernetes, handling traffic routing, autoscaling, and revision management so teams can deploy and iterate without fighting infras"
+    },
+    {
+      "title": "Spotlight on WG Device Management",
+      "link": "https://kubernetes.io/blog/2026/06/24/wg-device-management-spotlight-2026/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 24 Jun 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "The rising popularity of AI, Edge, and Telecommunications workloads on Kubernetes has led to new requirements for hardware management. We now need hardware specification beyond CPU time and memory all...",
+      "keywords": [
+        "the",
+        "and",
+        "to",
+        "of"
+      ],
+      "interview_question": "WG Device Management·CPU 이슈('Spotlight on WG Device Management')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "WG Device Management",
+        "CPU",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "WG Device Management·CPU 이슈('Spotlight on WG Device Management')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "The rising popularity of AI, Edge, and Telecommunications workloads on Kubernetes has led to new requirements for hardware management. We now need hardware specification beyond CPU time and memory allocations. This includes allocating GPUs, TPUs, network interfaces, and other hardware, sometimes aft"
+    },
+    {
+      "title": "Spotlight on SIG Storage",
+      "link": "https://kubernetes.io/blog/2026/06/15/sig-storage-spotlight-2026/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 15 Jun 2026 00:00:00 +0000",
+      "category": "인프라/DevOps",
+      "summary": "In our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project moving forward. This time, we catch up with SIG Storage , the group responsible for persistent data...",
+      "keywords": [
+        "the",
+        "to",
+        "and",
+        "storage"
+      ],
+      "interview_question": "'Spotlight on SIG Storage' 맥락에서 Storage와 SIG 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Storage",
+        "SIG",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Spotlight on SIG Storage' 맥락에서 Storage와 SIG 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "In our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project moving forward. This time, we catch up with SIG Storage , the group responsible for persistent data, volume management, and the interfaces that connect Kubernetes workloads to the storage systems ben"
+    },
+    {
+      "title": "From Kubernetes Dashboard to Headlamp: Understanding the Transition",
+      "link": "https://kubernetes.io/blog/2026/06/01/dashboard-to-headlamp/",
+      "source": "Kubernetes Official Blog",
+      "published": "Mon, 01 Jun 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "For many people, Kubernetes Dashboard was their first window into Kubernetes. It offered a simple visual way to see what was running in a cluster, inspect resources, and build confidence without relyi...",
+      "keywords": [
+        "and",
+        "the",
+        "to",
+        "Headlamp"
+      ],
+      "interview_question": "to·From Kubernetes Dashboard 이슈('From Kubernetes Dashboard to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "to",
+        "From Kubernetes Dashboard",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "to·From Kubernetes Dashboard 이슈('From Kubernetes Dashboard to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "For many people, Kubernetes Dashboard was their first window into Kubernetes. It offered a simple visual way to see what was running in a cluster, inspect resources, and build confidence without relying on the command line. For years, it helped developers, students, and operators make sense of Kuber"
+    },
+    {
+      "title": "Reconciling the Past: Correcting Records for Unfixed Kubernetes CVEs",
+      "link": "https://kubernetes.io/blog/2026/05/26/reconciling-unfixed-kubernetes-cves/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 26 May 2026 09:30:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "The Kubernetes project relies on transparency to empower cluster administrators and security researchers. One important way we do that is by publishing CVE records into the Common Vulnerabilities and ...",
+      "keywords": [
+        "the",
+        "to",
+        "CVE",
+        "and"
+      ],
+      "interview_question": "'Correcting Records for Unfixed' 사례처럼 CVE 환경의 Correcting Records 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "answer_keywords": [
+        "CVE",
+        "Correcting Records",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Correcting Records for Unfixed' 사례처럼 CVE 환경의 Correcting Records 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "The Kubernetes project relies on transparency to empower cluster administrators and security researchers. One important way we do that is by publishing CVE records into the Common Vulnerabilities and Exposures database. As part of our ongoing effort to mature the official Kubernetes CVE Feed , we ha"
+    },
+    {
+      "title": "Announcing etcd 3.7.0-beta.0",
+      "link": "https://kubernetes.io/blog/2026/05/20/etcd-370-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 20 May 2026 00:00:00 +0000",
+      "category": "인프라/DevOps",
+      "summary": "SIG-Etcd announces the availability of the first beta release of etcd v3.7.0 . This new version of the popular distributed database and key Kubernetes component includes the long-requested RangeStream...",
+      "keywords": [
+        "the",
+        "and",
+        "v3",
+        "etcd"
+      ],
+      "interview_question": "'Announcing etcd 3.7.0-beta.0' 기반 etcd와 availability 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "answer_keywords": [
+        "etcd",
+        "availability",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'Announcing etcd 3.7.0-beta.0' 기반 etcd와 availability 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "SIG-Etcd announces the availability of the first beta release of etcd v3.7.0 . This new version of the popular distributed database and key Kubernetes component includes the long-requested RangeStream feature, as well as a refactoring and cleanup of multiple legacy components and interfaces. v3.7 wi"
+    },
+    {
+      "title": "Kubernetes v1.36: New Metric for Route Sync in the Cloud Controller Manager",
+      "link": "https://kubernetes.io/blog/2026/05/15/ccm-new-metric-route-sync-total/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 15 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "This article was originally published with the wrong date. It was later republished, dated the 15th of May 2026. Kubernetes v1.36 introduces a new alpha counter metric route_controller_route_sync_tota...",
+      "keywords": [
+        "the",
+        "route",
+        "controller",
+        "sync"
+      ],
+      "interview_question": "'New Metric for Route Sync in the' 맥락에서 Route와 Controller 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Route",
+        "Controller",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "'New Metric for Route Sync in the' 맥락에서 Route와 Controller 아키텍처를 실제 프로덕션에 적용할 때 무중단 롤링·오토스케일링 관점의 핵심 설계 과제는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "This article was originally published with the wrong date. It was later republished, dated the 15th of May 2026. Kubernetes v1.36 introduces a new alpha counter metric route_controller_route_sync_total to the Cloud Controller Manager (CCM) route controller implementation at k8s.io/cloud-provider . T"
+    },
+    {
+      "title": "Kubernetes v1.36: Mixed Version Proxy Graduates to Beta",
+      "link": "https://kubernetes.io/blog/2026/05/15/kubernetes-1-36-feature-mixed-version-proxy-beta/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 15 May 2026 10:00:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Back in Kubernetes 1.28, we introduced the Mixed Version Proxy (MVP) as an Alpha feature (under the feature gate UnknownVersionInteroperabilityProxy ) in a previous blog post . The goal was simple but...",
+      "keywords": [
+        "API",
+        "the",
+        "to",
+        "Server"
+      ],
+      "interview_question": "Mixed Version Proxy·API 이슈('Mixed Version Proxy Graduates to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Mixed Version Proxy",
+        "API",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Mixed Version Proxy·API 이슈('Mixed Version Proxy Graduates to')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Back in Kubernetes 1.28, we introduced the Mixed Version Proxy (MVP) as an Alpha feature (under the feature gate UnknownVersionInteroperabilityProxy ) in a previous blog post . The goal was simple but critical: make cluster upgrades safer by ensuring that requests for resources not yet known to an o"
+    },
+    {
+      "title": "Kubernetes v1.36: Deprecation and removal of Service ExternalIPs",
+      "link": "https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 14 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "The .spec.externalIPs field for Service was an early attempt to provide cloud-load-balancer-like functionality for non-cloud clusters. Unfortunately, the API assumes that every user in the cluster is ...",
+      "keywords": [
+        "the",
+        "to",
+        "of",
+        "externalIPs"
+      ],
+      "interview_question": "ExternalIPs·API 이슈('Deprecation and removal of')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "ExternalIPs",
+        "API",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "ExternalIPs·API 이슈('Deprecation and removal of')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "The .spec.externalIPs field for Service was an early attempt to provide cloud-load-balancer-like functionality for non-cloud clusters. Unfortunately, the API assumes that every user in the cluster is fully trusted, and in any situation where that is not the case, it enables various security exploits"
+    },
+    {
+      "title": "Kubernetes v1.36: Advancing Workload-Aware Scheduling",
+      "link": "https://kubernetes.io/blog/2026/05/13/kubernetes-v1-36-advancing-workload-aware-scheduling/",
+      "source": "Kubernetes Official Blog",
+      "published": "Wed, 13 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "AI/ML and batch workloads introduce unique scheduling challenges that go beyond simple Pod-by-Pod scheduling. In Kubernetes v1.35, we introduced the first tranche of workload-aware scheduling improvem...",
+      "keywords": [
+        "the",
+        "to",
+        "PodGroup",
+        "scheduling"
+      ],
+      "interview_question": "Scheduling·AI/ML 이슈('Advancing Workload-Aware')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Scheduling",
+        "AI/ML",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "Scheduling·AI/ML 이슈('Advancing Workload-Aware')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "AI/ML and batch workloads introduce unique scheduling challenges that go beyond simple Pod-by-Pod scheduling. In Kubernetes v1.35, we introduced the first tranche of workload-aware scheduling improvements, featuring the foundational Workload API alongside basic gang scheduling support built on a Pod"
+    },
+    {
+      "title": "Kubernetes v1.36: PSI Metrics for Kubernetes Graduates to GA",
+      "link": "https://kubernetes.io/blog/2026/05/12/kubernetes-v1-36-psi-metrics-ga/",
+      "source": "Kubernetes Official Blog",
+      "published": "Tue, 12 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Since its original implementation in the Linux kernel in 2018, Pressure Stall Information (PSI) has provided users with the high-fidelity signals needed to identify resource saturation before it becom...",
+      "keywords": [
+        "the",
+        "and",
+        "PSI",
+        "to"
+      ],
+      "interview_question": "'PSI Metrics for Kubernetes' 사례의 Kubernetes와 PSI 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Kubernetes",
+        "PSI",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'PSI Metrics for Kubernetes' 사례의 Kubernetes와 PSI 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Since its original implementation in the Linux kernel in 2018, Pressure Stall Information (PSI) has provided users with the high-fidelity signals needed to identify resource saturation before it becomes an outage. Unlike traditional utilization metrics, PSI tells the story of tasks stalled and time "
+    },
+    {
+      "title": "Kubernetes v1.36: Moving Volume Group Snapshots to GA",
+      "link": "https://kubernetes.io/blog/2026/05/08/kubernetes-v1-36-volume-group-snapshot-ga/",
+      "source": "Kubernetes Official Blog",
+      "published": "Fri, 08 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Volume group snapshots were introduced as an Alpha feature with the Kubernetes v1.27 release, moved to Beta in v1.32, and to a second Beta in v1.34. We are excited to announce that in the Kubernetes v...",
+      "keywords": [
+        "the",
+        "group",
+        "to",
+        "for"
+      ],
+      "interview_question": "to와 Group를 활용한 'Moving Volume Group Snapshots to' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "to",
+        "Group",
+        "무중단 롤링·오토스케일링"
+      ],
+      "interview_insight": "to와 Group를 활용한 'Moving Volume Group Snapshots to' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "DevOps / SRE 엔지니어",
+      "raw_snippet": "Volume group snapshots were introduced as an Alpha feature with the Kubernetes v1.27 release, moved to Beta in v1.32, and to a second Beta in v1.34. We are excited to announce that in the Kubernetes v1.36 release, support for volume group snapshots has reached General Availability (GA) . The support"
+    },
+    {
+      "title": "Kubernetes v1.36: More Drivers, New Features, and the Next Era of DRA",
+      "link": "https://kubernetes.io/blog/2026/05/07/kubernetes-v1-36-dra-136-updates/",
+      "source": "Kubernetes Official Blog",
+      "published": "Thu, 07 May 2026 10:35:00 -0800",
+      "category": "인프라/DevOps",
+      "summary": "Dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and specialized resources in Kubernetes. In the v1.36 release, DRA continues to mat...",
+      "keywords": [
+        "to",
+        "the",
+        "and",
+        "DRA"
+      ],
+      "interview_question": "DRA와 More Drivers를 활용한 'More Drivers, New Features, and' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "DRA",
+        "More Drivers",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "DRA와 More Drivers를 활용한 'More Drivers, New Features, and' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and specialized resources in Kubernetes. In the v1.36 release, DRA continues to mature, bringing a wave of feature graduations, critical usability improvements, and new capabilities t"
     },
     {
       "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
@@ -6406,6 +7762,75 @@
       "interview_insight": "Global·investors 이슈('India gives global startup')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
       "target_role": "테크 리드 / 시스템 아키텍트",
       "raw_snippet": "Months of industry lobbying have led to clarity on how overseas investors claim tax treaty benefits in India."
+    },
+    {
+      "title": "NC AI, 게임 AI 플랫폼 '버스에잇'과 게임잼 연다",
+      "link": "https://www.etnews.com/20261204000338",
+      "source": "전자신문 (AI·SW)",
+      "published": "Fri, 4 Dec 2026 18:55:09 +0900",
+      "category": "AI/머신러닝",
+      "summary": "NC AI가 인공지능(AI) 게임 플랫폼 버스에잇과 '크리스마스 게임잼'을 개최한다고 4일 밝혔다. 버스에잇 모델 콘텍스트 프로토콜(MCP)에 사운드 생성 AI 플랫폼 '바르코 사운드'를 연동했다. AI 에이전트에 효과음 생성을 요청하면 게임에 필요한 효과음 등을 생성한다. 별도 제작 도구 없이 캐릭터 움직임과 상황별 연출에 따른 사운드를 구현한다. 크리스...",
+      "keywords": [
+        "AI",
+        "플랫폼",
+        "NC",
+        "게임"
+      ],
+      "interview_question": "AI 기반의 버스에잇 재편('NC AI, 게임 AI 플랫폼 버스에잇과 게임잼 연다') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
+      "answer_keywords": [
+        "AI",
+        "버스에잇",
+        "도구 권한 격리·루프 가드레일"
+      ],
+      "interview_insight": "AI 기반의 버스에잇 재편('NC AI, 게임 AI 플랫폼 버스에잇과 게임잼 연다') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
+      "target_role": "AI 에이전트 / 백엔드 엔지니어",
+      "raw_snippet": "NC AI가 인공지능(AI) 게임 플랫폼 버스에잇과 '크리스마스 게임잼'을 개최한다고 4일 밝혔다. 버스에잇 모델 콘텍스트 프로토콜(MCP)에 사운드 생성 AI 플랫폼 '바르코 사운드'를 연동했다. AI 에이전트에 효과음 생성을 요청하면 게임에 필요한 효과음 등을 생성한다. 별도 제작 도구 없이 캐릭터 움직임과 상황별 연출에 따른 사운드를 구현한다. 크리스마스 게임잼은 오는 8일부터 29일까지 열린다. 참가자는 앤트로픽 '클로드 코드' 등 AI"
+    },
+    {
+      "title": "코난테크놀로지, 일본 국제포럼에 AI 동시통역 '링고엑스' 지원",
+      "link": "https://www.etnews.com/20261204000328",
+      "source": "전자신문 (AI·SW)",
+      "published": "Fri, 4 Dec 2026 17:56:11 +0900",
+      "category": "AI/머신러닝",
+      "summary": "코난테크놀로지는 일본 니가타시에서 열린 '한일 교류 포럼'에 인공지능(AI) 동시통역 솔루션 '링고엑스 컨퍼런스'를 지원했다고 4일 밝혔다. 포럼은 주니가타 한국 총영사관과 니가타일보사, 니가타현립대학이 주최했다. 링고엑스 컨퍼런스는 'AI와 지역 활성화'를 주제로 지난달 27일 진행된 발표와 토론에서 한국어·일본어 발언을 통역했다. 컨퍼런스 실시간 통역에...",
+      "keywords": [
+        "링고엑스",
+        "일본",
+        "AI",
+        "동시통역"
+      ],
+      "interview_question": "'코난테크놀로지, 일본 국제포럼에 AI 동시통역 링고엑스 지원'에서 선보인 AI와 동시통역 기능을 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점에서 검토해야 할 트레이드오프는?",
+      "answer_keywords": [
+        "AI",
+        "동시통역",
+        "링고엑스"
+      ],
+      "interview_insight": "'코난테크놀로지, 일본 국제포럼에 AI 동시통역 링고엑스 지원'에서 선보인 AI와 동시통역 기능을 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점에서 검토해야 할 트레이드오프는?",
+      "target_role": "AI/ML / 데이터 엔지니어",
+      "raw_snippet": "코난테크놀로지는 일본 니가타시에서 열린 '한일 교류 포럼'에 인공지능(AI) 동시통역 솔루션 '링고엑스 컨퍼런스'를 지원했다고 4일 밝혔다. 포럼은 주니가타 한국 총영사관과 니가타일보사, 니가타현립대학이 주최했다. 링고엑스 컨퍼런스는 'AI와 지역 활성화'를 주제로 지난달 27일 진행된 발표와 토론에서 한국어·일본어 발언을 통역했다. 컨퍼런스 실시간 통역에 3단계 정밀 음성인식 기술을 적용했다. 스트리밍 음성 인식으로 발언 내용을 화면에 표시한"
+    },
+    {
+      "title": "‘30대 상무·40대 부사장’…재계, 젊은 리더에 ‘AI’ 담았다",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000002622",
+      "source": "IT조선",
+      "published": "2026-12-06 07:00:00",
+      "category": "AI/머신러닝",
+      "summary": "삼성·SK·LG 등 국내 주요 그룹이 2027년 정기 임원인사에서 30~40대 인재를 발탁하며 세대교체 기조를 이어갔다. 전체 승진 규모는 그룹별로 엇갈렸지만 인공지능(AI)과 연구개발(R&D) 등 미래 성장사업을 이끌 기술 인재를 중용했다는 공통점이 있다. 연공서열보다 기술 전문성과 현장 경험을 중시하는 인사 기조가 뚜렷해졌다.6일 재계에 따르면 삼성전자...",
+      "keywords": [
+        "40대",
+        "인재를",
+        "AI",
+        "2027년"
+      ],
+      "interview_question": "'재계, 젊은 리더에 AI 담았다' 사례에서 AI와 30대 상무·40대 부사장 전환을 추진할 때 기존 서비스 중단을 막고 문제해결 스토리·아키텍처 검증을 달성하는 단계적 이행 전략은?",
+      "answer_keywords": [
+        "AI",
+        "30대 상무·40대 부사장",
+        "문제해결 스토리·아키텍처 검증"
+      ],
+      "interview_insight": "'재계, 젊은 리더에 AI 담았다' 사례에서 AI와 30대 상무·40대 부사장 전환을 추진할 때 기존 서비스 중단을 막고 문제해결 스토리·아키텍처 검증을 달성하는 단계적 이행 전략은?",
+      "target_role": "소프트웨어 엔지니어 / 테크 리드",
+      "raw_snippet": "삼성·SK·LG 등 국내 주요 그룹이 2027년 정기 임원인사에서 30~40대 인재를 발탁하며 세대교체 기조를 이어갔다. 전체 승진 규모는 그룹별로 엇갈렸지만 인공지능(AI)과 연구개발(R&D) 등 미래 성장사업을 이끌 기술 인재를 중용했다는 공통점이 있다. 연공서열보다 기술 전문성과 현장 경험을 중시하는 인사 기조가 뚜렷해졌다.6일 재계에 따르면 삼성전자는 임원 승진 규모를 10년 만에 최소 수준으로 줄이면서도 30~40대 인재를 발탁했다. 삼성전자의 2027년 정기 임원 승진자는 총 131명으로 전년(161명)보다 30명(18."
     },
     {
       "title": "[영상] AI로 여는 돌봄의 미래…'2026 AgeTech 세미나' 개최",
