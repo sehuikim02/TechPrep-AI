@@ -164,3 +164,110 @@ def test_apply_checkpoints_replaces_legacy_templates():
     assert "양자내성암호" in legacy_articles[0]["interview_question"] or "PQC" in legacy_articles[0]["interview_question"]
     assert 2 <= len(legacy_articles[0]["answer_keywords"]) <= 3
     assert 2 <= len(legacy_articles[1]["answer_keywords"]) <= 3
+
+
+def test_place_names_and_generic_nouns_excluded_from_checkpoint_keywords():
+    """
+    '삼성역', '강남', '광주', '미국', '용인시의회' 같은 지명·행정명칭·일반 수식어가
+    핵심 답변 키워드나 질문 주어로 추출되지 않고 실제 기술/인프라 용어 위주로 추출되는지 검증합니다.
+    """
+    cases = [
+        (
+            "타임X AI, 삼성역 인근 5㎿급 제2 데이터센터 공동사업 참여 검토",
+            "타임X AI가 최대주주 휴먼데이타와 서울 삼성역 인근에 약 5㎿ 규모의 제2 데이터센터를 구축하는 공동사업 참여를 검토한다. 기존 삼성역 인공지능(AI) 엣지 데이터센터 사업에 이어 강남권 AI 인프라를 확대한다.",
+            "인프라/DevOps",
+            ("삼성역", "강남", "강남권", "서울", "공동사업", "인근"),
+            ("데이터센터", "AI", "PUE"),
+        ),
+        (
+            "NHN클라우드 광주 리전 해킹…GPU 취약점 악용",
+            "엔비디아 GPU 드라이버의 보안 취약점을 악용한 공격으로 광주 리전의 클라우드 인프라가 침해됐다.",
+            "보안/침해사고",
+            ("광주", "국내"),
+            ("클라우드", "GPU", "취약점"),
+        ),
+        (
+            "플리토, 미국 현지법인 '보글 AI' 설립…2000만달러 수출 겨냥",
+            "플리토가 미국 현지법인 '보글 AI'를 설립하고 글로벌 AI 학습 데이터와 통번역 솔루션 수출을 본격화한다.",
+            "AI/머신러닝",
+            ("미국", "현지법인", "수출", "설립"),
+            ("보글 AI", "통번역", "AI"),
+        ),
+    ]
+
+    for title, summary, category, forbidden_kws, expected_tech_terms in cases:
+        cp = generate_article_checkpoint(title=title, summary=summary, category=category)
+        kws = cp["answer_keywords"]
+        q = cp["interview_question"]
+
+        for bad in forbidden_kws:
+            assert all(bad != k for k in kws), f"Forbidden place/noise keyword '{bad}' leaked into answer_keywords: {kws}"
+            assert f"와 {bad}" not in q and f"과 {bad}" not in q, f"Forbidden place/noise term '{bad}' used as tech noun in question: {q}"
+
+        combined = f"{q} {' '.join(kws)}".lower()
+        assert any(t.lower() in combined for t in expected_tech_terms), (
+            f"Expected one of {expected_tech_terms} in refined checkpoint: {combined}"
+        )
+
+
+def test_chat_interview_answer_mode_skips_rag_and_returns_structured_answer():
+    """
+    skip_rag=True / mode='interview_answer' 요청 시:
+    1) RAG 검색(retrieve_relevant_news)이 호출되지 않고 rag_used=False, referenced_articles=[] 반환
+    2) Gemini 정상 응답 시 모범답안 직답 반환
+    3) Gemini 일시 오류 시에도 되묻기('구체적인 기술 스택...') 대신 3단 실무 모범답안(①/②/③) 반환
+    """
+    from fastapi.testclient import TestClient
+    from backend import database as db_mod
+    from backend import main as main_mod
+
+    db_mod.init_db()
+    client = TestClient(main_mod.app)
+    token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+
+    payload = {
+        "message": "[타임X AI, 삼성역 인근 5㎿급 제2 데이터센터] 실무 모범답안을 알려주세요.",
+        "skip_rag": True,
+        "mode": "interview_answer",
+        "article_context": {
+            "title": "타임X AI, 삼성역 인근 5㎿급 제2 데이터센터 공동사업 참여 검토",
+            "summary": "서울 삼성역 인근에 약 5㎿ 규모의 제2 데이터센터 구축을 검토하며 AI 엣지 데이터센터 인프라를 확장한다.",
+            "question": "'타임X AI, 삼성역 인근 5㎿급 제2 데이터센터 공동사업' 맥락에서 AI와 5㎿급 데이터센터 아키텍처를 실제 프로덕션에 적용할 때 PUE 효율·이중화(DR) 설계 관점의 핵심 설계 과제는?",
+            "keywords": ["AI", "5㎿급 데이터센터", "PUE 효율·이중화(DR) 설계"],
+            "category": "인프라/DevOps",
+            "target_role": "인프라 / 클라우드 아키텍트",
+        },
+    }
+
+    # Case A: Gemini 정상 응답 시 RAG 완전 스킵 확인
+    fake_llm_answer = "**① 핵심 결론**\n5㎿급 AI 데이터센터는 PUE와 DR 이중화를 정량 설계해야 합니다.\n\n**② 실무 설계·트레이드오프 분석**\n- 냉각·전력 효율\n\n**③ 면접 답변 요약**\n핵심 지표 중심으로 검증하겠습니다."
+    with patch.object(main_mod, "retrieve_relevant_news", side_effect=AssertionError("RAG must be skipped!")) as mock_rag, \
+         patch.object(main_mod, "call_gemini_api", return_value=(fake_llm_answer, "gemini-2.5-flash", 120, 180, 300)):
+        res_ok = client.post("/api/chat", headers={"Authorization": f"Bearer {token}"}, json=payload)
+
+    assert res_ok.status_code == 200
+    body_ok = res_ok.json()
+    assert mock_rag.call_count == 0
+    assert body_ok["rag_used"] is False
+    assert body_ok["referenced_articles"] == []
+    assert body_ok["ui_action"] is None
+    assert body_ok["route_reason"] == "interview_answer_direct"
+    assert "① 핵심 결론" in body_ok["reply"]
+    assert "구체적인 기술 스택을 말씀해 주시면" not in body_ok["reply"]
+
+    # Case B: Gemini 일시 장애(None 반환) 시에도 되묻기 없이 3단 구조 모범답안 Fallback 반환
+    with patch.object(main_mod, "retrieve_relevant_news", side_effect=AssertionError("RAG must be skipped!")) as mock_rag2, \
+         patch.object(main_mod, "call_gemini_api", return_value=(None, None, 0, 0, 0)):
+        res_fb = client.post("/api/chat", headers={"Authorization": f"Bearer {token}"}, json=payload)
+
+    assert res_fb.status_code == 200
+    body_fb = res_fb.json()
+    assert mock_rag2.call_count == 0
+    assert body_fb["rag_used"] is False
+    assert body_fb["referenced_articles"] == []
+    assert body_fb["route_reason"] == "interview_answer_direct"
+    assert "① 핵심 결론" in body_fb["reply"]
+    assert "② 실무 설계·트레이드오프 분석" in body_fb["reply"]
+    assert "③ 면접 답변 요약" in body_fb["reply"]
+    assert "5㎿급 데이터센터" in body_fb["reply"]
+    assert "구체적인 기술 스택을 말씀해 주시면" not in body_fb["reply"]

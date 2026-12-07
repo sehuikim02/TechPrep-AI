@@ -81,3 +81,21 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
 
     expect(page.locator("#adm-live-tour-log-list")).to_contain_text("투어 종료: PASS")
     assert len(telemetry.page_errors) == 0, f"Unexpected page errors during live tour: {telemetry.page_errors}"
+
+    # 5. Close Admin Modal & Verify 'AI 멘토에게 모범답안 묻기 →' triggers skip_rag / interview_answer direct mode
+    page.locator("#admin-modal button[onclick='closeAdminModal()']").click()
+    expect(page.locator("#admin-modal")).to_be_hidden()
+
+    mentor_btn = page.locator(".article-card-item .btn-ask-ai-mentor").first
+    expect(mentor_btn).to_be_visible()
+    mentor_btn.click()
+
+    expect(page.locator("#chat-panel")).to_be_visible(timeout=5000)
+    last_model_bubble = page.locator(".chat-bubble-model").last
+    expect(last_model_bubble).to_contain_text("① 핵심 결론", timeout=20000)
+    expect(last_model_bubble).to_contain_text("② 실무 설계·트레이드오프 분석")
+    expect(last_model_bubble).to_contain_text("③ 면접 답변 요약")
+    bubble_text = last_model_bubble.inner_text()
+    assert "구체적인 기술 스택을 말씀해 주시면" not in bubble_text
+    assert "참고한 최신 IT 뉴스" not in bubble_text
+    assert len(telemetry.page_errors) == 0

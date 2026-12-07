@@ -1773,10 +1773,83 @@ def get_effective_session_key(current_user: Optional[dict], x_session_id: Option
 # --- Anonymous & Authenticated Session Store ---
 session_store: Dict[str, Dict[str, Dict]] = {}
 
+class InterviewContextPayload(BaseModel):
+    title: Optional[str] = None
+    summary: Optional[str] = None
+    question: Optional[str] = None
+    keywords: Optional[List[str]] = None
+    category: Optional[str] = None
+    target_role: Optional[str] = None
+
 class ChatRequest(BaseModel):
     message: str
     room_id: Optional[str] = None
     context_topic: Optional[str] = None
+    skip_rag: Optional[bool] = False
+    mode: Optional[str] = None
+    article_context: Optional[InterviewContextPayload] = None
+
+
+INTERVIEW_ANSWER_SYSTEM_INSTRUCTION = """당신은 IT 대기업 10년 차 시니어 DevOps / 백엔드 / 클라우드 면접관이자 TechPrep-AI 실무 모범답안 코치입니다.
+사용자가 특정 IT 기사 카드의 'AI 멘토에게 모범답안 묻기' 버튼을 눌러 요청했습니다.
+[절대 규칙]
+1. 추가 질문이나 되묻기("구체적인 기술 스택을 말씀해 주시면...")를 절대 하지 말고, 전달된 기사 제목·브리핑·면접 질문·핵심 키워드를 근거로 즉시 실무 모범답안을 작성하세요.
+2. 다른 기사 목록을 나열하거나 RAG 검색 결과를 덧붙이지 마세요.
+3. 반드시 아래 3단 구조로 명쾌하게 작성하세요:
+   - **① 핵심 결론**: 면접관의 의도를 꿰뚫는 2~3문장 두괄식 핵심 답변
+   - **② 실무 설계·트레이드오프 분석**: 기사의 기술 맥락과 핵심 키워드 각각을 실제 프로덕션 아키텍처·장애 격리·성능/비용 트레이드오프 관점에서 구체적으로 해설 (불릿 포인트 활용)
+   - **③ 면접 답변 요약 (30초 핵심 정리)**: 실제 면접장에서 바로 말할 수 있는 간결한 구어체 요약 + 예상 꼬리 질문 1개
+"""
+
+
+def build_interview_answer_fallback(
+    article_ctx: Optional[InterviewContextPayload],
+    user_msg: str,
+) -> str:
+    """
+    Gemini API 일시 장애/할당량 초과 시에도 'AI 멘토에게 모범답안 묻기' 요청에 대해
+    되묻기나 에러 문구 대신 기사 맥락과 핵심 키워드에 맞춘 3단 실무 모범답안을 즉시 생성합니다.
+    """
+    title = (article_ctx.title.strip() if article_ctx and article_ctx.title else "") or "선택한 IT 실무 이슈"
+    summary = (article_ctx.summary.strip() if article_ctx and article_ctx.summary else "")
+    question = (article_ctx.question.strip() if article_ctx and article_ctx.question else "") or user_msg
+    keywords = [str(k).strip() for k in (article_ctx.keywords or []) if str(k).strip()] if article_ctx else []
+    target_role = (article_ctx.target_role.strip() if article_ctx and article_ctx.target_role else "") or "백엔드 / 인프라 아키텍트"
+
+    kw_display = ", ".join(keywords) if keywords else "아키텍처 확장성, 장애 격리, 운영 가시성"
+    brief_line = f"\n> **기사 맥락 요약**: {summary[:220]}{'...' if len(summary) > 220 else ''}\n" if summary else ""
+
+    # 키워드별 실무 설계 포인트 동적 생성
+    kw_points: List[str] = []
+    for kw in (keywords[:3] if keywords else ["핵심 아키텍처", "장애 격리·복구", "운영 모니터링"]):
+        low = kw.lower()
+        if any(t in low for t in ("pue", "데이터센터", "이중화", "dr", "냉각", "전력")):
+            detail = "전력 효율(PUE) 계측·열관리 설계와 멀티 AZ/리전 액티브-스탠바이 이중화(DR)로 단일 지점 장애(SPOF)와 RTO/RPO 리스크를 통제합니다."
+        elif any(t in low for t in ("보안", "취약점", "패치", "격리", "백업", "암호", "pqc", "제로트러스트", "권한", "위협")):
+            detail = "최소 권한(IAM)과 네트워크 세그멘테이션으로 공격 표면을 축소하고, 불변 백업·긴급 패치 파이프라인으로 사고 시 즉각 격리·복구합니다."
+        elif any(t in low for t in ("ai", "llm", "gpu", "추론", "지연", "서빙", "모델", "rag", "에이전트")):
+            detail = "추론 지연시간(P95/P99)과 GPU/토큰 비용을 동시 계측하고, 캐싱·배치 추론·품질 가드레일로 응답 신뢰성과 비용 효율을 균형 있게 설계합니다."
+        elif any(t in low for t in ("클라우드", "finops", "고가용성", "k8s", "쿠버네티스", "컨테이너", "자동화", "멱등성", "롤백")):
+            detail = "선언적 IaC·카나리 배포·자동 롤백과 리소스 오토스케일링(FinOps 태깅 포함)을 결합해 무중단 운영과 비용 상한을 동시에 확보합니다."
+        else:
+            detail = f"'{kw}' 도입 시 기존 레거시와의 호환성·성능 병목을 PoC 지표로 먼저 검증하고, 장애 전파를 막는 단계적 전환과 모니터링 기준을 수립합니다."
+        kw_points.append(f"- **{kw}**: {detail}")
+
+    kw_points_md = "\n".join(kw_points)
+    return (
+        f"### 🎯 [{title}] 실무 면접 모범답안 ({target_role} 관점)\n"
+        f"{brief_line}\n"
+        f"**① 핵심 결론**\n"
+        f"이 질문(**\"{question}\"**)은 단순 기능 소개가 아니라 **{kw_display}**를 프로덕션 환경에 적용할 때 발생하는 **안정성·성능·비용 간 트레이드오프를 어떻게 정량적으로 검증하고 통제할 것인지**를 묻는 실무 설계 질문입니다. "
+        f"따라서 도입 목표(KPI/SLA)를 먼저 정의한 뒤, 단계적 적용(PoC → 카나리)과 장애 격리·관측 가능성(Observability)을 함께 제시하는 것이 가장 설득력 있는 답변입니다.\n\n"
+        f"**② 실무 설계·트레이드오프 분석**\n"
+        f"{kw_points_md}\n"
+        f"- **정량 검증 및 운영 가드레일**: 배포 전 부하·장애 주입 테스트로 임계치(P95 지연시간, 에러율, 자원 사용률)를 기준선으로 삼고, 이상 징후 시 자동 알림 및 즉시 롤백(Fallback) 경로를 확보합니다.\n\n"
+        f"**③ 면접 답변 요약 (30초 핵심 정리)**\n"
+        f"> \"**{title}** 사례처럼 **{kw_display}**를 실무에 도입할 때는 기술 자체의 장점보다 **장애 격리, 단계적 전환, 그리고 비용 대비 SLA 지표 검증**을 최우선으로 둡니다. "
+        f"초기에는 핵심 워크로드 일부에 제한 적용해 성능·보안·운영 메트릭을 계측하고, 자동 롤백과 모니터링 체계를 갖춘 뒤 단계적으로 확장하는 전략을 선택하겠습니다.\"\n\n"
+        f"- **예상 꼬리 질문**: *\"적용 직후 예상치 못한 병목이나 장애가 발생했을 때 어떤 지표로 가장 먼저 원인을 분리하고 롤백을 결정하시겠습니까?\"*"
+    )
 
 class ChatResponse(BaseModel):
     room_id: str
@@ -1919,7 +1992,92 @@ async def chat_with_mentor(
     # 1. 명확한 의도 분석 (Intent Routing & Agentic Navigation)
     current_room_data = session_store[sid][room_id]
     pending_action = current_room_data.get("pending_action")
-    
+
+    is_interview_answer_mode = bool(req.skip_rag) or ((req.mode or "").strip().lower() == "interview_answer")
+    if is_interview_answer_mode:
+        # [전용 모드]: 'AI 멘토에게 모범답안 묻기' 버튼 요청은 RAG 검색/내비게이션/되묻기를 완전히 건너뛰고 직답 생성
+        current_room_data["pending_action"] = None
+        route_reason = "interview_answer_direct"
+        print(f"🎯 [Interview Answer Mode] skip_rag=True, mode='{req.mode}', title='{req.article_context.title if req.article_context else ''}'")
+
+        ctx = req.article_context
+        prompt_parts = []
+        if ctx:
+            ctx_lines = []
+            if ctx.title:
+                ctx_lines.append(f"- 기사 제목: {ctx.title}")
+            if ctx.category or ctx.target_role:
+                ctx_lines.append(f"- 분야/추천 직무: {ctx.category or 'IT 트렌드'} / {ctx.target_role or '백엔드·인프라 엔지니어'}")
+            if ctx.summary:
+                ctx_lines.append(f"- 최신 이슈 브리핑: {ctx.summary}")
+            if ctx.question:
+                ctx_lines.append(f"- 예상 면접 질문: {ctx.question}")
+            if ctx.keywords:
+                ctx_lines.append(f"- 핵심 답변 키워드: {', '.join(ctx.keywords)}")
+            if ctx_lines:
+                prompt_parts.append("[대상 기사 및 체크포인트 정보]\n" + "\n".join(ctx_lines))
+
+        prompt_parts.append(f"[지원자 요청]\n{user_msg}")
+        full_prompt = "\n\n".join(prompt_parts)
+
+        reply_text, used_model, prompt_tokens, completion_tokens, total_tokens = call_gemini_api(
+            full_prompt=full_prompt,
+            system_prompt=INTERVIEW_ANSWER_SYSTEM_INSTRUCTION,
+        )
+
+        if reply_text:
+            model_name = f"Google Gemini ({used_model}) · Interview Coach"
+        else:
+            # LLM 일시 오류 시에도 되묻기 대신 기사·키워드 기반 3단 구조 실무 모범답안 즉시 반환
+            reply_text = build_interview_answer_fallback(ctx, user_msg)
+            model_name = "TechPrep Interview Coach (Structured Guide)"
+            print(f"ℹ️ [Interview Answer Fallback] Structured model answer generated for: {ctx.title if ctx else user_msg[:60]}")
+
+        if total_tokens == 0 and reply_text:
+            prompt_tokens = max(1, len(full_prompt) // 3)
+            completion_tokens = max(1, len(reply_text) // 3)
+            total_tokens = prompt_tokens + completion_tokens
+
+        record_usage_log(
+            username=username,
+            ip=client_ip,
+            action="CHAT_API",
+            status="SUCCESS",
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            total_tokens=total_tokens,
+            model=model_name,
+            details=f"route={route_reason}, rag=False, ui_action=False, skip_rag=True",
+        )
+
+        session_store[sid][room_id]["updated_at"] = now_iso
+        session_store[sid][room_id]["messages"].append({
+            "id": f"msg-{uuid.uuid4().hex[:6]}",
+            "role": "user",
+            "content": user_msg,
+            "created_at": now_iso,
+        })
+        session_store[sid][room_id]["messages"].append({
+            "id": f"msg-{uuid.uuid4().hex[:6]}",
+            "role": "model",
+            "content": reply_text,
+            "model": model_name,
+            "created_at": now_iso,
+            "referenced_articles": [],
+            "ui_action": None,
+        })
+
+        return ChatResponse(
+            room_id=room_id,
+            reply=reply_text,
+            model=model_name,
+            created_at=now_iso,
+            referenced_articles=[],
+            rag_used=False,
+            route_reason=route_reason,
+            ui_action=None,
+        )
+
     is_nav_request, ui_action, search_tokens = detect_article_navigation_intent(user_msg)
     is_resumed_nav = False
 

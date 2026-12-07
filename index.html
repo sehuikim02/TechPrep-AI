@@ -3300,8 +3300,11 @@ ${r.content}
                 ).join('');
                 const mentorPayload = encodeURIComponent(JSON.stringify({
                     title: item.title || '',
+                    summary: item.summary || item.raw_snippet || '',
                     question: checkpointQuestion,
-                    keywords: answerKeywords
+                    keywords: answerKeywords,
+                    category: item.category || 'IT 트렌드',
+                    target_role: item.target_role || '백엔드 / 인프라 엔지니어'
                 }));
                 return `
                     <article id="${articleDomId}" data-article-id="${item.article_id || ''}" data-article-title="${(item.title || '').replace(/"/g, '&quot;')}" class="article-card-item flex flex-col justify-between bg-white border border-slate-200/90 rounded-3xl p-6 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition duration-200 ${style.border} shadow-sm">
@@ -3945,6 +3948,57 @@ ${r.content}
             return { left: clampedLeft, top: clampedTop };
         }
 
+        let pendingInterviewContext = null;
+
+        function generateClientInterviewAnswer(ctx, userMsg) {
+            const title = (ctx && ctx.title) ? ctx.title : '선택한 IT 실무 이슈';
+            const summary = (ctx && ctx.summary) ? ctx.summary : '';
+            const question = (ctx && ctx.question) ? ctx.question : userMsg;
+            const keywords = (ctx && Array.isArray(ctx.keywords) && ctx.keywords.length > 0)
+                ? ctx.keywords
+                : ['아키텍처 확장성', '장애 격리', '운영 가시성'];
+            const targetRole = (ctx && ctx.target_role) ? ctx.target_role : '백엔드 / 인프라 아키텍트';
+            const kwDisplay = keywords.join(', ');
+            const briefHtml = summary
+                ? `> **기사 맥락 요약**: ${summary.slice(0, 220)}${summary.length > 220 ? '...' : ''}\n\n`
+                : '';
+
+            const kwPoints = keywords.slice(0, 3).map(kw => {
+                const low = String(kw).toLowerCase();
+                let detail = `'${kw}' 도입 시 기존 시스템과의 호환성·성능 병목을 PoC 지표로 먼저 검증하고, 장애 전파를 차단하는 단계적 전환과 모니터링 기준을 수립합니다.`;
+                if (/(pue|데이터센터|이중화|dr|냉각|전력)/.test(low)) {
+                    detail = '전력 효율(PUE) 계측·열관리 설계와 멀티 AZ/리전 액티브-스탠바이 이중화(DR)로 단일 지점 장애(SPOF)와 RTO/RPO 리스크를 통제합니다.';
+                } else if (/(보안|취약점|패치|격리|백업|암호|pqc|제로트러스트|권한|위협)/.test(low)) {
+                    detail = '최소 권한(IAM)과 네트워크 세그멘테이션으로 공격 표면을 축소하고, 불변 백업·긴급 패치 파이프라인으로 사고 시 즉각 격리·복구합니다.';
+                } else if (/(ai|llm|gpu|추론|지연|서빙|모델|rag|에이전트)/.test(low)) {
+                    detail = '추론 지연시간(P95/P99)과 GPU/토큰 비용을 동시 계측하고, 캐싱·배치 추론·품질 가드레일로 응답 신뢰성과 비용 효율을 균형 있게 설계합니다.';
+                } else if (/(클라우드|finops|고가용성|k8s|쿠버네티스|컨테이너|자동화|멱등성|롤백)/.test(low)) {
+                    detail = '선언적 IaC·카나리 배포·자동 롤백과 리소스 오토스케일링(FinOps 태깅 포함)을 결합해 무중단 운영과 비용 상한을 동시에 확보합니다.';
+                }
+                return `- **${kw}**: ${detail}`;
+            }).join('\n');
+
+            const reply =
+                `### 🎯 [${title}] 실무 면접 모범답안 (${targetRole} 관점)\n\n` +
+                briefHtml +
+                `**① 핵심 결론**\n` +
+                `이 질문(**"${question}"**)은 단순 기술 소개가 아니라 **${kwDisplay}**를 프로덕션 환경에 적용할 때의 **안정성·성능·비용 트레이드오프를 어떻게 정량 검증하고 통제할지**를 묻는 실무 설계 질문입니다. 목표 SLA/KPI를 먼저 정의하고 PoC → 카나리 단계적 전환과 장애 격리·관측 가능성을 함께 제시하는 것이 핵심입니다.\n\n` +
+                `**② 실무 설계·트레이드오프 분석**\n` +
+                `${kwPoints}\n` +
+                `- **정량 검증 및 운영 가드레일**: 배포 전 부하·장애 주입 테스트로 임계치(P95 지연시간, 에러율, 자원 사용률)를 기준선으로 삼고 자동 알림·즉시 롤백 경로를 확보합니다.\n\n` +
+                `**③ 면접 답변 요약 (30초 핵심 정리)**\n` +
+                `> "**${title}** 사례처럼 **${kwDisplay}**를 실무에 적용할 때는 기능 도입 자체보다 **장애 격리, 단계적 전환, 비용 대비 SLA 지표 검증**을 최우선으로 둡니다. 초기 핵심 워크로드에 제한 적용해 메트릭을 계측하고 자동 롤백과 모니터링을 갖춘 뒤 확장하겠습니다."\n\n` +
+                `- **예상 꼬리 질문**: *"적용 직후 예상치 못한 병목이나 장애가 발생했을 때 어떤 지표로 원인을 분리하고 롤백을 결정하시겠습니까?"*`;
+
+            return {
+                reply,
+                model: 'TechPrep Interview Coach (Structured Guide)',
+                references: null,
+                rag_used: false,
+                ui_action: null
+            };
+        }
+
         function askAiMentorFromCheckpoint(btnElem) {
             if (!btnElem) return;
             try {
@@ -3958,17 +4012,35 @@ ${r.content}
                     toggleChatCollapse();
                 }
 
+                const kwList = Array.isArray(payload.keywords) && payload.keywords.length > 0
+                    ? ` (핵심 키워드: ${payload.keywords.join(', ')})`
+                    : '';
+                const promptText = `[${payload.title}] 기사와 관련해 다음 면접 질문에 대한 실무 모범답안을 알려주세요${kwList}: ${payload.question}`;
+
+                pendingInterviewContext = {
+                    title: payload.title || '',
+                    summary: payload.summary || '',
+                    question: payload.question || '',
+                    keywords: Array.isArray(payload.keywords) ? payload.keywords : [],
+                    category: payload.category || 'IT 트렌드',
+                    target_role: payload.target_role || '백엔드 / 인프라 엔지니어',
+                    promptText
+                };
+
                 const input = document.getElementById('chat-input');
                 if (input) {
-                    const kwList = Array.isArray(payload.keywords) && payload.keywords.length > 0
-                        ? ` (핵심 키워드: ${payload.keywords.join(', ')})`
-                        : '';
-                    input.value = `[${payload.title}] 기사와 관련해 다음 면접 질문에 대한 실무 모범답안을 알려주세요${kwList}: ${payload.question}`;
+                    input.value = promptText;
                     input.focus();
-                    input.setSelectionRange(input.value.length, input.value.length);
                     input.classList.add('ring-2', 'ring-indigo-400');
                     setTimeout(() => input.classList.remove('ring-2', 'ring-indigo-400'), 1200);
                 }
+
+                // 전용 interview_answer / skip_rag 모드로 즉시 모범답안 요청 실행
+                handleChatSubmit(null, {
+                    skip_rag: true,
+                    mode: 'interview_answer',
+                    article_context: pendingInterviewContext
+                });
             } catch (err) {
                 console.error('Failed to launch AI mentor from checkpoint:', err);
             }
@@ -4259,12 +4331,27 @@ ${r.content}
             return scored.slice(0, 2).map(s => s.art);
         }
 
-        async function handleChatSubmit(e) {
-            e.preventDefault();
+        async function handleChatSubmit(e, directOptions = null) {
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+            }
             const input = document.getElementById('chat-input');
             const sendBtn = document.getElementById('chat-send-btn');
+            if (!input || input.disabled) return;
             const message = input.value.trim();
             if (!message) return;
+
+            // 전용 모범답안 모드 여부 판별 (버튼 클릭 시에만 활성화, 일반 자유 질문은 기존 RAG 코치 유지)
+            let isInterviewMode = Boolean(
+                directOptions && (directOptions.skip_rag || directOptions.mode === 'interview_answer')
+            );
+            let interviewCtx = (directOptions && directOptions.article_context) ? directOptions.article_context : null;
+            if (!isInterviewMode && pendingInterviewContext && message === pendingInterviewContext.promptText) {
+                isInterviewMode = true;
+                interviewCtx = pendingInterviewContext;
+            }
+            // 소비 후 초기화하여 이후 사용자가 직접 입력하는 일반 질문은 기존 RAG 경로로 동작
+            pendingInterviewContext = null;
 
             // 1. Append User Message
             appendChatMessage('user', message);
@@ -4306,24 +4393,40 @@ ${r.content}
                         chatHeaders['Authorization'] = `Bearer ${authToken}`;
                     }
 
+                    const requestBody = {
+                        message,
+                        room_id: activeRoomId
+                    };
+                    if (isInterviewMode) {
+                        requestBody.skip_rag = true;
+                        requestBody.mode = 'interview_answer';
+                        if (interviewCtx) {
+                            requestBody.article_context = {
+                                title: interviewCtx.title || '',
+                                summary: interviewCtx.summary || '',
+                                question: interviewCtx.question || '',
+                                keywords: Array.isArray(interviewCtx.keywords) ? interviewCtx.keywords : [],
+                                category: interviewCtx.category || '',
+                                target_role: interviewCtx.target_role || ''
+                            };
+                        }
+                    }
+
                     const response = await fetch(`${BACKEND_BASE_URL}/api/chat`, {
                         method: 'POST',
                         headers: chatHeaders,
-                        body: JSON.stringify({ 
-                            message, 
-                            room_id: activeRoomId 
-                        }),
-                        signal: AbortSignal.timeout(6000)
+                        body: JSON.stringify(requestBody),
+                        signal: AbortSignal.timeout(isInterviewMode ? 20000 : 6000)
                     });
 
                     if (response.ok) {
                         const data = await response.json();
                         reply = data.reply;
                         model = data.model;
-                        references = data.referenced_articles;
-                        ragUsed = !!data.rag_used;
+                        references = isInterviewMode ? null : data.referenced_articles;
+                        ragUsed = isInterviewMode ? false : !!data.rag_used;
                         routeReason = data.route_reason || "";
-                        uiAction = data.ui_action || null;
+                        uiAction = isInterviewMode ? null : (data.ui_action || null);
                         if (data.room_id && data.room_id !== activeRoomId) {
                             activeRoomId = data.room_id;
                             localStorage.setItem(getUserActiveRoomKey(), activeRoomId);
@@ -4347,18 +4450,27 @@ ${r.content}
                         return;
                     }
                 } catch (netErr) {
-                    console.log('Backend /api/chat unreachable. Running Client-side RAG Engine.');
+                    console.log('Backend /api/chat unreachable. Running client-side fallback engine.');
                 }
 
-                // 2. GitHub Pages 모드 또는 서버 응답 없을 때: 클라이언트 RAG 엔진 동작
+                // 2. GitHub Pages 모드 또는 서버 응답 없을 때: 전용 모범답안 모드 vs 기존 클라이언트 RAG 분기
                 if (!reply) {
-                    const ragArticles = searchClientRAGArticles(message);
-                    const clientReply = generateClientMentorReply(message, ragArticles);
-                    reply = clientReply.reply;
-                    model = clientReply.model;
-                    references = clientReply.references;
-                    ragUsed = !!clientReply.rag_used;
-                    uiAction = clientReply.ui_action || null;
+                    if (isInterviewMode) {
+                        const directReply = generateClientInterviewAnswer(interviewCtx, message);
+                        reply = directReply.reply;
+                        model = directReply.model;
+                        references = null;
+                        ragUsed = false;
+                        uiAction = null;
+                    } else {
+                        const ragArticles = searchClientRAGArticles(message);
+                        const clientReply = generateClientMentorReply(message, ragArticles);
+                        reply = clientReply.reply;
+                        model = clientReply.model;
+                        references = clientReply.references;
+                        ragUsed = !!clientReply.rag_used;
+                        uiAction = clientReply.ui_action || null;
+                    }
                 }
 
                 removeLoadingSkeleton(loadingId);
