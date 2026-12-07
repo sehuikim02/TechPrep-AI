@@ -2294,6 +2294,59 @@ async def chat_with_mentor(
         ui_action=ui_action
     )
 
+
+class N8nNotionArchiveRequest(BaseModel):
+    article_title: Optional[str] = ""
+    category: Optional[str] = ""
+    role: Optional[str] = ""
+    keywords: Optional[List[str]] = None
+    question: Optional[str] = ""
+    answer: str
+
+
+@app.post("/api/integrations/n8n/notion")
+async def archive_chat_answer_via_n8n_notion(
+    req: N8nNotionArchiveRequest,
+    request: Request,
+    current_user: dict = Depends(get_current_user_required),
+):
+    """
+    [n8n Webhook -> Notion 아카이브 연동]
+    AI 멘토 챗봇 답변(모범답안/코칭)을 N8N_WEBHOOK_URL로 전송합니다.
+    N8N_WEBHOOK_URL 미설정 또는 n8n 서버 일시 장애 시에도 500 에러 없이 안내 JSON을 반환합니다.
+    """
+    from backend.n8n_integration import dispatch_to_n8n_notion_webhook
+
+    clean_answer = (req.answer or "").strip()
+    if not clean_answer:
+        raise HTTPException(status_code=400, detail="저장할 AI 멘토 답변 내용이 비어 있습니다.")
+
+    username = current_user.get("username", "unknown")
+    client_ip = get_client_ip(request)
+
+    result = await asyncio.to_thread(
+        dispatch_to_n8n_notion_webhook,
+        article_title=req.article_title,
+        category=req.category,
+        role=req.role,
+        keywords=req.keywords,
+        question=req.question,
+        answer=clean_answer,
+        requested_by=username,
+    )
+
+    audit_status = "SUCCESS" if result.get("success") else (
+        "SKIPPED" if result.get("status") == "not_configured" else "FAILED"
+    )
+    record_usage_log(
+        username=username,
+        ip=client_ip,
+        action="N8N_NOTION_ARCHIVE",
+        status=audit_status,
+        details=f"status={result.get('status')}, title={(req.article_title or '')[:60]}",
+    )
+    return result
+
 # --- Frontend Static Files Serving ---
 frontend_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
 if os.path.exists(frontend_dir):

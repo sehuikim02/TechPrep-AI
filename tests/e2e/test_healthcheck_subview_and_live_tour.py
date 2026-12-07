@@ -98,4 +98,11 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     bubble_text = last_model_bubble.inner_text()
     assert "구체적인 기술 스택을 말씀해 주시면" not in bubble_text
     assert "참고한 최신 IT 뉴스" not in bubble_text
+
+    # 6. Verify 'Notion에 저장' button on assistant reply safely handles unconfigured N8N_WEBHOOK_URL
+    notion_btn = last_model_bubble.locator(".btn-save-to-notion")
+    expect(notion_btn).to_be_visible()
+    notion_btn.click()
+    notion_feedback = last_model_bubble.locator(".notion-archive-feedback")
+    expect(notion_feedback).to_be_visible(timeout=5000)
     assert len(telemetry.page_errors) == 0

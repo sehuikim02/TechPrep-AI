@@ -133,6 +133,7 @@ devops-copilot/
 | `GET` | `/api/admin/automation/login-alert-rules` | 로그인 실패 급증 패턴 분석 및 보안 알림 규칙 초안 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `GET` | `/api/admin/automation/expiring-bookmark-topics` | 30일 경과·만료 임박 기사 중 북마크 인기 주제 추출 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `POST` | `/api/admin/diagnostics/smoke-check` | **배포 화면 실시간 헬스체크** (`playwright_browser` ➔ `http_fallback` 자동 전환) | Admin Only |
+| `POST` | `/api/integrations/n8n/notion` | AI 멘토 답변을 **n8n Webhook → Notion**으로 아카이브 (미설정 시 안전 안내 반환) | Bearer Token |
 | `GET/POST` | `/api/admin/stats`, `/api/admin/users/*`, `/api/admin/logs/*` | 관제탑 지표, 회원 권한 제어(`admin` 최상단 고정)·일괄 승인, 로그인/사용 감사 로그 | Admin Only |
 | `GET` | `/api/status` | 시스템 상태 및 시뮬레이션 지표 조회 | Public |
 
@@ -193,7 +194,15 @@ tail -n 5 logs/mcp_calls.log
 | `TOKEN_EXPIRE_MINUTES` | `30` | 로그인 세션/JWT 만료 시간(분) — 시연 시 `1` 등으로 조정 가능 |
 | `ARTICLE_RETENTION_DAYS` | `30` | 기사 자동 정리 보관 주기(일) |
 | `MCP_CALLS_LOG_PATH` | `logs/mcp_calls.log` | DB MCP 호출 감사 로그 저장 경로 |
+| `N8N_WEBHOOK_URL` | (미설정 시 안전 안내 반환) | n8n Webhook Production URL (`POST /api/integrations/n8n/notion`) |
+| `N8N_WEBHOOK_SECRET` | (선택) | n8n Webhook 요청 헤더(`X-N8N-Webhook-Secret`) 검증용 시크릿 |
 | `CREWAI_TRACING_ENABLED` / `CREWAI_DISABLE_TELEMETRY` / `OTEL_SDK_DISABLED` | `false` / `true` / `true` | CrewAI 원격 OTLP·대화형 블로킹 방지 설정 |
+
+### 🔗 n8n → Notion 자동 아카이브 연결 가이드
+1. **Notion Integration 토큰 발급**: [Notion My Integrations](https://www.notion.so/my-integrations)에서 새 Internal Integration을 생성하고 Integration Secret(`ntn_...` / `secret_...`)을 발급받습니다.
+2. **Notion 데이터베이스 연결**: 아카이브용 Notion Database(`Article`, `Category`, `Role`, `Keywords`, `ArchivedAt` 속성 권장) 우측 상단 `···` ➔ `연결(Connections)`에서 방금 만든 Integration을 연결하고 Database ID를 복사합니다.
+3. **n8n 워크플로우 Import**: n8n 좌측 메뉴 `Workflows` ➔ `Import from File`로 [n8n/techprep_notion_archive_workflow.json](./n8n/techprep_notion_archive_workflow.json)을 불러온 뒤, `Notion` 노드에 Credential과 Database ID를 지정하고 워크플로우를 **Active**로 전환합니다.
+4. **`.env` / Render 환경변수 등록**: n8n `Webhook` 노드의 **Production URL**을 복사해 `.env` 또는 Render Environment Variables의 `N8N_WEBHOOK_URL`에 등록하면 챗봇 답변 하단 **`Notion에 저장`** 버튼으로 즉시 아카이브할 수 있습니다.
 
 ### 보안 및 배포 유의사항
 - **비밀키·민감정보 비노출**: `.env`, `*.db`, `logs/*.log`는 `.gitignore`로 차단되어 있으며 API 키, DB 비밀번호, 접속 문자열은 절대 코드·MCP 설정 파일·로그·Git 커밋에 노출하지 않습니다.

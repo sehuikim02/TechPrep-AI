@@ -36,6 +36,7 @@
    - 🩺 **배포 화면 실시간 헬스체크 (전용 서브뷰 탭 & 라이브 인터랙티브 점검 투어)**: 관제탑 상단 탭 바의 `[오늘의 AI 리포트]` 옆 전용 서브뷰 탭 **`[실시간 헬스체크]`**(`#btn-subview-healthcheck` / `#adm-view-healthcheck`)로 독립 배치하여 기본 관제탑 세로 흐름과 분리합니다.
      - **웹 화면 라이브 인터랙티브 점검 투어 (Render 환경 대응)**: 브라우저 내부에서 가상 포인터(`#live-tour-pointer`), 하이라이트 스포트라이트(`#live-tour-spotlight`), 실시간 진행 HUD(`#live-tour-hud`)로 ① 메인 피드·기사 카드 ➔ ② 챗봇 열기·입력창 ➔ ③ 관제탑·AI 리포트 탭 전환 ➔ ④ 백엔드 API(`/api/status`, `/api/auth/me`)·런타임 에러를 실제 DOM 조작으로 순회 검증하고 단계별 결과(PASS/WARN/FAIL)·소요 시간·로그를 출력합니다.
      - **서버 기반 스모크 진단 API**: 관리자 전용 `POST /api/admin/diagnostics/smoke-check` (`Depends(require_admin_user)`, [backend/smoke_diagnostics.py](./backend/smoke_diagnostics.py), `headless`/`slow_mo_ms` 옵션 지원)로 1순위 Playwright 브라우저 진단, Chromium 실행 불가 환경에서는 500 에러 없이 자동으로 `http_fallback` 구조 헬스체크로 전환합니다.
+   - 📓 **n8n → Notion 답변 아카이브 연동**: 챗봇 답변 카드의 **`Notion에 저장`**(`.btn-save-to-notion`) 버튼 ➔ `POST /api/integrations/n8n/notion`([backend/n8n_integration.py](./backend/n8n_integration.py)) ➔ `N8N_WEBHOOK_URL`로 표준 JSON 페이로드를 전송합니다. `N8N_WEBHOOK_URL` 미설정 또는 n8n 서버 일시 장애 시에도 500 에러 없이 안내 JSON을 안전 반환하며, Import 가능한 워크플로우 템플릿([n8n/techprep_notion_archive_workflow.json](./n8n/techprep_notion_archive_workflow.json))을 유지합니다.
    - 🚨 **프론트엔드 에러 수집 텔레메트리**: 브라우저 JS 런타임 에러(`window.onerror`, unhandled rejection) 발생 시 `/api/audit/client-error`로 자동 전송되어 `usage_logs`에 누적되는 파이프라인 유지.
 3. **프론트엔드 정적 파일 동기화 규칙**:
    - `frontend/index.html`을 수정한 경우, 배포 루트의 `index.html`에도 동일하게 반영(`cp frontend/index.html index.html`)합니다.
