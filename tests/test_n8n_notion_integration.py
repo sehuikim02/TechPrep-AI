@@ -9,7 +9,7 @@ from backend import database as db_mod
 from backend.main import app
 
 
-def test_n8n_notion_requires_auth_and_nonempty_answer():
+def test_notion_direct_requires_auth_and_nonempty_answer():
     db_mod.init_db()
     client = TestClient(app)
 
@@ -28,14 +28,14 @@ def test_n8n_notion_requires_auth_and_nonempty_answer():
     assert res_empty.status_code == 400
 
 
-def test_n8n_notion_and_admin_endpoints_reject_non_admin_with_403():
+def test_notion_direct_and_admin_endpoints_reject_non_admin_with_403():
     db_mod.init_db()
     client = TestClient(app)
 
-    user_token = db_mod.create_access_token({"sub": "regular_user_n8n", "role": "user", "api_status": "approved"})
+    user_token = db_mod.create_access_token({"sub": "regular_user_notion", "role": "user", "api_status": "approved"})
     with patch(
         "backend.main.get_user_by_username",
-        return_value={"id": 888, "username": "regular_user_n8n", "role": "user", "api_status": "approved"},
+        return_value={"id": 888, "username": "regular_user_notion", "role": "user", "api_status": "approved"},
     ):
         res_archive = client.post(
             "/api/integrations/n8n/notion",
@@ -56,10 +56,11 @@ def test_n8n_notion_and_admin_endpoints_reject_non_admin_with_403():
     assert res_test.status_code == 403
 
 
-def test_n8n_notion_safe_response_when_webhook_url_unset(monkeypatch):
+def test_notion_direct_safe_response_when_env_unset(monkeypatch):
     db_mod.init_db()
-    monkeypatch.delenv("N8N_WEBHOOK_URL", raising=False)
-    monkeypatch.delenv("N8N_WEBHOOK_SECRET", raising=False)
+    monkeypatch.delenv("NOTION_TOKEN", raising=False)
+    monkeypatch.delenv("NOTION_DATABASE_ID", raising=False)
+    monkeypatch.delenv("NOTION_PAGE_ID", raising=False)
 
     client = TestClient(app)
     token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
@@ -81,64 +82,86 @@ def test_n8n_notion_safe_response_when_webhook_url_unset(monkeypatch):
     body = res.json()
     assert body["success"] is False
     assert body["status"] == "not_configured"
-    assert "N8N_WEBHOOK_URL" in body["message"]
+    assert "NOTION_TOKEN" in body["message"]
     assert body["notion_url"] is None
 
 
-def test_n8n_notion_safe_response_when_n8n_unreachable(monkeypatch):
+def test_notion_direct_safe_response_when_api_error_or_unreachable(monkeypatch):
     db_mod.init_db()
-    monkeypatch.setenv("N8N_WEBHOOK_URL", "http://127.0.0.1:5678/webhook/techprep-notion-archive")
+    monkeypatch.setenv("NOTION_TOKEN", "secret_test_token_value_123456")
+    monkeypatch.setenv("NOTION_PAGE_ID", "1234567890abcdef1234567890abcdef")
+    monkeypatch.delenv("NOTION_DATABASE_ID", raising=False)
 
     client = TestClient(app)
     token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
 
+    # 1. Network error -> 200 safe JSON (no 500)
     with patch("backend.n8n_integration.requests.post", side_effect=requests.ConnectionError("Connection refused")):
-        res = client.post(
+        res_net = client.post(
             "/api/integrations/n8n/notion",
             headers={"Authorization": f"Bearer {token}"},
-            json={
-                "article_title": "Test Article",
-                "category": "IT 트렌드",
-                "role": "백엔드 엔지니어",
-                "keywords": ["Webhook"],
-                "question": "테스트 질문",
-                "answer": "테스트 답변",
-            },
+            json={"article_title": "Test", "question": "테스트 질문", "answer": "테스트 답변"},
         )
+    assert res_net.status_code == 200
+    assert res_net.json()["success"] is False
+    assert res_net.json()["status"] == "unreachable"
+    assert "secret_test_token_value_123456" not in res_net.text
 
-    assert res.status_code == 200
-    body = res.json()
-    assert body["success"] is False
-    assert body["status"] == "unreachable"
-    assert "연결할 수 없습니다" in body["message"]
+    # 2. Notion API 401 unauthorized -> 200 safe JSON without exposing token
+    err_resp = MagicMock()
+    err_resp.status_code = 401
+    err_resp.json.return_value = {"object": "error", "status": 401, "code": "unauthorized", "message": "API token is invalid."}
+    with patch("backend.n8n_integration.requests.post", return_value=err_resp):
+        res_err = client.post(
+            "/api/integrations/n8n/notion",
+            headers={"Authorization": f"Bearer {token}"},
+            json={"article_title": "Test", "question": "테스트 질문", "answer": "테스트 답변"},
+        )
+    assert res_err.status_code == 200
+    body_err = res_err.json()
+    assert body_err["success"] is False
+    assert body_err["status"] == "notion_api_error"
+    assert "unauthorized" in body_err["message"]
+    assert "secret_test_token_value_123456" not in res_err.text
 
 
-def test_n8n_notion_dispatch_success_with_secret_header(monkeypatch):
+def test_notion_direct_database_creation_success(monkeypatch):
     db_mod.init_db()
-    monkeypatch.setenv("N8N_WEBHOOK_URL", "https://n8n.example.com/webhook/techprep-notion-archive")
-    monkeypatch.setenv("N8N_WEBHOOK_SECRET", "super-secret-token")
+    monkeypatch.setenv("NOTION_TOKEN", "ntn_live_secret_token_999")
+    monkeypatch.setenv("NOTION_DATABASE_ID", "abcd1234efgh5678ijkl9012mnop3456")
+    monkeypatch.delenv("NOTION_PAGE_ID", raising=False)
 
-    mock_resp = MagicMock()
-    mock_resp.status_code = 200
-    mock_resp.json.return_value = {
-        "success": True,
-        "message": "Notion에 저장되었습니다.",
-        "notion_url": "https://www.notion.so/techprep-page-12345",
+    mock_schema_resp = MagicMock()
+    mock_schema_resp.status_code = 200
+    mock_schema_resp.json.return_value = {
+        "properties": {
+            "질문": {"type": "title"},
+            "Article": {"type": "rich_text"},
+            "Category": {"type": "select"},
+            "Keywords": {"type": "multi_select"},
+        }
+    }
+
+    mock_create_resp = MagicMock()
+    mock_create_resp.status_code = 200
+    mock_create_resp.json.return_value = {
+        "id": "page-uuid-123",
+        "url": "https://www.notion.so/techprep-direct-page-123",
     }
 
     captured = {}
 
-    def fake_post(url, json=None, headers=None, timeout=10):
+    def fake_post(url, json=None, headers=None, timeout=12):
         captured["url"] = url
         captured["json"] = json
         captured["headers"] = headers
-        captured["timeout"] = timeout
-        return mock_resp
+        return mock_create_resp
 
     client = TestClient(app)
     token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
 
-    with patch("backend.n8n_integration.requests.post", side_effect=fake_post):
+    with patch("backend.n8n_integration.requests.get", return_value=mock_schema_resp), \
+         patch("backend.n8n_integration.requests.post", side_effect=fake_post):
         res = client.post(
             "/api/integrations/n8n/notion",
             headers={"Authorization": f"Bearer {token}"},
@@ -156,86 +179,69 @@ def test_n8n_notion_dispatch_success_with_secret_header(monkeypatch):
     body = res.json()
     assert body["success"] is True
     assert body["status"] == "archived"
-    assert body["notion_url"] == "https://www.notion.so/techprep-page-12345"
+    assert body["notion_url"] == "https://www.notion.so/techprep-direct-page-123"
+    assert "ntn_live_secret_token_999" not in res.text
 
-    assert captured["url"] == "https://n8n.example.com/webhook/techprep-notion-archive"
-    assert captured["headers"]["X-N8N-Webhook-Secret"] == "super-secret-token"
-    assert captured["json"]["article_title"] == "5㎿급 AI 데이터센터"
-    assert captured["json"]["category"] == "인프라/DevOps"
-    assert captured["json"]["role"] == "인프라 아키텍트"
-    assert captured["json"]["keywords"] == ["AI", "5㎿급 데이터센터", "PUE"]
-    assert captured["json"]["keywords_text"] == "AI, 5㎿급 데이터센터, PUE"
-    assert captured["json"]["question"] == "PUE 효율 및 DR 설계 전략은?"
-    assert captured["json"]["actor_username"] == "admin"
-    assert captured["json"]["actor_role"] == "admin"
-    assert "멀티 AZ" in captured["json"]["answer"]
+    assert captured["url"] == "https://api.notion.com/v1/pages"
+    assert captured["headers"]["Authorization"] == "Bearer ntn_live_secret_token_999"
+    assert captured["headers"]["Notion-Version"] == "2022-06-28"
+    assert captured["json"]["parent"] == {"database_id": "abcd1234efgh5678ijkl9012mnop3456"}
+    assert "질문" in captured["json"]["properties"]
+    assert captured["json"]["properties"]["Article"]["rich_text"][0]["text"]["content"] == "5㎿급 AI 데이터센터"
+    assert captured["json"]["properties"]["Category"]["select"]["name"] == "인프라/DevOps"
+    assert len(captured["json"]["children"]) >= 4
 
 
-def test_admin_n8n_status_and_test_endpoints(monkeypatch):
+def test_admin_notion_status_and_test_endpoints(monkeypatch):
     db_mod.init_db()
     client = TestClient(app)
     token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
 
     # 1. Unset -> not_configured
-    monkeypatch.delenv("N8N_WEBHOOK_URL", raising=False)
-    monkeypatch.delenv("N8N_WEBHOOK_SECRET", raising=False)
+    monkeypatch.delenv("NOTION_TOKEN", raising=False)
+    monkeypatch.delenv("NOTION_DATABASE_ID", raising=False)
+    monkeypatch.delenv("NOTION_PAGE_ID", raising=False)
     res_unset = client.get("/api/admin/integrations/n8n/status", headers={"Authorization": f"Bearer {token}"})
     assert res_unset.status_code == 200
-    body_unset = res_unset.json()
-    assert body_unset["configured"] is False
-    assert body_unset["status"] == "not_configured"
+    assert res_unset.json()["configured"] is False
+    assert res_unset.json()["status"] == "not_configured"
 
     res_test_unset = client.post("/api/admin/integrations/n8n/test", headers={"Authorization": f"Bearer {token}"})
     assert res_test_unset.status_code == 200
     assert res_test_unset.json()["success"] is False
     assert res_test_unset.json()["status"] == "not_configured"
 
-    # 2. Configured -> masked URL & test dispatch
-    monkeypatch.setenv("N8N_WEBHOOK_URL", "https://n8n.example.com/webhook/super-secret-path-12345")
-    monkeypatch.setenv("N8N_WEBHOOK_SECRET", "my-secret")
+    # 2. Configured with Page ID -> masked ID, never exposes NOTION_TOKEN
+    monkeypatch.setenv("NOTION_TOKEN", "ntn_very_secret_token_xyz")
+    monkeypatch.setenv("NOTION_PAGE_ID", "11112222333344445555666677778888")
     res_set = client.get("/api/admin/integrations/n8n/status", headers={"Authorization": f"Bearer {token}"})
     assert res_set.status_code == 200
     body_set = res_set.json()
     assert body_set["configured"] is True
-    assert body_set["valid_url"] is True
-    assert body_set["secret_configured"] is True
-    assert body_set["status"] == "configured"
-    assert body_set["host"] == "n8n.example.com"
-    assert "super-secret-path" not in (body_set["masked_url"] or "")
+    assert body_set["token_configured"] is True
+    assert body_set["target_type"] == "page"
+    assert body_set["target_id_masked"] == "1111...8888"
+    assert "ntn_very_secret_token_xyz" not in res_set.text
 
     mock_resp = MagicMock()
     mock_resp.status_code = 200
-    mock_resp.json.return_value = {"success": True, "message": "테스트 저장 완료", "notion_url": "https://notion.so/test"}
+    mock_resp.json.return_value = {"id": "test-page-1", "url": "https://www.notion.so/test-page-1"}
     with patch("backend.n8n_integration.requests.post", return_value=mock_resp) as mock_post:
         res_test_ok = client.post("/api/admin/integrations/n8n/test", headers={"Authorization": f"Bearer {token}"})
     assert res_test_ok.status_code == 200
     assert res_test_ok.json()["success"] is True
-    assert res_test_ok.json()["notion_url"] == "https://notion.so/test"
-    sent_json = mock_post.call_args.kwargs["json"]
-    assert sent_json["is_test"] is True
-    assert sent_json["actor_username"] == "admin"
-    assert sent_json["actor_role"] == "admin"
+    assert res_test_ok.json()["notion_url"] == "https://www.notion.so/test-page-1"
+    assert mock_post.call_args.args[0] == "https://api.notion.com/v1/pages"
+    assert mock_post.call_args.kwargs["json"]["parent"] == {"page_id": "11112222333344445555666677778888"}
 
 
-def test_n8n_workflow_json_and_frontend_button_valid():
-    wf_path = Path("/home/aws01/devops-copilot/n8n/techprep_notion_archive_workflow.json")
-    assert wf_path.exists()
-    wf = json.loads(wf_path.read_text(encoding="utf-8"))
-
-    node_types = [n.get("type") for n in wf.get("nodes", [])]
-    assert "n8n-nodes-base.webhook" in node_types
-    assert "n8n-nodes-base.if" in node_types
-    assert "n8n-nodes-base.notion" in node_types
-    assert "n8n-nodes-base.respondToWebhook" in node_types
-
+def test_frontend_notion_direct_ui_and_sync():
     frontend_html = Path("/home/aws01/devops-copilot/frontend/index.html").read_text(encoding="utf-8")
     root_html = Path("/home/aws01/devops-copilot/index.html").read_text(encoding="utf-8")
     assert frontend_html == root_html
     assert "saveChatReplyToNotion" in frontend_html
     assert "btn-save-to-notion" in frontend_html
     assert "isAdminUser" in frontend_html
-    assert "/api/integrations/n8n/notion" in frontend_html
-    assert "/api/admin/integrations/n8n/status" in frontend_html
-    assert "/api/admin/integrations/n8n/test" in frontend_html
+    assert "Notion API 직접 연동 상태" in frontend_html
     assert 'id="adm-n8n-status-badge"' in frontend_html
     assert 'id="btn-test-n8n-notion"' in frontend_html

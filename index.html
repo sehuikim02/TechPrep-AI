@@ -1317,7 +1317,7 @@
 
                 if (headerIcon) headerIcon.className = 'fa-solid fa-heart-pulse text-lg text-emerald-300';
                 if (headerTitle) headerTitle.textContent = 'TechPrep-AI 배포 화면 실시간 헬스체크';
-                if (headerDesc) headerDesc.textContent = '웹 화면 라이브 인터랙티브 점검 투어, 스모크 진단 및 n8n → Notion 연동 콘솔';
+                if (headerDesc) headerDesc.textContent = '웹 화면 라이브 인터랙티브 점검 투어, 스모크 진단 및 Notion API 직접 연동 콘솔';
 
                 if (typeof loadAdminN8nIntegrationStatus === 'function') {
                     loadAdminN8nIntegrationStatus();
@@ -2277,22 +2277,22 @@ ${r.content}
                 if (data.status === 'configured') {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
                     badgeEl.textContent = '연결 설정됨';
-                    const secretNote = data.secret_configured ? ' · Secret 헤더 활성' : '';
-                    detailEl.textContent = `대상 호스트: ${data.host || '-'} (${data.masked_url || ''})${secretNote}`;
+                    const targetLabel = data.target_type === 'page' ? 'Page' : 'Database';
+                    detailEl.textContent = `Notion API 직접 연동 활성 (${targetLabel}: ${data.target_id_masked || '-'}) · NOTION_TOKEN 등록됨`;
                 } else if (data.status === 'invalid_config') {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
                     badgeEl.textContent = '설정 오류';
-                    detailEl.textContent = data.message || 'N8N_WEBHOOK_URL 형식을 확인해 주세요.';
+                    detailEl.textContent = data.message || 'Notion 연동 환경변수 형식을 확인해 주세요.';
                 } else {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
                     badgeEl.textContent = '미설정';
-                    detailEl.textContent = data.message || 'N8N_WEBHOOK_URL 환경변수가 설정되지 않았습니다.';
+                    detailEl.textContent = data.message || 'NOTION_TOKEN 및 NOTION_DATABASE_ID(또는 NOTION_PAGE_ID) 환경변수가 설정되지 않았습니다.';
                 }
             } catch (err) {
-                console.error('Failed to load n8n status:', err);
+                console.error('Failed to load Notion integration status:', err);
                 badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
                 badgeEl.textContent = '통신 오류';
-                detailEl.textContent = '백엔드에서 n8n 연동 상태를 조회할 수 없습니다.';
+                detailEl.textContent = '백엔드에서 Notion API 연동 상태를 조회할 수 없습니다.';
             }
         }
 
@@ -2303,10 +2303,10 @@ ${r.content}
 
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>테스트 전송 중...</span>';
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>테스트 저장 중...</span>';
             }
             box.className = 'p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600';
-            box.textContent = '샘플 면접 질문·답변 페이로드로 n8n Webhook 테스트 전송을 실행 중입니다...';
+            box.textContent = '샘플 면접 질문·답변 페이로드로 Notion API 직접 저장 테스트를 실행 중입니다...';
 
             try {
                 const res = await fetch(`${BACKEND_BASE_URL}/api/admin/integrations/n8n/test`, {
@@ -5870,12 +5870,12 @@ ${r.content}
                             </div>
                             <div>
                                 <h3 class="font-extrabold text-sm text-slate-900 flex items-center flex-wrap gap-2">
-                                    <span>🔗 n8n → Notion 연동 상태 &amp; 테스트</span>
+                                    <span>🔗 Notion API 직접 연동 상태 &amp; 테스트</span>
                                     <span id="adm-n8n-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">확인 대기</span>
                                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">Admin Only</span>
                                 </h3>
                                 <p id="adm-n8n-status-detail" class="text-xs text-slate-500 mt-0.5">
-                                    N8N_WEBHOOK_URL 환경변수 등록 여부와 Render 배포 환경에서의 실제 Webhook 전송 동작을 점검합니다.
+                                    NOTION_TOKEN 및 NOTION_DATABASE_ID(또는 NOTION_PAGE_ID) 환경변수 등록 여부와 Render 배포 환경에서의 Notion API 직접 저장 동작을 점검합니다.
                                 </p>
                             </div>
                         </div>

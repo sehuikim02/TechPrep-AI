@@ -2311,9 +2311,9 @@ async def archive_chat_answer_via_n8n_notion(
     admin: dict = Depends(require_admin_user),
 ):
     """
-    [admin 전용 n8n Webhook -> Notion 아카이브 연동]
-    AI 멘토 챗봇 답변(모범답안/코칭)을 N8N_WEBHOOK_URL로 전송합니다.
-    N8N_WEBHOOK_URL 미설정 또는 n8n 서버 일시 장애 시에도 500 에러 없이 안내 JSON을 반환합니다.
+    [admin 전용 Notion API 직접 아카이브 연동]
+    AI 멘토 챗봇 답변(모범답안/코칭)을 Notion API(https://api.notion.com/v1/pages)로 직접 저장합니다.
+    NOTION_TOKEN / NOTION_DATABASE_ID(또는 NOTION_PAGE_ID) 미설정 또는 API 오류 시에도 500 에러 없이 안내 JSON을 반환합니다.
     """
     from backend.n8n_integration import dispatch_to_n8n_notion_webhook
 
@@ -2355,7 +2355,7 @@ async def archive_chat_answer_via_n8n_notion(
 async def admin_get_n8n_integration_status(
     admin: dict = Depends(require_admin_user),
 ):
-    """[admin 전용] N8N_WEBHOOK_URL 설정 여부 및 마스킹된 대상 호스트 정보를 반환합니다."""
+    """[admin 전용] NOTION_TOKEN 및 NOTION_DATABASE_ID/PAGE_ID 설정 상태를 반환합니다."""
     from backend.n8n_integration import get_n8n_integration_status
 
     return get_n8n_integration_status()
@@ -2366,7 +2366,7 @@ async def admin_test_n8n_integration(
     request: Request,
     admin: dict = Depends(require_admin_user),
 ):
-    """[admin 전용] 샘플 면접 질문·답변 페이로드로 n8n Webhook 테스트 전송을 수행합니다."""
+    """[admin 전용] 샘플 면접 질문·답변 페이로드로 Notion API 직접 저장 테스트를 수행합니다."""
     from backend.n8n_integration import dispatch_to_n8n_notion_webhook
 
     username = admin.get("username", "admin")

@@ -1,94 +1,243 @@
 """
-TechPrep-AI n8n Webhook -> Notion Archive Integration
-====================================================
-AI 면접 멘토 챗봇 답변(모범답안 및 코칭 응답)을 n8n Webhook으로 안전하게 전달하여
-Notion 데이터베이스에 아카이브하는 통합 브릿지 모듈입니다.
+TechPrep-AI Direct Notion API Archive Integration
+================================================
+AI 면접 멘토 챗봇 답변(모범답안 및 코칭 응답)을 백엔드에서
+Notion API(https://api.notion.com/v1/pages)로 직접 아카이브하는 모듈입니다.
 
-[안전 방어 원칙]
-- N8N_WEBHOOK_URL 미설정 또는 n8n 서버 일시 장애 시에도 500 예외로 서버가 죽지 않고,
-  사용자에게 명확한 상태 코드(`not_configured`, `unreachable`, `webhook_error`)와
-  설정 안내 메시지를 JSON으로 안전하게 반환합니다.
-- N8N_WEBHOOK_SECRET 등 민감 정보는 환경변수에서만 읽고 로그/응답에 노출하지 않습니다.
+[보안 및 안전 방어 원칙]
+- NOTION_TOKEN, NOTION_DATABASE_ID(또는 NOTION_PAGE_ID)는 환경변수에서만 읽으며,
+  API 응답이나 로그에 토큰 원문을 절대 노출하지 않습니다.
+- 환경변수 미설정, Notion API 오류, 네트워크 장애 시에도 500 예외로 서버가 죽지 않고
+  원인 안내 메시지와 함께 구조화된 JSON을 안전하게 반환합니다.
 """
 
 import datetime
 import os
-import urllib.parse
+import re
 from typing import Any, Dict, List, Optional
 
 import requests
 
+NOTION_API_BASE_URL = "https://api.notion.com/v1"
+NOTION_API_VERSION = "2022-06-28"
 
-def get_n8n_webhook_config() -> Dict[str, str]:
-    """환경변수에서 n8n Webhook URL 및 선택적 시크릿을 안전하게 조회합니다."""
+
+def get_notion_api_config() -> Dict[str, str]:
+    """환경변수에서 Notion Integration 토큰 및 대상 Database/Page ID를 안전하게 조회합니다."""
     return {
-        "webhook_url": (os.environ.get("N8N_WEBHOOK_URL") or "").strip(),
-        "webhook_secret": (os.environ.get("N8N_WEBHOOK_SECRET") or "").strip(),
+        "notion_token": (os.environ.get("NOTION_TOKEN") or "").strip(),
+        "database_id": (os.environ.get("NOTION_DATABASE_ID") or "").strip(),
+        "page_id": (os.environ.get("NOTION_PAGE_ID") or "").strip(),
     }
 
 
-def _validate_webhook_url(url: str) -> bool:
-    try:
-        parsed = urllib.parse.urlparse(url)
-        return parsed.scheme in ("http", "https") and bool(parsed.netloc)
-    except Exception:
-        return False
-
-
-def _mask_webhook_url(url: str) -> str:
-    """민감한 경로나 토큰 노출을 방지하기 위해 scheme + host와 축약된 경로만 반환합니다."""
-    if not url:
-        return ""
-    try:
-        parsed = urllib.parse.urlparse(url)
-        if not parsed.scheme or not parsed.netloc:
-            return "(invalid-url)"
-        path = parsed.path or "/"
-        if len(path) > 18:
-            path = path[:12] + "..." + path[-4:]
-        return f"{parsed.scheme}://{parsed.netloc}{path}"
-    except Exception:
-        return "(masked-url)"
+def _mask_id(raw_id: str) -> str:
+    """ID 앞 4자리와 뒤 4자리만 남기고 마스킹합니다."""
+    clean = (raw_id or "").strip()
+    if len(clean) <= 8:
+        return "****" if clean else ""
+    return f"{clean[:4]}...{clean[-4:]}"
 
 
 def get_n8n_integration_status() -> Dict[str, Any]:
-    """관리자 관제탑용 N8N_WEBHOOK_URL 연동 설정 상태 및 마스킹된 대상 호스트 정보를 반환합니다."""
-    cfg = get_n8n_webhook_config()
-    webhook_url = cfg["webhook_url"]
-    secret_configured = bool(cfg["webhook_secret"])
+    """
+    관리자 관제탑용 Notion API 직접 연동 설정 상태를 반환합니다.
+    (기존 라우트 호환성을 위해 함수명을 유지합니다.)
+    """
+    cfg = get_notion_api_config()
+    has_token = bool(cfg["notion_token"])
+    db_id = cfg["database_id"]
+    page_id = cfg["page_id"]
 
-    if not webhook_url:
+    target_type: Optional[str] = None
+    target_id = ""
+    if db_id:
+        target_type = "database"
+        target_id = db_id
+    elif page_id:
+        target_type = "page"
+        target_id = page_id
+
+    if not has_token or not target_type:
+        missing = []
+        if not has_token:
+            missing.append("NOTION_TOKEN")
+        if not target_type:
+            missing.append("NOTION_DATABASE_ID(또는 NOTION_PAGE_ID)")
         return {
             "configured": False,
             "valid_url": False,
-            "secret_configured": secret_configured,
+            "token_configured": has_token,
+            "secret_configured": has_token,
+            "target_type": target_type,
+            "target_id_masked": _mask_id(target_id) if target_id else None,
             "status": "not_configured",
-            "host": None,
-            "masked_url": None,
-            "message": "N8N_WEBHOOK_URL 환경변수가 설정되지 않았습니다.",
+            "host": "api.notion.com" if has_token else None,
+            "masked_url": f"{target_type}:{_mask_id(target_id)}" if target_type else None,
+            "message": f"{', '.join(missing)} 환경변수가 설정되지 않았습니다.",
         }
 
-    if not _validate_webhook_url(webhook_url):
-        return {
-            "configured": True,
-            "valid_url": False,
-            "secret_configured": secret_configured,
-            "status": "invalid_config",
-            "host": None,
-            "masked_url": _mask_webhook_url(webhook_url),
-            "message": "N8N_WEBHOOK_URL 형식이 올바르지 않습니다 (http:// 또는 https:// 필요).",
-        }
-
-    parsed = urllib.parse.urlparse(webhook_url)
     return {
         "configured": True,
         "valid_url": True,
-        "secret_configured": secret_configured,
+        "token_configured": True,
+        "secret_configured": True,
+        "target_type": target_type,
+        "target_id_masked": _mask_id(target_id),
         "status": "configured",
-        "host": parsed.netloc,
-        "masked_url": _mask_webhook_url(webhook_url),
-        "message": f"n8n Webhook 연동이 설정되어 있습니다 ({parsed.netloc}).",
+        "host": "api.notion.com",
+        "masked_url": f"notion://{target_type}/{_mask_id(target_id)}",
+        "message": f"Notion API 직접 연동이 설정되어 있습니다 ({target_type}: {_mask_id(target_id)}).",
     }
+
+
+def _chunk_text(text: str, max_len: int = 1900) -> List[str]:
+    """Notion rich_text 블록 단일 길이 제한(2,000자)에 맞춰 안전하게 분할합니다."""
+    clean = (text or "").strip()
+    if not clean:
+        return []
+    chunks: List[str] = []
+    while clean:
+        if len(clean) <= max_len:
+            chunks.append(clean)
+            break
+        split_at = clean.rfind("\n", 0, max_len)
+        if split_at < max_len // 2:
+            split_at = max_len
+        chunks.append(clean[:split_at].rstrip())
+        clean = clean[split_at:].lstrip()
+    return chunks
+
+
+def _build_notion_children_blocks(
+    article_title: str,
+    category: str,
+    role: str,
+    keywords: List[str],
+    question: str,
+    answer: str,
+    requested_by: str,
+    actor_role: str,
+    archived_at: str,
+) -> List[Dict[str, Any]]:
+    """기사 맥락·메타정보·면접 질문·모범답안을 읽기 좋은 Notion 블록 목록으로 구성합니다."""
+    kw_text = ", ".join(keywords) if keywords else "-"
+    meta_summary = (
+        f"기사: {article_title}\n"
+        f"분야/직무: {category} / {role}\n"
+        f"핵심 키워드: {kw_text}\n"
+        f"저장자: {requested_by} ({actor_role}) · 시각: {archived_at}"
+    )
+
+    blocks: List[Dict[str, Any]] = [
+        {
+            "object": "block",
+            "type": "callout",
+            "callout": {
+                "icon": {"type": "emoji", "emoji": "🎯"},
+                "rich_text": [{"type": "text", "text": {"content": meta_summary[:1900]}}],
+            },
+        },
+        {
+            "object": "block",
+            "type": "heading_2",
+            "heading_2": {
+                "rich_text": [{"type": "text", "text": {"content": "예상 면접 질문"}}],
+            },
+        },
+        {
+            "object": "block",
+            "type": "paragraph",
+            "paragraph": {
+                "rich_text": [{"type": "text", "text": {"content": question[:1900]}}],
+            },
+        },
+        {
+            "object": "block",
+            "type": "heading_2",
+            "heading_2": {
+                "rich_text": [{"type": "text", "text": {"content": "AI 면접 멘토 모범답안"}}],
+            },
+        },
+    ]
+
+    for chunk in _chunk_text(answer, max_len=1900):
+        blocks.append({
+            "object": "block",
+            "type": "paragraph",
+            "paragraph": {
+                "rich_text": [{"type": "text", "text": {"content": chunk}}],
+            },
+        })
+
+    return blocks[:95]
+
+
+def _resolve_database_properties(
+    database_id: str,
+    headers: Dict[str, str],
+    page_title: str,
+    article_title: str,
+    category: str,
+    role: str,
+    keywords: List[str],
+    archived_at: str,
+    timeout_sec: int,
+) -> Dict[str, Any]:
+    """
+    대상 Notion 데이터베이스 스키마를 조회해 실제 Title 속성명을 자동 감지하고,
+    존재하는 선택 속성(Article, Category, Role, Keywords, ArchivedAt)만 안전하게 매핑합니다.
+    """
+    title_prop_name = "Name"
+    available_props: Dict[str, Dict[str, Any]] = {}
+
+    try:
+        schema_resp = requests.get(
+            f"{NOTION_API_BASE_URL}/databases/{database_id}",
+            headers=headers,
+            timeout=min(5, timeout_sec),
+        )
+        if 200 <= schema_resp.status_code < 300:
+            schema_json = schema_resp.json()
+            props = schema_json.get("properties") if isinstance(schema_json, dict) else None
+            if isinstance(props, dict):
+                available_props = props
+                for prop_name, prop_meta in props.items():
+                    if isinstance(prop_meta, dict) and prop_meta.get("type") == "title":
+                        title_prop_name = prop_name
+                        break
+    except Exception:
+        # 스키마 조회 실패 시 기본 'Name' title 속성으로 안전 진행
+        pass
+
+    properties: Dict[str, Any] = {
+        title_prop_name: {
+            "title": [{"type": "text", "text": {"content": page_title[:180]}}],
+        }
+    }
+
+    optional_text_values = {
+        "Article": article_title[:1800],
+        "Category": category[:200],
+        "Role": role[:200],
+        "Keywords": ", ".join(keywords)[:1800],
+        "ArchivedAt": archived_at[:100],
+    }
+    for prop_name, text_val in optional_text_values.items():
+        if prop_name in available_props and isinstance(available_props[prop_name], dict):
+            prop_type = available_props[prop_name].get("type")
+            if prop_type == "rich_text" and text_val:
+                properties[prop_name] = {
+                    "rich_text": [{"type": "text", "text": {"content": text_val}}]
+                }
+            elif prop_type == "select" and text_val:
+                properties[prop_name] = {"select": {"name": text_val[:100]}}
+            elif prop_type == "multi_select" and prop_name == "Keywords" and keywords:
+                properties[prop_name] = {
+                    "multi_select": [{"name": re.sub(r",", " ", k)[:90]} for k in keywords[:5]]
+                }
+
+    return properties
 
 
 def build_notion_archive_payload(
@@ -102,7 +251,7 @@ def build_notion_archive_payload(
     actor_role: str = "admin",
     is_test: bool = False,
 ) -> Dict[str, Any]:
-    """n8n Webhook -> Notion 워크플로우가 기대하는 표준 JSON 페이로드를 생성합니다."""
+    """Notion API 직접 저장 및 테스트 검증용 표준 페이로드 메타데이터를 생성합니다."""
     clean_keywords = [str(k).strip() for k in (keywords or []) if str(k).strip()]
     clean_title = (article_title or "").strip() or "TechPrep-AI 면접 코칭"
     clean_category = (category or "").strip() or "IT 트렌드"
@@ -138,35 +287,27 @@ def dispatch_to_n8n_notion_webhook(
     requested_by: str = "anonymous",
     actor_role: str = "admin",
     is_test: bool = False,
-    timeout_sec: int = 10,
+    timeout_sec: int = 12,
 ) -> Dict[str, Any]:
     """
-    표준화된 답변 페이로드를 N8N_WEBHOOK_URL로 전송합니다.
-    미설정·연결 실패·타임아웃 시에도 예외를 전파하지 않고 안전한 안내 JSON을 반환합니다.
+    Notion API(https://api.notion.com/v1/pages)로 면접 질문·답변 페이지를 직접 생성합니다.
+    (기존 백엔드 호출부 호환을 위해 함수명을 유지합니다.)
     """
-    cfg = get_n8n_webhook_config()
-    webhook_url = cfg["webhook_url"]
-    webhook_secret = cfg["webhook_secret"]
+    cfg = get_notion_api_config()
+    notion_token = cfg["notion_token"]
+    database_id = cfg["database_id"]
+    page_id = cfg["page_id"]
 
-    if not webhook_url:
+    if not notion_token or (not database_id and not page_id):
         return {
             "success": False,
             "status": "not_configured",
-            "message": "N8N_WEBHOOK_URL 환경변수가 설정되지 않았습니다. .env 또는 Render 환경변수에 n8n Webhook URL을 등록한 뒤 다시 시도해 주세요.",
+            "message": "NOTION_TOKEN 및 NOTION_DATABASE_ID(또는 NOTION_PAGE_ID) 환경변수가 설정되지 않았습니다. .env 또는 Render 환경변수에 등록한 뒤 다시 시도해 주세요.",
             "notion_url": None,
-            "setup_hint": "n8n/techprep_notion_archive_workflow.json 파일을 n8n에 Import하고 Production Webhook URL을 N8N_WEBHOOK_URL에 등록하세요.",
+            "setup_hint": "Notion Integration 토큰(NOTION_TOKEN)을 발급받고 대상 DB/페이지에 Integration을 연결한 뒤 NOTION_DATABASE_ID(또는 NOTION_PAGE_ID)를 설정하세요.",
         }
 
-    if not _validate_webhook_url(webhook_url):
-        return {
-            "success": False,
-            "status": "invalid_config",
-            "message": "N8N_WEBHOOK_URL 형식이 올바르지 않습니다. http:// 또는 https://로 시작하는 유효한 Webhook URL을 설정해 주세요.",
-            "notion_url": None,
-            "setup_hint": None,
-        }
-
-    payload = build_notion_archive_payload(
+    meta = build_notion_archive_payload(
         article_title=article_title,
         category=category,
         role=role,
@@ -179,14 +320,59 @@ def dispatch_to_n8n_notion_webhook(
     )
 
     headers = {
+        "Authorization": f"Bearer {notion_token}",
+        "Notion-Version": NOTION_API_VERSION,
         "Content-Type": "application/json; charset=utf-8",
-        "User-Agent": "TechPrep-AI-n8n-Bridge/1.0",
+        "User-Agent": "TechPrep-AI-Notion-Direct/1.0",
     }
-    if webhook_secret:
-        headers["X-N8N-Webhook-Secret"] = webhook_secret
+
+    page_title = f"[테스트] {meta['question']}" if is_test else meta["question"]
+    children = _build_notion_children_blocks(
+        article_title=meta["article_title"],
+        category=meta["category"],
+        role=meta["role"],
+        keywords=meta["keywords"],
+        question=meta["question"],
+        answer=meta["answer"],
+        requested_by=meta["actor_username"],
+        actor_role=meta["actor_role"],
+        archived_at=meta["archived_at"],
+    )
+
+    if database_id:
+        parent = {"database_id": database_id}
+        properties = _resolve_database_properties(
+            database_id=database_id,
+            headers=headers,
+            page_title=page_title,
+            article_title=meta["article_title"],
+            category=meta["category"],
+            role=meta["role"],
+            keywords=meta["keywords"],
+            archived_at=meta["archived_at"],
+            timeout_sec=timeout_sec,
+        )
+    else:
+        parent = {"page_id": page_id}
+        properties = {
+            "title": {
+                "title": [{"type": "text", "text": {"content": page_title[:180]}}],
+            }
+        }
+
+    notion_body = {
+        "parent": parent,
+        "properties": properties,
+        "children": children,
+    }
 
     try:
-        resp = requests.post(webhook_url, json=payload, headers=headers, timeout=timeout_sec)
+        resp = requests.post(
+            f"{NOTION_API_BASE_URL}/pages",
+            json=notion_body,
+            headers=headers,
+            timeout=timeout_sec,
+        )
         resp_data: Dict[str, Any] = {}
         try:
             parsed = resp.json()
@@ -196,26 +382,22 @@ def dispatch_to_n8n_notion_webhook(
             resp_data = {}
 
         if 200 <= resp.status_code < 300:
-            notion_url = (
-                resp_data.get("notion_url")
-                or resp_data.get("url")
-                or resp_data.get("page_url")
-                or None
-            )
-            msg = resp_data.get("message") or "Notion에 저장되었습니다."
+            notion_url = resp_data.get("url") or None
             return {
                 "success": True,
                 "status": "archived",
-                "message": msg,
+                "message": "Notion에 저장되었습니다." if not is_test else "Notion API 직접 연동 테스트 저장이 완료되었습니다.",
                 "notion_url": notion_url,
+                "page_id": resp_data.get("id"),
                 "http_status": resp.status_code,
             }
 
-        err_detail = resp_data.get("message") or resp_data.get("detail") or f"HTTP {resp.status_code}"
+        err_code = resp_data.get("code") or f"http_{resp.status_code}"
+        err_detail = resp_data.get("message") or f"HTTP {resp.status_code}"
         return {
             "success": False,
-            "status": "webhook_error",
-            "message": f"n8n Webhook 응답 오류({resp.status_code}): {err_detail}",
+            "status": "notion_api_error",
+            "message": f"Notion API 응답 오류({resp.status_code}, {err_code}): {err_detail}",
             "notion_url": None,
             "http_status": resp.status_code,
         }
@@ -223,13 +405,13 @@ def dispatch_to_n8n_notion_webhook(
         return {
             "success": False,
             "status": "unreachable",
-            "message": "n8n Webhook 서버 응답 시간이 초과되었습니다. n8n 워크플로우 활성화 상태와 네트워크를 확인해 주세요.",
+            "message": "Notion API 서버 응답 시간이 초과되었습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
             "notion_url": None,
         }
     except requests.RequestException as exc:
         return {
             "success": False,
             "status": "unreachable",
-            "message": f"n8n Webhook 서버에 연결할 수 없습니다({exc.__class__.__name__}). n8n 실행 여부 및 URL을 확인해 주세요.",
+            "message": f"Notion API 서버에 연결할 수 없습니다({exc.__class__.__name__}).",
             "notion_url": None,
         }
