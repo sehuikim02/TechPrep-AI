@@ -35,6 +35,62 @@ def _validate_webhook_url(url: str) -> bool:
         return False
 
 
+def _mask_webhook_url(url: str) -> str:
+    """민감한 경로나 토큰 노출을 방지하기 위해 scheme + host와 축약된 경로만 반환합니다."""
+    if not url:
+        return ""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        if not parsed.scheme or not parsed.netloc:
+            return "(invalid-url)"
+        path = parsed.path or "/"
+        if len(path) > 18:
+            path = path[:12] + "..." + path[-4:]
+        return f"{parsed.scheme}://{parsed.netloc}{path}"
+    except Exception:
+        return "(masked-url)"
+
+
+def get_n8n_integration_status() -> Dict[str, Any]:
+    """관리자 관제탑용 N8N_WEBHOOK_URL 연동 설정 상태 및 마스킹된 대상 호스트 정보를 반환합니다."""
+    cfg = get_n8n_webhook_config()
+    webhook_url = cfg["webhook_url"]
+    secret_configured = bool(cfg["webhook_secret"])
+
+    if not webhook_url:
+        return {
+            "configured": False,
+            "valid_url": False,
+            "secret_configured": secret_configured,
+            "status": "not_configured",
+            "host": None,
+            "masked_url": None,
+            "message": "N8N_WEBHOOK_URL 환경변수가 설정되지 않았습니다.",
+        }
+
+    if not _validate_webhook_url(webhook_url):
+        return {
+            "configured": True,
+            "valid_url": False,
+            "secret_configured": secret_configured,
+            "status": "invalid_config",
+            "host": None,
+            "masked_url": _mask_webhook_url(webhook_url),
+            "message": "N8N_WEBHOOK_URL 형식이 올바르지 않습니다 (http:// 또는 https:// 필요).",
+        }
+
+    parsed = urllib.parse.urlparse(webhook_url)
+    return {
+        "configured": True,
+        "valid_url": True,
+        "secret_configured": secret_configured,
+        "status": "configured",
+        "host": parsed.netloc,
+        "masked_url": _mask_webhook_url(webhook_url),
+        "message": f"n8n Webhook 연동이 설정되어 있습니다 ({parsed.netloc}).",
+    }
+
+
 def build_notion_archive_payload(
     article_title: Optional[str],
     category: Optional[str],
@@ -43,6 +99,8 @@ def build_notion_archive_payload(
     question: Optional[str],
     answer: str,
     requested_by: str = "anonymous",
+    actor_role: str = "admin",
+    is_test: bool = False,
 ) -> Dict[str, Any]:
     """n8n Webhook -> Notion 워크플로우가 기대하는 표준 JSON 페이로드를 생성합니다."""
     clean_keywords = [str(k).strip() for k in (keywords or []) if str(k).strip()]
@@ -53,10 +111,13 @@ def build_notion_archive_payload(
     clean_answer = (answer or "").strip()
 
     return {
-        "event": "techprep_notion_archive",
+        "event": "techprep_notion_archive_test" if is_test else "techprep_notion_archive",
+        "is_test": bool(is_test),
         "source": "TechPrep-AI",
         "archived_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "requested_by": requested_by,
+        "actor_username": requested_by,
+        "actor_role": actor_role,
         "article_title": clean_title,
         "category": clean_category,
         "role": clean_role,
@@ -75,6 +136,8 @@ def dispatch_to_n8n_notion_webhook(
     question: Optional[str],
     answer: str,
     requested_by: str = "anonymous",
+    actor_role: str = "admin",
+    is_test: bool = False,
     timeout_sec: int = 10,
 ) -> Dict[str, Any]:
     """
@@ -111,6 +174,8 @@ def dispatch_to_n8n_notion_webhook(
         question=question,
         answer=answer,
         requested_by=requested_by,
+        actor_role=actor_role,
+        is_test=is_test,
     )
 
     headers = {

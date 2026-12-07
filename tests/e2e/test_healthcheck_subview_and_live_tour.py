@@ -43,6 +43,10 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     expect(page.locator("#btn-run-smoke-check")).to_be_visible()
     expect(page.locator("#adm-smoke-headless")).to_be_visible()
     expect(page.locator("#adm-smoke-slow-mo")).to_be_visible()
+    expect(page.locator("#adm-n8n-status-badge")).to_be_visible()
+    expect(page.locator("#btn-test-n8n-notion")).to_be_visible()
+    page.click("#btn-test-n8n-notion")
+    expect(page.locator("#adm-n8n-test-result")).to_be_visible(timeout=5000)
 
     # Verify 3-way switching ([실시간 헬스체크] -> [오늘의 AI 리포트] -> [관제 현황] -> [실시간 헬스체크])
     page.click("#btn-subview-report")

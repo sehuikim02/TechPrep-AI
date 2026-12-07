@@ -2308,10 +2308,10 @@ class N8nNotionArchiveRequest(BaseModel):
 async def archive_chat_answer_via_n8n_notion(
     req: N8nNotionArchiveRequest,
     request: Request,
-    current_user: dict = Depends(get_current_user_required),
+    admin: dict = Depends(require_admin_user),
 ):
     """
-    [n8n Webhook -> Notion 아카이브 연동]
+    [admin 전용 n8n Webhook -> Notion 아카이브 연동]
     AI 멘토 챗봇 답변(모범답안/코칭)을 N8N_WEBHOOK_URL로 전송합니다.
     N8N_WEBHOOK_URL 미설정 또는 n8n 서버 일시 장애 시에도 500 에러 없이 안내 JSON을 반환합니다.
     """
@@ -2321,7 +2321,8 @@ async def archive_chat_answer_via_n8n_notion(
     if not clean_answer:
         raise HTTPException(status_code=400, detail="저장할 AI 멘토 답변 내용이 비어 있습니다.")
 
-    username = current_user.get("username", "unknown")
+    username = admin.get("username", "admin")
+    actor_role = admin.get("role", "admin")
     client_ip = get_client_ip(request)
 
     result = await asyncio.to_thread(
@@ -2333,6 +2334,8 @@ async def archive_chat_answer_via_n8n_notion(
         question=req.question,
         answer=clean_answer,
         requested_by=username,
+        actor_role=actor_role,
+        is_test=False,
     )
 
     audit_status = "SUCCESS" if result.get("success") else (
@@ -2344,6 +2347,58 @@ async def archive_chat_answer_via_n8n_notion(
         action="N8N_NOTION_ARCHIVE",
         status=audit_status,
         details=f"status={result.get('status')}, title={(req.article_title or '')[:60]}",
+    )
+    return result
+
+
+@app.get("/api/admin/integrations/n8n/status")
+async def admin_get_n8n_integration_status(
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] N8N_WEBHOOK_URL 설정 여부 및 마스킹된 대상 호스트 정보를 반환합니다."""
+    from backend.n8n_integration import get_n8n_integration_status
+
+    return get_n8n_integration_status()
+
+
+@app.post("/api/admin/integrations/n8n/test")
+async def admin_test_n8n_integration(
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 샘플 면접 질문·답변 페이로드로 n8n Webhook 테스트 전송을 수행합니다."""
+    from backend.n8n_integration import dispatch_to_n8n_notion_webhook
+
+    username = admin.get("username", "admin")
+    actor_role = admin.get("role", "admin")
+    client_ip = get_client_ip(request)
+
+    result = await asyncio.to_thread(
+        dispatch_to_n8n_notion_webhook,
+        article_title="[연동 테스트] TechPrep-AI n8n → Notion 아카이브 점검",
+        category="인프라/DevOps",
+        role="DevOps / SRE 엔지니어",
+        keywords=["TechPrep-AI", "n8n Webhook", "Notion Archive"],
+        question="프로덕션 환경에서 Webhook 기반 비동기 연동 장애 시 안전한 폴백 설계 방법은?",
+        answer=(
+            "① 핵심 결론: 타임아웃 제한과 구조화된 상태 응답으로 호출자 장애 전파를 차단합니다.\n"
+            "② 실무 설계: 재시도/DLQ 또는 명시적 설정 안내 응답을 통해 500 크래시를 방지합니다.\n"
+            "③ 면접 요약: 외부 연동 장애가 코어 서비스 가용성을 훼손하지 않도록 격리 설계하겠습니다."
+        ),
+        requested_by=username,
+        actor_role=actor_role,
+        is_test=True,
+    )
+
+    audit_status = "SUCCESS" if result.get("success") else (
+        "SKIPPED" if result.get("status") == "not_configured" else "FAILED"
+    )
+    record_usage_log(
+        username=username,
+        ip=client_ip,
+        action="N8N_NOTION_TEST",
+        status=audit_status,
+        details=f"status={result.get('status')}, http={result.get('http_status', '-')}",
     )
     return result
 

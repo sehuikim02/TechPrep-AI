@@ -133,7 +133,8 @@ devops-copilot/
 | `GET` | `/api/admin/automation/login-alert-rules` | 로그인 실패 급증 패턴 분석 및 보안 알림 규칙 초안 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `GET` | `/api/admin/automation/expiring-bookmark-topics` | 30일 경과·만료 임박 기사 중 북마크 인기 주제 추출 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `POST` | `/api/admin/diagnostics/smoke-check` | **배포 화면 실시간 헬스체크** (`playwright_browser` ➔ `http_fallback` 자동 전환) | Admin Only |
-| `POST` | `/api/integrations/n8n/notion` | AI 멘토 답변을 **n8n Webhook → Notion**으로 아카이브 (미설정 시 안전 안내 반환) | Bearer Token |
+| `POST` | `/api/integrations/n8n/notion` | AI 멘토 답변을 **n8n Webhook → Notion**으로 아카이브 (미설정 시 안전 안내 반환) | Admin Only |
+| `GET/POST` | `/api/admin/integrations/n8n/status`, `/api/admin/integrations/n8n/test` | n8n `N8N_WEBHOOK_URL` 설정 상태 조회 및 샘플 페이로드 연동 테스트 전송 | Admin Only |
 | `GET/POST` | `/api/admin/stats`, `/api/admin/users/*`, `/api/admin/logs/*` | 관제탑 지표, 회원 권한 제어(`admin` 최상단 고정)·일괄 승인, 로그인/사용 감사 로그 | Admin Only |
 | `GET` | `/api/status` | 시스템 상태 및 시뮬레이션 지표 조회 | Public |
 
