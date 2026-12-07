@@ -2720,10 +2720,6 @@ ${r.content}
             grid.innerHTML = pageItems.map(item => {
                 const style = STYLES[item.category] || STYLES['IT 트렌드'];
                 const isBookmarked = userBookmarkedIds.has(item.article_id);
-                
-                const keywords = (item.keywords || []).map(kw => `
-                    <button onclick="filterByKeyword('${kw}')" class="text-[11px] bg-slate-100 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-300 text-slate-600 font-medium px-2.5 py-0.5 rounded-lg border border-slate-200 transition">#${kw}</button>
-                `).join('');
 
                 const bookmarkBtnHtml = `
                     <button 
@@ -2810,9 +2806,6 @@ ${r.content}
                                     </button>
                                 </div>
                             </div>
-
-                            <!-- Regular Tags -->
-                            ${keywords ? `<div class="flex flex-wrap gap-1.5 pt-1">${keywords}</div>` : ''}
                         </div>
 
                         <!-- Footer: Date & Link -->
