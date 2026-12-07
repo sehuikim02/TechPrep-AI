@@ -92,8 +92,8 @@ def run_pipeline(output_paths: List[str] = None):
         except Exception as e:
             logging.warning(f"Failed to read existing archive for append: {e}")
 
-    # 6. LLM(Gemini) 기반 기사별 고유한 실무 핵심 인사이트 생성 (배치 처리)
-    logging.info(f"✨ Enhancing {len(processed_articles)} articles with unique LLM insights...")
+    # 6. LLM 0회 호출 기반 기사별 맞춤형 TechPrep 면접·실무 체크포인트 일괄 적용
+    logging.info(f"🎯 Generating zero-LLM article-specific TechPrep checkpoints for {len(processed_articles)} articles...")
     insight_engine.enrich_insights_with_llm(processed_articles)
 
     # 7. 최종 메타데이터 및 출력 생성

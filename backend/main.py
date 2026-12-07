@@ -1579,6 +1579,20 @@ def load_cached_articles() -> List[Dict]:
         unique_str = f"{item.get('title', '')}-{item.get('link', '')}-{idx}"
         item["article_id"] = "art-" + hashlib.md5(unique_str.encode("utf-8")).hexdigest()[:10]
         item["original_index"] = idx
+        if not item.get("interview_question") or not item.get("answer_keywords"):
+            try:
+                from collector.checkpoint_generator import generate_article_checkpoint
+                cp = generate_article_checkpoint(
+                    title=item.get("title", ""),
+                    summary=item.get("summary") or item.get("raw_snippet") or "",
+                    category=item.get("category", "IT 트렌드"),
+                    existing_keywords=item.get("keywords") if isinstance(item.get("keywords"), list) else [],
+                )
+                item["interview_question"] = cp["interview_question"]
+                item["answer_keywords"] = cp["answer_keywords"]
+                item["interview_insight"] = cp["interview_insight"]
+            except Exception:
+                pass
 
     return articles
 
@@ -2057,7 +2071,7 @@ async def chat_with_mentor(
         if ui_action:
             reply_text = (
                 f"요청하신 기사 **'{ui_action.get('title')}'**을(를) 대시보드에서 찾아 이동 및 강조 표시했습니다. 📍\n"
-                f"기사 전문 및 실무 핵심 인사이트(Key Insight)를 대시보드 카드에서 바로 확인하실 수 있습니다."
+                f"기사 전문 및 🎯 TechPrep 면접·실무 체크포인트를 대시보드 카드에서 바로 확인하실 수 있습니다."
             )
             model_name = "TechPrep Agentic Navigation Engine"
         else:

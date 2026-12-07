@@ -2677,8 +2677,8 @@ ${r.content}
                     return false;
                 }
                 if (!searchQuery) return true;
-                const keywordsStr = (item.keywords || []).join(' ');
-                const targetText = `${item.title} ${item.summary} ${item.source} ${item.category} ${item.interview_insight || ''} ${item.target_role || ''} ${keywordsStr}`.toLowerCase();
+                const keywordsStr = [...(item.keywords || []), ...(item.answer_keywords || [])].join(' ');
+                const targetText = `${item.title} ${item.summary} ${item.source} ${item.category} ${item.interview_question || item.interview_insight || ''} ${item.target_role || ''} ${keywordsStr}`.toLowerCase();
                 return targetText.includes(searchQuery);
             });
 
@@ -2739,6 +2739,18 @@ ${r.content}
                 `;
 
                 const articleDomId = item.article_id ? `article-card-${item.article_id}` : `article-card-idx-${item.original_index ?? ''}`;
+                const checkpointQuestion = (item.interview_question || item.interview_insight || `'${item.title || '해당 기술'}' 도입 시 실무 아키텍처와 장애 격리 측면의 핵심 고려사항은?`).trim();
+                const answerKeywords = Array.isArray(item.answer_keywords) && item.answer_keywords.length > 0
+                    ? item.answer_keywords.slice(0, 3)
+                    : (Array.isArray(item.keywords) && item.keywords.length > 0 ? item.keywords.slice(0, 3) : [item.category || 'IT 트렌드', '아키텍처 트레이드오프']);
+                const answerKeywordsHtml = answerKeywords.map(kw =>
+                    `<span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-white/90 border border-indigo-200/80 text-indigo-700 text-[11px] font-bold shadow-2xs">#${escapeHtml(kw)}</span>`
+                ).join('');
+                const mentorPayload = encodeURIComponent(JSON.stringify({
+                    title: item.title || '',
+                    question: checkpointQuestion,
+                    keywords: answerKeywords
+                }));
                 return `
                     <article id="${articleDomId}" data-article-id="${item.article_id || ''}" data-article-title="${(item.title || '').replace(/"/g, '&quot;')}" class="article-card-item flex flex-col justify-between bg-white border border-slate-200/90 rounded-3xl p-6 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 transition duration-200 ${style.border} shadow-sm">
                         <div class="space-y-4">
@@ -2773,15 +2785,30 @@ ${r.content}
                                 ${item.summary || item.raw_snippet}
                             </p>
 
-                            <!-- Key Insight Box (Clean & Bright Accent) -->
-                            <div class="rounded-2xl border p-4 space-y-1.5 ${style.accentBg}">
-                                <div class="flex items-center gap-1.5 text-xs font-bold ${style.accentTitle}">
-                                    <i class="fa-solid fa-lightbulb text-[12px]"></i>
-                                    <span>실무 핵심 인사이트 (Key Insight)</span>
+                            <!-- 🎯 TechPrep 면접·실무 체크포인트 (Zero-LLM Article-Specific Checkpoint) -->
+                            <div class="techprep-checkpoint-box rounded-2xl border p-4 space-y-2.5 ${style.accentBg}">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-extrabold ${style.accentTitle} flex items-center gap-1.5">
+                                        <span>🎯 TechPrep 면접·실무 체크포인트</span>
+                                    </span>
                                 </div>
-                                <p class="text-xs leading-relaxed font-normal text-slate-800 pl-5">
-                                    ${item.interview_insight || '기술적 장단점과 함께 실제 서비스 운영 관점의 장애 격리 및 모니터링 방안을 파악하는 것이 중요합니다.'}
+                                <p class="checkpoint-question text-xs leading-relaxed font-semibold text-slate-800">
+                                    <span class="font-black text-indigo-600 mr-1">Q.</span>${escapeHtml(checkpointQuestion)}
                                 </p>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${answerKeywordsHtml}
+                                </div>
+                                <div class="pt-1 flex justify-end">
+                                    <button
+                                        type="button"
+                                        data-mentor-payload="${mentorPayload}"
+                                        onclick="askAiMentorFromCheckpoint(this)"
+                                        class="btn-ask-ai-mentor inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] shadow-2xs transition active:scale-95"
+                                    >
+                                        <i class="fa-solid fa-robot text-[10px] text-amber-300"></i>
+                                        <span>AI 멘토에게 모범답안 묻기 →</span>
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- Regular Tags -->
@@ -3369,6 +3396,35 @@ ${r.content}
             return { left: clampedLeft, top: clampedTop };
         }
 
+        function askAiMentorFromCheckpoint(btnElem) {
+            if (!btnElem) return;
+            try {
+                const raw = btnElem.getAttribute('data-mentor-payload');
+                if (!raw) return;
+                const payload = JSON.parse(decodeURIComponent(raw));
+                const panel = document.getElementById('chat-panel');
+                if (panel && panel.classList.contains('hidden')) {
+                    toggleChat();
+                } else if (typeof chatPanelCollapsed !== 'undefined' && chatPanelCollapsed) {
+                    toggleChatCollapse();
+                }
+
+                const input = document.getElementById('chat-input');
+                if (input) {
+                    const kwList = Array.isArray(payload.keywords) && payload.keywords.length > 0
+                        ? ` (핵심 키워드: ${payload.keywords.join(', ')})`
+                        : '';
+                    input.value = `[${payload.title}] 기사와 관련해 다음 면접 질문에 대한 실무 모범답안을 알려주세요${kwList}: ${payload.question}`;
+                    input.focus();
+                    input.setSelectionRange(input.value.length, input.value.length);
+                    input.classList.add('ring-2', 'ring-indigo-400');
+                    setTimeout(() => input.classList.remove('ring-2', 'ring-indigo-400'), 1200);
+                }
+            } catch (err) {
+                console.error('Failed to launch AI mentor from checkpoint:', err);
+            }
+        }
+
         function toggleChat() {
             const panel = document.getElementById('chat-panel');
             const isHidden = panel.classList.contains('hidden');
@@ -3894,7 +3950,7 @@ ${r.content}
                     };
                     return {
                         reply: `요청하신 기사 <strong>'${resumedArt.title}'</strong>을(를) 대시보드에서 찾아 이동 및 강조 표시했습니다. 📍<br>` +
-                               `대시보드 카드에서 상세 내용과 실무 핵심 인사이트(Key Insight)를 확인하실 수 있습니다.`,
+                               `대시보드 카드에서 상세 내용과 🎯 TechPrep 면접·실무 체크포인트를 확인하실 수 있습니다.`,
                         model: "TechPrep AI Mentor (Agentic Navigation)",
                         references: [{ title: resumedArt.title, link: resumedArt.link, source: resumedArt.source, insight: resumedArt.interview_insight }],
                         rag_used: true,
@@ -3943,7 +3999,7 @@ ${r.content}
                     };
                     return {
                         reply: `요청하신 기사 <strong>'${targetArt.title}'</strong>을(를) 대시보드에서 찾아 이동 및 강조 표시했습니다. 📍<br>` +
-                               `대시보드 카드에서 상세 내용과 실무 핵심 인사이트(Key Insight)를 확인하실 수 있습니다.`,
+                               `대시보드 카드에서 상세 내용과 🎯 TechPrep 면접·실무 체크포인트를 확인하실 수 있습니다.`,
                         model: "TechPrep AI Mentor (Agentic Navigation)",
                         references: [{ title: targetArt.title, link: targetArt.link, source: targetArt.source, insight: targetArt.interview_insight }],
                         rag_used: true,
