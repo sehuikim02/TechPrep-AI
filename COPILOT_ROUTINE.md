@@ -32,6 +32,7 @@
    - 👑 **관리자 관제탑**: 회원 관리 테이블 내 `admin` 계정 최상단 고정, 일반 회원 상태 제어(approved/pending/blocked) 및 일괄 승인.
    - ⏱️ **세션 만료 및 자동 로그아웃 (30분 기준)**: JWT 액세스 토큰 유효 시간 기본값 `TOKEN_EXPIRE_MINUTES=30`(환경변수로 테스트/시연 시 조정 가능). 만료 토큰 호출 시 백엔드(`get_current_user_required`, `/api/auth/me`, `/api/chat`)는 `401 Unauthorized` + `X-Auth-Expired: true`를 반환하고, 프론트엔드([frontend/index.html](./frontend/index.html))는 타이머 만료·탭 복귀·전역 `fetch` 401 감지를 통해 로컬 스토리지 초기화, 자동 로그아웃, 로그인 화면 전환 및 안내 토스트를 표시합니다(비로그인 조회 흐름 비간섭).
    - 📑 **오늘의 AI 리포트**: 관제탑 상단 헤더 서브 뷰 전환(`[관제 현황]` ↔ `[오늘의 AI 리포트]`), 날짜별 감사 로그 종합 집계, AI 마크다운 리포트 생성 및 날짜별 UPSERT 영구 저장/재조회, XSS 안전 이스케이프 기반 마크다운 렌더러(중첩 `*`/`-` 불릿, `---` 구분선, 정렬 지원 마크다운 표 `| ... |` 및 셀 내 `<br>` 줄바꿈).
+   - 🩺 **배포 화면 실시간 헬스체크 (스모크 진단)**: 관리자 전용 API `POST /api/admin/diagnostics/smoke-check` (`Depends(require_admin_user)`, [backend/smoke_diagnostics.py](./backend/smoke_diagnostics.py)) 및 관제탑 UI 카드(`#btn-run-smoke-check`, `#adm-smoke-target-url`). 1순위 Playwright 헤드리스 브라우저 진단(메인 피드·챗봇 위젯·관제탑/AI 리포트 뷰·콘솔/런타임 에러·base64 스크린샷)을 수행하며, Render 등 Chromium 실행 불가 환경에서는 500 에러 없이 자동으로 `http_fallback` 구조 헬스체크로 전환하고 진단 모드(`playwright_browser` vs `http_fallback`)를 명확히 표시합니다.
    - 🚨 **프론트엔드 에러 수집 텔레메트리**: 브라우저 JS 런타임 에러(`window.onerror`, unhandled rejection) 발생 시 `/api/audit/client-error`로 자동 전송되어 `usage_logs`에 누적되는 파이프라인 유지.
 3. **프론트엔드 정적 파일 동기화 규칙**:
    - `frontend/index.html`을 수정한 경우, 배포 루트의 `index.html`에도 동일하게 반영(`cp frontend/index.html index.html`)합니다.

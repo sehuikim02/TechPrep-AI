@@ -2216,6 +2216,146 @@ ${r.content}
             }
         }
 
+        // ==================== Live Screen Healthcheck (Smoke Diagnostics) ====================
+        function setSmokeTargetPreset(mode) {
+            const input = document.getElementById('adm-smoke-target-url');
+            if (!input) return;
+            if (mode === 'render') {
+                input.value = 'https://techprep-ai-vspr.onrender.com/';
+            } else if (mode === 'current') {
+                input.value = `${window.location.origin}/`;
+            }
+        }
+
+        async function triggerLiveSmokeCheck() {
+            const input = document.getElementById('adm-smoke-target-url');
+            const btn = document.getElementById('btn-run-smoke-check');
+            const container = document.getElementById('adm-smoke-result-container');
+            const body = document.getElementById('adm-smoke-result-body');
+
+            const targetUrl = (input && input.value.trim()) ? input.value.trim() : 'https://techprep-ai-vspr.onrender.com/';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>진단 실행 중...</span>';
+            }
+            if (container) container.classList.remove('hidden');
+            if (body) {
+                body.innerHTML = `
+                    <div class="py-6 flex flex-col items-center justify-center gap-2 text-slate-500 text-xs">
+                        <i class="fa-solid fa-stethoscope fa-beat text-2xl text-indigo-500"></i>
+                        <span class="font-bold text-slate-700">대상 화면(${escapeHtml(targetUrl)}) 실시간 헬스체크를 수행 중입니다...</span>
+                        <span class="text-[11px] text-slate-400">Playwright 헤드리스 브라우저 진단(불가 시 HTTP 구조 Fallback 자동 전환)</span>
+                    </div>
+                `;
+            }
+
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}/api/admin/diagnostics/smoke-check`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({ target_url: targetUrl })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    if (body) {
+                        body.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">⚠️ 진단 실패: ${escapeHtml(data.detail || '요청 오류')}</div>`;
+                    }
+                    return;
+                }
+                renderSmokeCheckResult(data);
+            } catch (err) {
+                console.error('Smoke check error:', err);
+                if (body) {
+                    body.innerHTML = `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">⚠️ 실시간 헬스체크 요청 중 네트워크 오류가 발생했습니다.</div>`;
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-heart-pulse text-xs"></i> <span>실시간 헬스체크 실행</span>';
+                }
+            }
+        }
+
+        function renderSmokeCheckResult(data) {
+            const body = document.getElementById('adm-smoke-result-body');
+            if (!body) return;
+
+            const statusBadge = (st) => {
+                if (st === 'PASS') return '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-[10px]">PASS</span>';
+                if (st === 'WARN') return '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-[10px]">WARN</span>';
+                return '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[10px]">FAIL</span>';
+            };
+
+            const modeBadge = data.mode === 'playwright_browser'
+                ? '<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[10px]"><i class="fa-solid fa-globe mr-1"></i>playwright_browser</span>'
+                : '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px]"><i class="fa-solid fa-shield-halved mr-1"></i>http_fallback</span>';
+
+            const fallbackNotice = data.fallback_reason
+                ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] flex items-start gap-2"><i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i><span>${escapeHtml(data.fallback_reason)}</span></div>`
+                : '';
+
+            const checksHtml = (data.checks || []).map(chk => `
+                <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${statusBadge(chk.status)}
+                            <span class="font-bold text-slate-800 text-xs">${escapeHtml(chk.name)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 break-words">${escapeHtml(chk.detail || '')}</p>
+                    </div>
+                    <span class="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">${Number(chk.duration_ms || 0).toLocaleString()} ms</span>
+                </div>
+            `).join('');
+
+            const allErrors = [
+                ...(data.console_errors || []).map(e => `[console.error] ${e}`),
+                ...(data.page_errors || []).map(e => `[pageerror] ${e}`)
+            ];
+            const errorBoxHtml = allErrors.length === 0
+                ? `<div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-800 text-[11px] font-semibold flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i>콘솔 에러 및 런타임 에러 0건</div>`
+                : `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-[11px] space-y-1">
+                        <div class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-bug"></i>감지된 콘솔/런타임 에러 (${allErrors.length}건)</div>
+                        <ul class="list-disc ml-4 font-mono text-[10px] space-y-0.5 max-h-28 overflow-y-auto">
+                            ${allErrors.map(e => `<li class="break-all">${escapeHtml(e)}</li>`).join('')}
+                        </ul>
+                   </div>`;
+
+            const screenshotHtml = data.screenshot_base64
+                ? `<div class="space-y-1.5">
+                        <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-regular fa-image text-indigo-500"></i>캡처된 배포 화면 스크린샷 미리보기
+                        </div>
+                        <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-900/5 shadow-2xs">
+                            <img id="adm-smoke-screenshot-img" src="data:${escapeHtml(data.screenshot_mime || 'image/png')};base64,${data.screenshot_base64}" alt="Smoke check screenshot" class="w-full max-h-72 object-contain bg-white" />
+                        </div>
+                   </div>`
+                : '';
+
+            const sum = data.summary || {};
+            body.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                        <div class="flex items-center flex-wrap gap-2">
+                            ${statusBadge(data.status)}
+                            ${modeBadge}
+                            <span class="font-mono text-[11px] text-slate-600 break-all">${escapeHtml(data.target_url || '')}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-500 font-semibold">
+                            <span>PASS <strong class="text-emerald-700">${sum.passed || 0}</strong> / WARN <strong class="text-amber-600">${sum.warned || 0}</strong> / FAIL <strong class="text-rose-600">${sum.failed || 0}</strong></span>
+                            <span class="font-mono text-indigo-700 font-bold">총 ${Number(data.total_duration_ms || 0).toLocaleString()} ms</span>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(data.checked_at || '')}</span>
+                        </div>
+                    </div>
+                    ${fallbackNotice}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        ${checksHtml}
+                    </div>
+                    ${errorBoxHtml}
+                    ${screenshotHtml}
+                </div>
+            `;
+        }
+
         async function loadAllAdminData() {
             const refreshIcon = document.getElementById('admin-refresh-icon');
             if (refreshIcon) refreshIcon.classList.add('fa-spin');
@@ -4363,6 +4503,52 @@ ${r.content}
                         <div id="adm-cleanup-candidates-list" class="bg-slate-50/70 p-2.5 rounded-xl border border-slate-200 text-xs">
                             <!-- Populated dynamically via loadArticleCleanupPreview() -->
                         </div>
+                    </div>
+                </div>
+
+                <!-- 2-2. Live Deployment Screen Healthcheck (Smoke Diagnostics) Card -->
+                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-300/40 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-heart-pulse text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-xs text-slate-800 flex items-center gap-1.5">
+                                    <span>배포 화면 실시간 헬스체크 (스모크 진단)</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">Live Smoke</span>
+                                </h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">메인 피드, 챗봇 위젯, 관제탑/AI 리포트 렌더링 및 콘솔 에러·스크린샷을 실시간 점검합니다 (Playwright 불가 시 HTTP Fallback 자동 전환).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+                                <input
+                                    type="url"
+                                    id="adm-smoke-target-url"
+                                    value="https://techprep-ai-vspr.onrender.com/"
+                                    placeholder="https://techprep-ai-vspr.onrender.com/"
+                                    class="bg-white text-slate-800 text-[11px] font-mono px-2.5 py-1 rounded-lg border border-slate-200 w-56 sm:w-64 focus:outline-hidden focus:ring-2 focus:ring-indigo-300"
+                                />
+                                <button type="button" onclick="setSmokeTargetPreset('render')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="Render 배포 URL 선택">Render</button>
+                                <button type="button" onclick="setSmokeTargetPreset('current')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="현재 접속 중인 서버 URL 선택">현재 서버</button>
+                            </div>
+                            <button
+                                id="btn-run-smoke-check"
+                                type="button"
+                                onclick="triggerLiveSmokeCheck()"
+                                class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50"
+                            >
+                                <i class="fa-solid fa-heart-pulse text-xs"></i>
+                                <span>실시간 헬스체크 실행</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Smoke Diagnostics Result Area -->
+                    <div id="adm-smoke-result-container" class="hidden pt-3 border-t border-slate-100">
+                        <div id="adm-smoke-result-body"></div>
                     </div>
                 </div>
 

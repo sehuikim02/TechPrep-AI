@@ -1036,6 +1036,56 @@ async def admin_get_expiring_bookmark_topics(
         )
     return result
 
+class SmokeCheckRequest(BaseModel):
+    target_url: Optional[str] = None
+    force_http_fallback: Optional[bool] = False
+
+@app.post("/api/admin/diagnostics/smoke-check")
+async def admin_run_live_smoke_check(
+    req: Optional[SmokeCheckRequest] = None,
+    admin: dict = Depends(require_admin_user),
+    request: Request = None,
+    authorization: Optional[str] = Header(None),
+):
+    """
+    [관리자 실시간 화면 헬스체크(스모크 진단)]
+    1순위: Playwright 헤드리스 브라우저(피드·챗봇·관제탑/AI 리포트·콘솔 에러·스크린샷)
+    2순위: Render 등 Playwright 실행 불가 시 urllib HTTP·HTML 구조 헬스체크 자동 Fallback
+    """
+    from backend.smoke_diagnostics import DEFAULT_SMOKE_TARGET_URL, normalize_target_url, run_live_smoke_check
+
+    raw_url = (req.target_url.strip() if req and req.target_url else "")
+    if not raw_url:
+        if request and request.base_url:
+            raw_url = str(request.base_url)
+        else:
+            raw_url = DEFAULT_SMOKE_TARGET_URL
+
+    try:
+        normalized_url = normalize_target_url(raw_url)
+    except ValueError as val_err:
+        raise HTTPException(status_code=400, detail=str(val_err))
+
+    bearer_token = _extract_bearer_token(authorization)
+    force_fb = bool(req and req.force_http_fallback)
+
+    result = await asyncio.to_thread(
+        run_live_smoke_check,
+        normalized_url,
+        bearer_token,
+        force_fb,
+    )
+
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="ADMIN_SMOKE_CHECK",
+        status="SUCCESS" if result.get("status") != "FAIL" else "FAILED",
+        details=f"url={normalized_url}, mode={result.get('mode')}, status={result.get('status')}, ms={result.get('total_duration_ms')}",
+    )
+    return result
+
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
     req: Optional[ArticleCleanupRequest] = None,
