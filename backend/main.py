@@ -1039,6 +1039,8 @@ async def admin_get_expiring_bookmark_topics(
 class SmokeCheckRequest(BaseModel):
     target_url: Optional[str] = None
     force_http_fallback: Optional[bool] = False
+    headless: Optional[bool] = True
+    slow_mo_ms: Optional[int] = 0
 
 @app.post("/api/admin/diagnostics/smoke-check")
 async def admin_run_live_smoke_check(
@@ -1049,7 +1051,7 @@ async def admin_run_live_smoke_check(
 ):
     """
     [관리자 실시간 화면 헬스체크(스모크 진단)]
-    1순위: Playwright 헤드리스 브라우저(피드·챗봇·관제탑/AI 리포트·콘솔 에러·스크린샷)
+    1순위: Playwright 브라우저(피드·챗봇·관제탑/AI 리포트·콘솔 에러·스크린샷, headless/slow_mo_ms 지원)
     2순위: Render 등 Playwright 실행 불가 시 urllib HTTP·HTML 구조 헬스체크 자동 Fallback
     """
     from backend.smoke_diagnostics import DEFAULT_SMOKE_TARGET_URL, normalize_target_url, run_live_smoke_check
@@ -1068,12 +1070,16 @@ async def admin_run_live_smoke_check(
 
     bearer_token = _extract_bearer_token(authorization)
     force_fb = bool(req and req.force_http_fallback)
+    headless_opt = True if (req is None or req.headless is None) else bool(req.headless)
+    slow_mo_opt = 0 if (req is None or req.slow_mo_ms is None) else max(0, min(int(req.slow_mo_ms), 3000))
 
     result = await asyncio.to_thread(
         run_live_smoke_check,
         normalized_url,
         bearer_token,
         force_fb,
+        headless_opt,
+        slow_mo_opt,
     )
 
     client_ip = get_client_ip(request) if request else "unknown"

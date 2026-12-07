@@ -184,9 +184,13 @@ def run_playwright_smoke_check(
     target_url: str,
     auth_token: Optional[str] = None,
     timeout_ms: int = 12000,
+    headless: bool = True,
+    slow_mo_ms: int = 0,
 ) -> Dict[str, Any]:
     """
-    헤드리스 Chromium(Playwright)으로 실제 렌더링, 챗봇, 관제탑/AI 리포트, 콘솔 에러 및 스크린샷을 점검합니다.
+    Chromium(Playwright)으로 실제 렌더링, 챗봇, 관제탑/AI 리포트, 콘솔 에러 및 스크린샷을 점검합니다.
+    headless=False 및 slow_mo_ms(0~3000ms) 옵션을 지원하며, 디스플레이 없는 서버에서 headed 실행 실패 시
+    자동으로 headless=True로 안전 재시도합니다.
     Playwright 기동 자체가 실패하면 예외를 상위로 던져 http_fallback으로 안전 전환합니다.
     """
     _ensure_conda_ld_library_path()
@@ -199,11 +203,32 @@ def run_playwright_smoke_check(
     page_errors: List[str] = []
     screenshot_b64: Optional[str] = None
 
+    clamped_slow_mo = max(0, min(int(slow_mo_ms or 0), 3000))
+    actual_headless = bool(headless)
+    launch_note: Optional[str] = None
+    launch_args = ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"]
+
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
-        )
+        try:
+            browser = p.chromium.launch(
+                headless=actual_headless,
+                slow_mo=clamped_slow_mo,
+                args=launch_args,
+            )
+        except Exception as launch_err:
+            if not actual_headless:
+                # 디스플레이 서버(X11/Wayland)가 없는 환경에서 headed 실패 시 headless=True로 안전 전환
+                actual_headless = True
+                launch_note = (
+                    f"로컬 디스플레이 미감지로 headless=True로 자동 전환 실행됨 ({launch_err.__class__.__name__})."
+                )
+                browser = p.chromium.launch(
+                    headless=True,
+                    slow_mo=clamped_slow_mo,
+                    args=launch_args,
+                )
+            else:
+                raise
         try:
             context = browser.new_context(viewport={"width": 1280, "height": 800})
             page = context.new_page()
@@ -381,7 +406,11 @@ def run_playwright_smoke_check(
     return {
         "status": overall_status,
         "mode": "playwright_browser",
-        "fallback_reason": None,
+        "fallback_reason": launch_note,
+        "launch_options": {
+            "headless": actual_headless,
+            "slow_mo_ms": clamped_slow_mo,
+        },
         "target_url": target_url,
         "checked_at": checked_at,
         "total_duration_ms": total_ms,
@@ -398,23 +427,35 @@ def run_live_smoke_check(
     target_url: Optional[str] = None,
     auth_token: Optional[str] = None,
     force_http_fallback: bool = False,
+    headless: bool = True,
+    slow_mo_ms: int = 0,
 ) -> Dict[str, Any]:
     """
     실시간 배포 화면 스모크 진단을 실행합니다.
-    1순위: Playwright 헤드리스 브라우저
+    1순위: Playwright 브라우저 (headless / slow_mo_ms 지원)
     2순위: Playwright 미설치·Chromium 실행 불가 시 HTTP 구조 헬스체크 자동 전환
     """
     normalized_url = normalize_target_url(target_url)
+    clamped_slow_mo = max(0, min(int(slow_mo_ms or 0), 3000))
 
     if force_http_fallback:
-        return run_http_fallback_smoke_check(
+        res = run_http_fallback_smoke_check(
             normalized_url,
             fallback_reason="요청 옵션에 의해 HTTP Fallback 구조 헬스체크 모드로 실행되었습니다.",
         )
+        res["launch_options"] = {"headless": bool(headless), "slow_mo_ms": clamped_slow_mo}
+        return res
 
     try:
-        return run_playwright_smoke_check(normalized_url, auth_token=auth_token)
+        return run_playwright_smoke_check(
+            normalized_url,
+            auth_token=auth_token,
+            headless=bool(headless),
+            slow_mo_ms=clamped_slow_mo,
+        )
     except Exception as pw_err:
         reason = f"Playwright 브라우저 실행 불가 ({pw_err.__class__.__name__}: {str(pw_err)[:160]}). HTTP 구조 헬스체크로 안전 전환했습니다."
         print(f"⚠️ [Smoke Diagnostics] {reason}")
-        return run_http_fallback_smoke_check(normalized_url, fallback_reason=reason)
+        res = run_http_fallback_smoke_check(normalized_url, fallback_reason=reason)
+        res["launch_options"] = {"headless": bool(headless), "slow_mo_ms": clamped_slow_mo}
+        return res

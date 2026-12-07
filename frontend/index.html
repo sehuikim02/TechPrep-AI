@@ -82,6 +82,25 @@
             background-color: rgba(255, 255, 255, 0.25) !important;
             color: #ffffff !important;
         }
+        /* Live Interactive Inspection Tour Visual Pointer & Spotlight */
+        @keyframes liveTourSpotlightPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.75), 0 0 22px rgba(99, 102, 241, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.3), 0 0 32px rgba(99, 102, 241, 0.55);
+            }
+        }
+        #live-tour-spotlight {
+            transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1), left 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+            animation: liveTourSpotlightPulse 1.2s ease-in-out infinite;
+        }
+        #live-tour-pointer {
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+        }
+        .live-tour-click-pulse {
+            transform: scale(0.86) !important;
+        }
     </style>
 </head>
 <body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
@@ -1254,7 +1273,7 @@
         }
 
         // ==================== Admin Dashboard Sub-views & AI Report Logic ====================
-        let currentAdminSubView = 'dashboard'; // 'dashboard' or 'report'
+        let currentAdminSubView = 'dashboard'; // 'dashboard' | 'report' | 'healthcheck'
         let currentReportDate = '';
         let savedReportDatesList = [];
         let currentLoadedReport = null; // 현재 화면에 로드된 AI 리포트 객체 캐시
@@ -1263,18 +1282,28 @@
             currentAdminSubView = view;
             const viewDashboard = document.getElementById('adm-view-dashboard');
             const viewReport = document.getElementById('adm-view-report');
+            const viewHealthcheck = document.getElementById('adm-view-healthcheck');
             const btnDash = document.getElementById('btn-subview-dashboard');
             const btnReport = document.getElementById('btn-subview-report');
+            const btnHealth = document.getElementById('btn-subview-healthcheck');
             const headerIcon = document.getElementById('adm-header-icon');
             const headerTitle = document.getElementById('adm-header-title');
             const headerDesc = document.getElementById('adm-header-desc');
 
-            if (view === 'report') {
-                if (viewDashboard) viewDashboard.classList.add('hidden');
-                if (viewReport) viewReport.classList.remove('hidden');
+            const activeBtnClass = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-xs';
+            const inactiveBtnClass = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-white/80 hover:text-white';
 
-                if (btnDash) btnDash.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-white/80 hover:text-white';
-                if (btnReport) btnReport.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-xs';
+            if (viewDashboard) viewDashboard.classList.add('hidden');
+            if (viewReport) viewReport.classList.add('hidden');
+            if (viewHealthcheck) viewHealthcheck.classList.add('hidden');
+
+            if (btnDash) btnDash.className = inactiveBtnClass;
+            if (btnReport) btnReport.className = inactiveBtnClass;
+            if (btnHealth) btnHealth.className = inactiveBtnClass;
+
+            if (view === 'report') {
+                if (viewReport) viewReport.classList.remove('hidden');
+                if (btnReport) btnReport.className = activeBtnClass;
 
                 if (headerIcon) headerIcon.className = 'fa-solid fa-wand-magic-sparkles text-lg';
                 if (headerTitle) headerTitle.textContent = 'TechPrep-AI 보안 및 운영 AI 종합 리포트';
@@ -1282,12 +1311,16 @@
 
                 // 오늘 날짜 기본 세팅 및 리포트 조회
                 initDailyReportView();
+            } else if (view === 'healthcheck') {
+                if (viewHealthcheck) viewHealthcheck.classList.remove('hidden');
+                if (btnHealth) btnHealth.className = activeBtnClass;
+
+                if (headerIcon) headerIcon.className = 'fa-solid fa-heart-pulse text-lg text-emerald-300';
+                if (headerTitle) headerTitle.textContent = 'TechPrep-AI 배포 화면 실시간 헬스체크';
+                if (headerDesc) headerDesc.textContent = '웹 화면 라이브 인터랙티브 점검 투어 및 Playwright·HTTP 스모크 진단 콘솔';
             } else {
                 if (viewDashboard) viewDashboard.classList.remove('hidden');
-                if (viewReport) viewReport.classList.add('hidden');
-
-                if (btnDash) btnDash.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 bg-white text-indigo-950 shadow-xs';
-                if (btnReport) btnReport.className = 'px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-white/80 hover:text-white';
+                if (btnDash) btnDash.className = activeBtnClass;
 
                 if (headerIcon) headerIcon.className = 'fa-solid fa-gauge-high text-lg';
                 if (headerTitle) headerTitle.textContent = 'TechPrep-AI 보안 및 관리자 관제탑';
@@ -2229,11 +2262,16 @@ ${r.content}
 
         async function triggerLiveSmokeCheck() {
             const input = document.getElementById('adm-smoke-target-url');
+            const headlessCheckbox = document.getElementById('adm-smoke-headless');
+            const slowMoSelect = document.getElementById('adm-smoke-slow-mo');
             const btn = document.getElementById('btn-run-smoke-check');
             const container = document.getElementById('adm-smoke-result-container');
             const body = document.getElementById('adm-smoke-result-body');
 
             const targetUrl = (input && input.value.trim()) ? input.value.trim() : 'https://techprep-ai-vspr.onrender.com/';
+            const headlessOpt = headlessCheckbox ? Boolean(headlessCheckbox.checked) : true;
+            const slowMoMs = slowMoSelect ? Math.max(0, Math.min(parseInt(slowMoSelect.value, 10) || 0, 3000)) : 0;
+
             if (btn) {
                 btn.disabled = true;
                 btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>진단 실행 중...</span>';
@@ -2244,7 +2282,7 @@ ${r.content}
                     <div class="py-6 flex flex-col items-center justify-center gap-2 text-slate-500 text-xs">
                         <i class="fa-solid fa-stethoscope fa-beat text-2xl text-indigo-500"></i>
                         <span class="font-bold text-slate-700">대상 화면(${escapeHtml(targetUrl)}) 실시간 헬스체크를 수행 중입니다...</span>
-                        <span class="text-[11px] text-slate-400">Playwright 헤드리스 브라우저 진단(불가 시 HTTP 구조 Fallback 자동 전환)</span>
+                        <span class="text-[11px] text-slate-400">Playwright 브라우저 진단 (headless=${headlessOpt}, slow_mo=${slowMoMs}ms · 불가 시 HTTP Fallback 자동 전환)</span>
                     </div>
                 `;
             }
@@ -2253,7 +2291,11 @@ ${r.content}
                 const res = await fetch(`${BACKEND_BASE_URL}/api/admin/diagnostics/smoke-check`, {
                     method: 'POST',
                     headers: getAuthHeaders(),
-                    body: JSON.stringify({ target_url: targetUrl })
+                    body: JSON.stringify({
+                        target_url: targetUrl,
+                        headless: headlessOpt,
+                        slow_mo_ms: slowMoMs
+                    })
                 });
                 const data = await res.json();
                 if (!res.ok) {
@@ -2271,7 +2313,7 @@ ${r.content}
             } finally {
                 if (btn) {
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-heart-pulse text-xs"></i> <span>실시간 헬스체크 실행</span>';
+                    btn.innerHTML = '<i class="fa-solid fa-heart-pulse text-xs"></i> <span>서버 스모크 진단 실행</span>';
                 }
             }
         }
@@ -2289,6 +2331,11 @@ ${r.content}
             const modeBadge = data.mode === 'playwright_browser'
                 ? '<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold text-[10px]"><i class="fa-solid fa-globe mr-1"></i>playwright_browser</span>'
                 : '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 font-bold text-[10px]"><i class="fa-solid fa-shield-halved mr-1"></i>http_fallback</span>';
+
+            const launchOpts = data.launch_options || null;
+            const launchBadge = launchOpts
+                ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200 font-mono text-[10px]">headless:${launchOpts.headless ? 'on' : 'off'} · slowMo:${Number(launchOpts.slow_mo_ms || 0)}ms</span>`
+                : '';
 
             const fallbackNotice = data.fallback_reason
                 ? `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] flex items-start gap-2"><i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i><span>${escapeHtml(data.fallback_reason)}</span></div>`
@@ -2338,6 +2385,7 @@ ${r.content}
                         <div class="flex items-center flex-wrap gap-2">
                             ${statusBadge(data.status)}
                             ${modeBadge}
+                            ${launchBadge}
                             <span class="font-mono text-[11px] text-slate-600 break-all">${escapeHtml(data.target_url || '')}</span>
                         </div>
                         <div class="flex items-center gap-3 text-[11px] text-slate-500 font-semibold">
@@ -2354,6 +2402,514 @@ ${r.content}
                     ${screenshotHtml}
                 </div>
             `;
+        }
+
+        // ==================== Live Interactive Inspection Tour Engine (In-Browser Real DOM Tour) ====================
+        let isLiveTourRunning = false;
+        let liveTourAbortRequested = false;
+
+        function sleepTour(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function formatTourClock() {
+            const d = new Date();
+            return d.toTimeString().slice(0, 8);
+        }
+
+        function hideLiveTourVisuals() {
+            const spotlight = document.getElementById('live-tour-spotlight');
+            const pointer = document.getElementById('live-tour-pointer');
+            if (spotlight) {
+                spotlight.classList.add('hidden');
+                spotlight.style.opacity = '0';
+            }
+            if (pointer) {
+                pointer.classList.add('hidden');
+                pointer.style.opacity = '0';
+            }
+        }
+
+        function closeLiveTourHud() {
+            const hud = document.getElementById('live-tour-hud');
+            if (hud) hud.classList.add('hidden');
+            hideLiveTourVisuals();
+        }
+
+        function stopLiveInteractiveTour() {
+            if (!isLiveTourRunning) return;
+            liveTourAbortRequested = true;
+            appendLiveTourHudLog('WARN', '사용자 요청으로 라이브 점검 투어 중단을 준비 중입니다...');
+        }
+
+        function appendLiveTourHudLog(level, message, logsStore) {
+            const timeStr = formatTourClock();
+            const entry = { time: timeStr, level, message };
+            if (Array.isArray(logsStore)) {
+                logsStore.push(entry);
+            }
+            const logEl = document.getElementById('live-tour-hud-logs');
+            if (logEl) {
+                const colorClass = level === 'PASS'
+                    ? 'text-emerald-300'
+                    : level === 'FAIL'
+                        ? 'text-rose-300'
+                        : level === 'WARN'
+                            ? 'text-amber-300'
+                            : 'text-sky-200';
+                const row = document.createElement('div');
+                row.className = 'flex items-start gap-1.5 text-[10px] leading-snug font-mono';
+                row.innerHTML = `<span class="text-slate-400 shrink-0">[${escapeHtml(timeStr)}]</span><span class="${colorClass} break-words">${escapeHtml(message)}</span>`;
+                logEl.appendChild(row);
+                logEl.scrollTop = logEl.scrollHeight;
+            }
+        }
+
+        function updateLiveTourHudState(stepIndex, totalSteps, title, steps) {
+            const hud = document.getElementById('live-tour-hud');
+            const stepLabel = document.getElementById('live-tour-hud-step');
+            const titleEl = document.getElementById('live-tour-hud-title');
+            const barEl = document.getElementById('live-tour-hud-bar');
+            const pillsEl = document.getElementById('live-tour-hud-pills');
+
+            if (hud) hud.classList.remove('hidden');
+            if (stepLabel) stepLabel.textContent = `${Math.min(stepIndex, totalSteps)} / ${totalSteps}`;
+            if (titleEl) titleEl.textContent = title;
+            if (barEl) {
+                const doneCount = steps.filter(s => ['PASS', 'WARN', 'FAIL'].includes(s.status)).length;
+                const pct = Math.round((doneCount / totalSteps) * 100);
+                barEl.style.width = `${pct}%`;
+            }
+            if (pillsEl) {
+                pillsEl.innerHTML = steps.map((s, idx) => {
+                    let cls = 'bg-slate-800 text-slate-400 border-slate-700';
+                    let icon = `${idx + 1}`;
+                    if (s.status === 'RUNNING') {
+                        cls = 'bg-indigo-600 text-white border-indigo-400 animate-pulse';
+                        icon = '●';
+                    } else if (s.status === 'PASS') {
+                        cls = 'bg-emerald-600/90 text-white border-emerald-400';
+                        icon = '✓';
+                    } else if (s.status === 'WARN') {
+                        cls = 'bg-amber-500/90 text-slate-950 border-amber-300';
+                        icon = '!';
+                    } else if (s.status === 'FAIL') {
+                        cls = 'bg-rose-600 text-white border-rose-400';
+                        icon = '✕';
+                    }
+                    return `<span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${cls}">${icon} ${escapeHtml(s.shortName)}</span>`;
+                }).join('');
+            }
+        }
+
+        async function moveTourPointerTo(el, label, clickEffect = false, stepDelay = 550) {
+            const spotlight = document.getElementById('live-tour-spotlight');
+            const pointer = document.getElementById('live-tour-pointer');
+            const pointerLabel = document.getElementById('live-tour-pointer-label');
+            const pointerCursor = document.getElementById('live-tour-pointer-cursor');
+
+            if (!el) return;
+            try {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+            } catch (e) {}
+            await sleepTour(Math.max(120, Math.round(stepDelay * 0.35)));
+
+            const rect = el.getBoundingClientRect();
+            const pad = 6;
+            const top = Math.max(4, rect.top - pad);
+            const left = Math.max(4, rect.left - pad);
+            const width = Math.max(24, Math.min(rect.width + pad * 2, window.innerWidth - 12));
+            const height = Math.max(24, Math.min(rect.height + pad * 2, window.innerHeight - 12));
+
+            if (spotlight) {
+                spotlight.classList.remove('hidden');
+                spotlight.style.opacity = '1';
+                spotlight.style.top = `${top}px`;
+                spotlight.style.left = `${left}px`;
+                spotlight.style.width = `${width}px`;
+                spotlight.style.height = `${height}px`;
+            }
+
+            const px = Math.min(Math.max(16, rect.left + rect.width * 0.5), window.innerWidth - 160);
+            const py = Math.min(Math.max(16, rect.top + rect.height * 0.5), window.innerHeight - 48);
+
+            if (pointer) {
+                pointer.classList.remove('hidden');
+                pointer.style.opacity = '1';
+                pointer.style.transform = `translate3d(${Math.round(px)}px, ${Math.round(py)}px, 0)`;
+                if (pointerLabel) pointerLabel.textContent = label || '점검 중...';
+            }
+
+            await sleepTour(Math.max(150, Math.round(stepDelay * 0.55)));
+
+            if (clickEffect && pointerCursor) {
+                pointerCursor.classList.add('live-tour-click-pulse');
+                await sleepTour(160);
+                pointerCursor.classList.remove('live-tour-click-pulse');
+            }
+        }
+
+        function renderLiveTourResults(summaryObj) {
+            const container = document.getElementById('adm-live-tour-result-container');
+            const body = document.getElementById('adm-live-tour-result-body');
+            if (!container || !body) return;
+            container.classList.remove('hidden');
+
+            const badge = (st) => {
+                if (st === 'PASS') return '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold text-[10px]">PASS</span>';
+                if (st === 'WARN') return '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 font-extrabold text-[10px]">WARN</span>';
+                if (st === 'RUNNING') return '<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold text-[10px]">RUNNING</span>';
+                if (st === 'ABORTED') return '<span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-700 border border-slate-300 font-extrabold text-[10px]">ABORTED</span>';
+                return '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 font-extrabold text-[10px]">FAIL</span>';
+            };
+
+            const stepsHtml = (summaryObj.steps || []).map((s, i) => `
+                <div class="live-tour-step-card p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-3" data-tour-step-id="${escapeHtml(s.id)}" data-tour-step-status="${escapeHtml(s.status)}">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-5 h-5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-black inline-flex items-center justify-center shrink-0">${i + 1}</span>
+                            ${badge(s.status)}
+                            <span class="font-bold text-slate-800 text-xs">${escapeHtml(s.name)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 break-words pl-7">${escapeHtml(s.detail || '')}</p>
+                    </div>
+                    <span class="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">${Number(s.duration_ms || 0).toLocaleString()} ms</span>
+                </div>
+            `).join('');
+
+            const logsHtml = (summaryObj.logs || []).map(l => {
+                const lvClass = l.level === 'PASS' ? 'text-emerald-700' : l.level === 'FAIL' ? 'text-rose-700' : l.level === 'WARN' ? 'text-amber-700' : 'text-indigo-700';
+                return `<div class="font-mono text-[10px] flex items-start gap-2"><span class="text-slate-400 shrink-0">[${escapeHtml(l.time)}]</span><span class="font-bold shrink-0 ${lvClass}">${escapeHtml(l.level)}</span><span class="text-slate-700 break-words">${escapeHtml(l.message)}</span></div>`;
+            }).join('');
+
+            const counts = summaryObj.counts || { passed: 0, warned: 0, failed: 0 };
+            body.innerHTML = `
+                <div class="space-y-3" data-live-tour-overall="${escapeHtml(summaryObj.overallStatus)}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-indigo-50/70 px-3.5 py-2.5 rounded-xl border border-indigo-200">
+                        <div class="flex items-center flex-wrap gap-2">
+                            ${badge(summaryObj.overallStatus)}
+                            <span class="px-2 py-0.5 rounded-md bg-white text-indigo-800 border border-indigo-200 font-bold text-[10px]">
+                                <i class="fa-solid fa-wand-sparkles mr-1"></i>live_interactive_dom_tour
+                            </span>
+                            <span class="font-mono text-[11px] text-slate-600">${escapeHtml(window.location.href)}</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-[11px] text-slate-600 font-semibold">
+                            <span>PASS <strong class="text-emerald-700">${counts.passed}</strong> / WARN <strong class="text-amber-600">${counts.warned}</strong> / FAIL <strong class="text-rose-600">${counts.failed}</strong></span>
+                            <span class="font-mono text-indigo-700 font-bold">총 ${Number(summaryObj.totalDurationMs || 0).toLocaleString()} ms</span>
+                            <span class="text-[10px] text-slate-400">${escapeHtml(summaryObj.completedAt || '')}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        ${stepsHtml}
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 space-y-1.5">
+                        <div class="text-[11px] font-bold text-slate-700 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-terminal text-indigo-500"></i>실시간 DOM 투어 실행 로그</span>
+                            <span class="text-[10px] text-slate-400">런타임 에러 ${Number((summaryObj.runtimeErrors || []).length)}건</span>
+                        </div>
+                        <div id="adm-live-tour-log-list" class="max-h-36 overflow-y-auto custom-scrollbar space-y-1 bg-white p-2.5 rounded-lg border border-slate-200/80">
+                            ${logsHtml || '<div class="text-[10px] text-slate-400">로그 없음</div>'}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function startLiveInteractiveTour() {
+            if (isLiveTourRunning) return;
+            isLiveTourRunning = true;
+            liveTourAbortRequested = false;
+
+            const startBtn = document.getElementById('btn-start-live-tour');
+            const stopBtn = document.getElementById('btn-stop-live-tour');
+            const speedSel = document.getElementById('adm-tour-speed');
+            const stepDelay = speedSel ? Math.max(150, parseInt(speedSel.value, 10) || 650) : 650;
+
+            const hudLogsEl = document.getElementById('live-tour-hud-logs');
+            if (hudLogsEl) hudLogsEl.innerHTML = '';
+            const hudCloseBtn = document.getElementById('btn-hud-close-tour');
+            const hudStopBtn = document.getElementById('btn-hud-stop-tour');
+            if (hudCloseBtn) hudCloseBtn.classList.add('hidden');
+            if (hudStopBtn) hudStopBtn.classList.remove('hidden');
+
+            if (startBtn) {
+                startBtn.disabled = true;
+                startBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>투어 진행 중...</span>';
+            }
+            if (stopBtn) stopBtn.classList.remove('hidden');
+
+            const tourLogs = [];
+            const runtimeErrors = [];
+            const onTourErr = (evt) => runtimeErrors.push(evt && evt.message ? evt.message : 'window.error');
+            const onTourRej = (evt) => runtimeErrors.push(evt && evt.reason ? String(evt.reason) : 'unhandledrejection');
+            window.addEventListener('error', onTourErr);
+            window.addEventListener('unhandledrejection', onTourRej);
+
+            const steps = [
+                { id: 'feed_and_cards', shortName: '피드', name: '① 메인 피드 로딩 및 기사 카드 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
+                { id: 'chatbot_widget', shortName: '챗봇', name: '② 챗봇 위젯 열기 및 입력창 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
+                { id: 'admin_and_report_tab', shortName: '관제·리포트', name: '③ 관리자 관제탑 및 [오늘의 AI 리포트] 탭 전환 확인', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
+                { id: 'backend_and_runtime', shortName: '백엔드', name: '④ 백엔드 API 가용성 및 런타임 상태 점검', status: 'PENDING', duration_ms: 0, detail: '대기 중' },
+            ];
+
+            const adminModal = document.getElementById('admin-modal');
+            const chatPanel = document.getElementById('chat-panel');
+            const wasChatOpen = Boolean(chatPanel && !chatPanel.classList.contains('hidden'));
+            const prevScrollY = window.scrollY;
+            const tourStartMs = performance.now();
+
+            appendLiveTourHudLog('INFO', `라이브 인터랙티브 점검 투어 시작 (단계 속도 ${stepDelay}ms)`, tourLogs);
+            updateLiveTourHudState(1, steps.length, '투어 준비 중...', steps);
+
+            try {
+                // ---------- STEP 1: 메인 피드 로딩 및 기사 카드 확인 ----------
+                if (!liveTourAbortRequested) {
+                    const s1 = steps[0];
+                    s1.status = 'RUNNING';
+                    const t0 = performance.now();
+                    updateLiveTourHudState(1, steps.length, s1.name, steps);
+                    appendLiveTourHudLog('INFO', '관제탑을 잠시 접고 메인 기사 피드로 이동합니다...', tourLogs);
+
+                    if (adminModal) adminModal.classList.add('hidden');
+                    await sleepTour(Math.max(150, Math.round(stepDelay * 0.45)));
+
+                    const mainArea = document.getElementById('main-content-area');
+                    const firstCard = document.querySelector('.article-card-item');
+                    const checkpointBox = firstCard ? firstCard.querySelector('.techprep-checkpoint-box') : null;
+                    if (firstCard) {
+                        await moveTourPointerTo(firstCard, '① 기사 카드 & 체크포인트 점검', false, stepDelay);
+                    }
+                    if (checkpointBox && !liveTourAbortRequested) {
+                        await moveTourPointerTo(checkpointBox, '🎯 TechPrep 면접·실무 체크포인트 확인', false, Math.round(stepDelay * 0.75));
+                    }
+
+                    const cardCount = document.querySelectorAll('.article-card-item').length;
+                    const checkpointCount = document.querySelectorAll('.article-card-item .techprep-checkpoint-box').length;
+                    const mentorBtnCount = document.querySelectorAll('.article-card-item .btn-ask-ai-mentor').length;
+                    const dupGrayTags = document.querySelectorAll('.article-card-item button[onclick*="filterByKeyword"]').length;
+                    const mainVisible = Boolean(mainArea && !mainArea.classList.contains('hidden'));
+
+                    s1.duration_ms = Math.round(performance.now() - t0);
+                    if (mainVisible && cardCount > 0 && checkpointCount > 0) {
+                        s1.status = dupGrayTags === 0 ? 'PASS' : 'WARN';
+                        s1.detail = `기사 카드 ${cardCount}건, 체크포인트 ${checkpointCount}건, AI 멘토 버튼 ${mentorBtnCount}건 확인 (중복 회색 태그 ${dupGrayTags}건)`;
+                        appendLiveTourHudLog(s1.status, `① 완료 (${s1.duration_ms}ms): ${s1.detail}`, tourLogs);
+                    } else {
+                        s1.status = 'FAIL';
+                        s1.detail = `메인 피드 표시 실패 (visible=${mainVisible}, cards=${cardCount}, checkpoints=${checkpointCount})`;
+                        appendLiveTourHudLog('FAIL', `① 실패: ${s1.detail}`, tourLogs);
+                    }
+                    updateLiveTourHudState(1, steps.length, s1.name, steps);
+                }
+
+                // ---------- STEP 2: 챗봇 위젯 열기 및 입력창 확인 ----------
+                if (!liveTourAbortRequested) {
+                    const s2 = steps[1];
+                    s2.status = 'RUNNING';
+                    const t1 = performance.now();
+                    updateLiveTourHudState(2, steps.length, s2.name, steps);
+                    appendLiveTourHudLog('INFO', '우측 하단 챗봇 위젯 버튼을 클릭해 패널과 입력창을 점검합니다...', tourLogs);
+
+                    const chatToggleBtn = document.getElementById('chat-toggle-btn');
+                    const chatInput = document.getElementById('chat-input');
+                    const chatCloseBtn = document.getElementById('chat-close-btn');
+
+                    if (chatToggleBtn) {
+                        await moveTourPointerTo(chatToggleBtn, '② 챗봇 위젯 클릭', true, stepDelay);
+                        if (chatPanel && chatPanel.classList.contains('hidden')) {
+                            chatToggleBtn.click();
+                        }
+                        await sleepTour(Math.max(180, Math.round(stepDelay * 0.55)));
+                    }
+
+                    const panelVisible = Boolean(chatPanel && !chatPanel.classList.contains('hidden'));
+                    if (panelVisible && chatInput) {
+                        await moveTourPointerTo(chatInput, '② 챗봇 입력창 활성화 확인', true, stepDelay);
+                        try { chatInput.focus(); } catch (e) {}
+                    }
+                    const inputVisible = Boolean(chatInput && chatInput.offsetParent !== null && !chatInput.disabled);
+
+                    // 원상 복원(원래 닫혀 있었으면 닫기)
+                    if (!wasChatOpen && panelVisible) {
+                        if (chatCloseBtn) {
+                            chatCloseBtn.click();
+                        } else if (chatToggleBtn) {
+                            chatToggleBtn.click();
+                        }
+                        await sleepTour(Math.max(120, Math.round(stepDelay * 0.35)));
+                    }
+
+                    s2.duration_ms = Math.round(performance.now() - t1);
+                    if (panelVisible && inputVisible) {
+                        s2.status = 'PASS';
+                        s2.detail = '챗봇 패널(#chat-panel) 오픈 및 입력창(#chat-input) 활성화·포커스 정상 확인 후 원복 완료';
+                        appendLiveTourHudLog('PASS', `② 완료 (${s2.duration_ms}ms): 챗봇 위젯·입력창 정상`, tourLogs);
+                    } else {
+                        s2.status = 'FAIL';
+                        s2.detail = `챗봇 위젯 점검 실패 (panelVisible=${panelVisible}, inputVisible=${inputVisible})`;
+                        appendLiveTourHudLog('FAIL', `② 실패: ${s2.detail}`, tourLogs);
+                    }
+                    updateLiveTourHudState(2, steps.length, s2.name, steps);
+                }
+
+                // ---------- STEP 3: 관리자 관제탑 및 [오늘의 AI 리포트] 탭 전환 확인 ----------
+                if (!liveTourAbortRequested) {
+                    const s3 = steps[2];
+                    s3.status = 'RUNNING';
+                    const t2 = performance.now();
+                    updateLiveTourHudState(3, steps.length, s3.name, steps);
+                    appendLiveTourHudLog('INFO', '관리자 관제탑을 열고 [관제 현황] ➔ [오늘의 AI 리포트] 탭 전환을 점검합니다...', tourLogs);
+
+                    const adminBtn = document.getElementById('btn-admin-dash');
+                    if (adminBtn && adminBtn.offsetParent !== null) {
+                        await moveTourPointerTo(adminBtn, '③ 관리자 관제탑 열기', true, Math.round(stepDelay * 0.8));
+                    }
+                    if (adminModal) adminModal.classList.remove('hidden');
+                    switchAdminSubView('dashboard');
+                    await sleepTour(Math.max(160, Math.round(stepDelay * 0.45)));
+
+                    const usersTableBody = document.getElementById('adm-users-table-body');
+                    const adminRowPresent = Boolean(usersTableBody && usersTableBody.textContent && usersTableBody.textContent.includes('admin'));
+
+                    const reportTabBtn = document.getElementById('btn-subview-report');
+                    if (reportTabBtn) {
+                        await moveTourPointerTo(reportTabBtn, '③ [오늘의 AI 리포트] 탭 클릭', true, stepDelay);
+                        reportTabBtn.click();
+                        await sleepTour(Math.max(200, Math.round(stepDelay * 0.6)));
+                    }
+
+                    const reportView = document.getElementById('adm-view-report');
+                    const dlMdBtn = document.getElementById('btn-download-ai-report');
+                    const dlJsonRulesBtn = document.getElementById('btn-download-login-rules-json');
+                    const reportVisible = Boolean(reportView && !reportView.classList.contains('hidden'));
+                    const dlVisible = Boolean(dlMdBtn && dlMdBtn.offsetParent !== null);
+
+                    if (dlVisible) {
+                        await moveTourPointerTo(dlMdBtn, '③ 리포트 뷰 및 .md 저장 버튼 확인', false, Math.round(stepDelay * 0.7));
+                    }
+
+                    s3.duration_ms = Math.round(performance.now() - t2);
+                    if (reportVisible && dlVisible) {
+                        s3.status = 'PASS';
+                        s3.detail = `관제탑 오픈(admin 행=${adminRowPresent ? '확인' : '로딩중'}) ➔ [오늘의 AI 리포트] 전환, .md 저장 및 .json 버튼(${dlJsonRulesBtn ? '확인' : '누락'}) 렌더링 정상`;
+                        appendLiveTourHudLog('PASS', `③ 완료 (${s3.duration_ms}ms): 관제탑·AI 리포트 탭 전환 정상`, tourLogs);
+                    } else {
+                        s3.status = 'FAIL';
+                        s3.detail = `관제탑 또는 AI 리포트 탭 렌더링 실패 (reportVisible=${reportVisible}, dlVisible=${dlVisible})`;
+                        appendLiveTourHudLog('FAIL', `③ 실패: ${s3.detail}`, tourLogs);
+                    }
+                    updateLiveTourHudState(3, steps.length, s3.name, steps);
+                }
+
+                // ---------- STEP 4: 백엔드 API 가용성 및 런타임 상태 점검 ----------
+                if (!liveTourAbortRequested) {
+                    const s4 = steps[3];
+                    s4.status = 'RUNNING';
+                    const t3 = performance.now();
+                    updateLiveTourHudState(4, steps.length, s4.name, steps);
+                    appendLiveTourHudLog('INFO', '[실시간 헬스체크] 탭으로 복귀하여 백엔드 API(/api/status, /api/auth/me)를 점검합니다...', tourLogs);
+
+                    const healthTabBtn = document.getElementById('btn-subview-healthcheck');
+                    if (healthTabBtn) {
+                        await moveTourPointerTo(healthTabBtn, '④ [실시간 헬스체크] 탭 복귀', true, Math.round(stepDelay * 0.8));
+                        healthTabBtn.click();
+                    } else {
+                        switchAdminSubView('healthcheck');
+                    }
+
+                    let statusHttp = 0;
+                    let meHttp = 0;
+                    let apiErrMsg = '';
+                    try {
+                        const [resStatus, resMe] = await Promise.all([
+                            fetch(`${BACKEND_BASE_URL}/api/status`, { headers: getAuthHeaders() }),
+                            fetch(`${BACKEND_BASE_URL}/api/auth/me`, { headers: getAuthHeaders() })
+                        ]);
+                        statusHttp = resStatus.status;
+                        meHttp = resMe.status;
+                    } catch (e) {
+                        apiErrMsg = e && e.message ? e.message : String(e);
+                    }
+
+                    s4.duration_ms = Math.round(performance.now() - t3);
+                    if (statusHttp === 200 && meHttp === 200 && runtimeErrors.length === 0) {
+                        s4.status = 'PASS';
+                        s4.detail = `GET /api/status (HTTP 200), GET /api/auth/me (HTTP 200), 투어 중 런타임 에러 0건 확인`;
+                        appendLiveTourHudLog('PASS', `④ 완료 (${s4.duration_ms}ms): 백엔드 API·세션·런타임 정상`, tourLogs);
+                    } else if (statusHttp === 200 && runtimeErrors.length === 0) {
+                        s4.status = 'WARN';
+                        s4.detail = `GET /api/status (HTTP ${statusHttp}), GET /api/auth/me (HTTP ${meHttp}), 런타임 에러 0건`;
+                        appendLiveTourHudLog('WARN', `④ 경고: ${s4.detail}`, tourLogs);
+                    } else {
+                        s4.status = 'FAIL';
+                        s4.detail = apiErrMsg
+                            ? `백엔드 상태 API 호출 오류: ${apiErrMsg}`
+                            : `API 상태 이상 (/api/status=${statusHttp}, /api/auth/me=${meHttp}, runtimeErrors=${runtimeErrors.length})`;
+                        appendLiveTourHudLog('FAIL', `④ 실패: ${s4.detail}`, tourLogs);
+                    }
+                    updateLiveTourHudState(4, steps.length, s4.name, steps);
+                }
+            } finally {
+                window.removeEventListener('error', onTourErr);
+                window.removeEventListener('unhandledrejection', onTourRej);
+                hideLiveTourVisuals();
+
+                if (adminModal) adminModal.classList.remove('hidden');
+                switchAdminSubView('healthcheck');
+                try { window.scrollTo({ top: prevScrollY, behavior: 'auto' }); } catch (e) {}
+
+                const totalDurationMs = Math.round(performance.now() - tourStartMs);
+                const passed = steps.filter(s => s.status === 'PASS').length;
+                const warned = steps.filter(s => s.status === 'WARN').length;
+                const failed = steps.filter(s => s.status === 'FAIL').length;
+                let overallStatus = 'PASS';
+                if (liveTourAbortRequested) {
+                    overallStatus = 'ABORTED';
+                    steps.forEach(s => { if (s.status === 'PENDING' || s.status === 'RUNNING') { s.status = 'ABORTED'; s.detail = '사용자 요청으로 중단됨'; } });
+                } else if (failed > 0) {
+                    overallStatus = 'FAIL';
+                } else if (warned > 0) {
+                    overallStatus = 'WARN';
+                }
+
+                const completedAt = new Date().toLocaleString('ko-KR');
+                const finalSummary = {
+                    overallStatus,
+                    totalDurationMs,
+                    completedAt,
+                    counts: { passed, warned, failed, total: steps.length },
+                    steps,
+                    logs: tourLogs,
+                    runtimeErrors
+                };
+                window.__lastLiveTourResult = finalSummary;
+
+                appendLiveTourHudLog(
+                    overallStatus === 'PASS' ? 'PASS' : overallStatus === 'FAIL' ? 'FAIL' : 'WARN',
+                    `투어 종료: ${overallStatus} (PASS ${passed} / WARN ${warned} / FAIL ${failed}, 총 ${totalDurationMs}ms)`,
+                    tourLogs
+                );
+                updateLiveTourHudState(
+                    steps.length,
+                    steps.length,
+                    `점검 완료 · ${overallStatus} (${totalDurationMs}ms)`,
+                    steps
+                );
+                renderLiveTourResults(finalSummary);
+
+                if (hudStopBtn) hudStopBtn.classList.add('hidden');
+                if (hudCloseBtn) hudCloseBtn.classList.remove('hidden');
+                if (startBtn) {
+                    startBtn.disabled = false;
+                    startBtn.innerHTML = '<i class="fa-solid fa-play text-xs"></i> <span>라이브 인터랙티브 점검 투어 시작</span>';
+                }
+                if (stopBtn) stopBtn.classList.add('hidden');
+
+                isLiveTourRunning = false;
+                liveTourAbortRequested = false;
+            }
         }
 
         async function loadAllAdminData() {
@@ -4402,6 +4958,14 @@ ${r.content}
                             <span>오늘의 AI 리포트</span>
                             <span class="text-[9px] px-1 py-0.2 bg-amber-400/30 text-amber-200 rounded font-semibold">New</span>
                         </button>
+                        <button 
+                            id="btn-subview-healthcheck" 
+                            onclick="switchAdminSubView('healthcheck')" 
+                            class="px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-white/80 hover:text-white"
+                        >
+                            <i class="fa-solid fa-heart-pulse text-emerald-300 text-[11px]"></i>
+                            <span>실시간 헬스체크</span>
+                        </button>
                     </div>
 
                     <button onclick="loadAllAdminData()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition flex items-center gap-1.5 border border-white/20">
@@ -4552,52 +5116,6 @@ ${r.content}
                         <div id="adm-cleanup-candidates-list" class="bg-slate-50/70 p-2.5 rounded-xl border border-slate-200 text-xs">
                             <!-- Populated dynamically via loadArticleCleanupPreview() -->
                         </div>
-                    </div>
-                </div>
-
-                <!-- 2-2. Live Deployment Screen Healthcheck (Smoke Diagnostics) Card -->
-                <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-300/40 text-emerald-700 flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-heart-pulse text-sm"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-extrabold text-xs text-slate-800 flex items-center gap-1.5">
-                                    <span>배포 화면 실시간 헬스체크 (스모크 진단)</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">Live Smoke</span>
-                                </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">메인 피드, 챗봇 위젯, 관제탑/AI 리포트 렌더링 및 콘솔 에러·스크린샷을 실시간 점검합니다 (Playwright 불가 시 HTTP Fallback 자동 전환).</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
-                                <input
-                                    type="url"
-                                    id="adm-smoke-target-url"
-                                    value="https://techprep-ai-vspr.onrender.com/"
-                                    placeholder="https://techprep-ai-vspr.onrender.com/"
-                                    class="bg-white text-slate-800 text-[11px] font-mono px-2.5 py-1 rounded-lg border border-slate-200 w-56 sm:w-64 focus:outline-hidden focus:ring-2 focus:ring-indigo-300"
-                                />
-                                <button type="button" onclick="setSmokeTargetPreset('render')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="Render 배포 URL 선택">Render</button>
-                                <button type="button" onclick="setSmokeTargetPreset('current')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="현재 접속 중인 서버 URL 선택">현재 서버</button>
-                            </div>
-                            <button
-                                id="btn-run-smoke-check"
-                                type="button"
-                                onclick="triggerLiveSmokeCheck()"
-                                class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50"
-                            >
-                                <i class="fa-solid fa-heart-pulse text-xs"></i>
-                                <span>실시간 헬스체크 실행</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Smoke Diagnostics Result Area -->
-                    <div id="adm-smoke-result-container" class="hidden pt-3 border-t border-slate-100">
-                        <div id="adm-smoke-result-body"></div>
                     </div>
                 </div>
 
@@ -4848,6 +5366,186 @@ ${r.content}
                     </div>
                 </div>
             </div>
+
+            <!-- 3. Sub-view C: 실시간 헬스체크 (라이브 인터랙티브 점검 투어 + 서버 스모크 진단) -->
+            <div id="adm-view-healthcheck" class="hidden p-6 overflow-y-auto space-y-6 custom-scrollbar flex-1 bg-slate-50/60">
+                <!-- Card A: 웹 화면 내부 라이브 인터랙티브 점검 투어 (Render 환경 완벽 대응) -->
+                <div class="bg-white rounded-2xl border border-indigo-200/80 shadow-xs p-5 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-route text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm md:text-base font-extrabold text-slate-900 flex items-center flex-wrap gap-2">
+                                    <span>웹 화면 라이브 인터랙티브 점검 투어</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200">Render 배포 화면 대응</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">Real DOM Tour</span>
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                    서버에 Playwright 브라우저가 없는 Render 배포 환경에서도 현재 열려 있는 웹 화면 내부를 가상 포인터·하이라이트로 직접 순회(① 메인 피드·카드 ➔ ② 챗봇 열기·입력창 ➔ ③ 관제탑·AI 리포트 탭 ➔ ④ 백엔드 API 상태)하며 실시간 점검합니다.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                <label for="adm-tour-speed" class="text-[11px] font-bold text-slate-600 pl-2">속도:</label>
+                                <select id="adm-tour-speed" class="bg-white text-slate-800 text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-300">
+                                    <option value="750" selected>보통 (750ms)</option>
+                                    <option value="250">빠르게 (250ms)</option>
+                                    <option value="1250">천천히 시연 (1250ms)</option>
+                                </select>
+                            </div>
+                            <button
+                                id="btn-start-live-tour"
+                                type="button"
+                                onclick="startLiveInteractiveTour()"
+                                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50"
+                            >
+                                <i class="fa-solid fa-play text-xs"></i>
+                                <span>라이브 인터랙티브 점검 투어 시작</span>
+                            </button>
+                            <button
+                                id="btn-stop-live-tour"
+                                type="button"
+                                onclick="stopLiveInteractiveTour()"
+                                class="hidden px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs"
+                            >
+                                <i class="fa-solid fa-stop text-xs"></i>
+                                <span>중단</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4-Step Overview Chips -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">1</span>
+                            <span>메인 피드·기사 카드 확인</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">2</span>
+                            <span>챗봇 열기·입력창 확인</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">3</span>
+                            <span>관제탑·AI 리포트 탭 전환</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">4</span>
+                            <span>백엔드 API·런타임 점검</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Tour Summary & Step Results -->
+                    <div id="adm-live-tour-result-container" class="hidden pt-3 border-t border-slate-100">
+                        <div id="adm-live-tour-result-body"></div>
+                    </div>
+                </div>
+
+                <!-- Card B: 서버 기반 원격/로컬 스모크 진단 (Playwright / HTTP Fallback) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-300/40 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-heart-pulse text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-slate-900 flex items-center flex-wrap gap-2">
+                                    <span>서버 기반 스모크 진단 (Playwright / HTTP Fallback)</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">POST /api/admin/diagnostics/smoke-check</span>
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    로컬 환경에서는 실제 Playwright Chromium(headless/slow_mo 옵션 포함)으로 화면 캡처·콘솔 에러를 검증하고, Render 등 브라우저 미지원 환경에서는 HTTP 구조 헬스체크로 자동 안전 전환합니다.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 gap-1">
+                                <input
+                                    type="url"
+                                    id="adm-smoke-target-url"
+                                    value="https://techprep-ai-vspr.onrender.com/"
+                                    placeholder="https://techprep-ai-vspr.onrender.com/"
+                                    class="bg-white text-slate-800 text-[11px] font-mono px-2.5 py-1 rounded-lg border border-slate-200 w-56 sm:w-64 focus:outline-hidden focus:ring-2 focus:ring-indigo-300"
+                                />
+                                <button type="button" onclick="setSmokeTargetPreset('render')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="Render 배포 URL 선택">Render</button>
+                                <button type="button" onclick="setSmokeTargetPreset('current')" class="px-2 py-1 rounded-lg bg-white hover:bg-indigo-50 text-[10px] font-bold text-slate-600 hover:text-indigo-700 border border-slate-200 transition" title="현재 접속 중인 서버 URL 선택">현재 서버</button>
+                            </div>
+                            <button
+                                id="btn-run-smoke-check"
+                                type="button"
+                                onclick="triggerLiveSmokeCheck()"
+                                class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50"
+                            >
+                                <i class="fa-solid fa-heart-pulse text-xs"></i>
+                                <span>서버 스모크 진단 실행</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Local Playwright Launch Options Bar -->
+                    <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-600 bg-slate-50/90 px-3.5 py-2 rounded-xl border border-slate-200/80">
+                        <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders text-indigo-500"></i>Playwright 실행 옵션:
+                        </span>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer font-semibold">
+                            <input type="checkbox" id="adm-smoke-headless" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                            <span>Headless 모드 (체크 해제 시 로컬 창 표시 시도)</span>
+                        </label>
+                        <div class="inline-flex items-center gap-1.5">
+                            <label for="adm-smoke-slow-mo" class="font-semibold">Slow-Mo:</label>
+                            <select id="adm-smoke-slow-mo" class="bg-white text-slate-800 text-[11px] font-mono px-2 py-0.5 rounded-lg border border-slate-200">
+                                <option value="0" selected>0 ms (빠름)</option>
+                                <option value="300">300 ms</option>
+                                <option value="600">600 ms</option>
+                                <option value="1000">1000 ms (시연용)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Smoke Diagnostics Result Area -->
+                    <div id="adm-smoke-result-container" class="hidden pt-3 border-t border-slate-100">
+                        <div id="adm-smoke-result-body"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Interactive Inspection Tour Floating Overlays -->
+    <div id="live-tour-spotlight" class="hidden fixed pointer-events-none z-[115] rounded-2xl border-2 border-emerald-400 bg-emerald-400/10" style="opacity:0;"></div>
+
+    <div id="live-tour-pointer" class="hidden fixed top-0 left-0 pointer-events-none z-[120] flex items-start gap-1.5" style="opacity:0; transform: translate3d(40px, 40px, 0);">
+        <div id="live-tour-pointer-cursor" class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-emerald-500 text-white shadow-xl border-2 border-white flex items-center justify-center transition-transform duration-150">
+            <i class="fa-solid fa-arrow-pointer text-xs"></i>
+        </div>
+        <div id="live-tour-pointer-label" class="px-2.5 py-1 rounded-xl bg-slate-900/95 text-white text-[11px] font-bold shadow-lg border border-emerald-400/50 whitespace-nowrap">
+            점검 중...
+        </div>
+    </div>
+
+    <div id="live-tour-hud" class="hidden fixed bottom-5 left-5 z-[125] w-80 sm:w-96 rounded-2xl bg-slate-900/95 text-white border border-indigo-400/40 shadow-2xl backdrop-blur-md overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-gradient-to-r from-indigo-900 via-slate-900 to-emerald-950 flex items-center justify-between gap-2 border-b border-white/10">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                <span class="text-xs font-extrabold tracking-tight truncate">라이브 점검 투어</span>
+                <span id="live-tour-hud-step" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-300 font-bold shrink-0">1 / 4</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="btn-hud-stop-tour" type="button" onclick="stopLiveInteractiveTour()" class="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-[10px] font-bold text-white transition">중단</button>
+                <button id="btn-hud-close-tour" type="button" onclick="closeLiveTourHud()" class="hidden px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-[10px] font-bold text-white transition">닫기</button>
+            </div>
+        </div>
+        <div class="p-3 space-y-2.5">
+            <div id="live-tour-hud-title" class="text-xs font-bold text-indigo-100 truncate">준비 중...</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div id="live-tour-hud-bar" class="h-full bg-gradient-to-r from-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="live-tour-hud-pills" class="flex flex-wrap gap-1"></div>
+            <div id="live-tour-hud-logs" class="max-h-28 overflow-y-auto custom-scrollbar space-y-1 bg-black/35 rounded-xl p-2 border border-white/10"></div>
         </div>
     </div>
 
