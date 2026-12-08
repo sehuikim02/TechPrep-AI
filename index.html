@@ -574,7 +574,7 @@
                                 maxlength="2000"
                                 oninput="updateChatInputCounter()"
                                 placeholder="면접관에게 질문하기... (최대 2000자)" 
-                                class="flex-1 bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 transition"
+                                class="flex-1 min-w-0 bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 transition"
                                 autocomplete="off"
                             >
                             <button 
@@ -5943,9 +5943,9 @@ ${r.content}
                 <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                     <i class="fa-solid fa-robot text-xs"></i>
                 </div>
-                <div class="min-w-0 max-w-full bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3 shadow-xs text-slate-500 text-xs flex items-center space-x-2">
+                <div class="min-w-0 max-w-[85%] bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3 shadow-xs text-slate-500 text-xs flex items-center space-x-2">
                     <i class="fa-solid fa-circle-notch fa-spin text-indigo-500 shrink-0"></i>
-                    <span class="chat-loading-text leading-relaxed break-words">최신 IT 기사 검색(RAG) 및 면접 코칭 생성 중...</span>
+                    <span class="chat-loading-text min-w-0 leading-relaxed break-words">최신 IT 기사 검색(RAG) 및 면접 코칭 생성 중...</span>
                 </div>
             `;
             messagesContainer.appendChild(loadDiv);

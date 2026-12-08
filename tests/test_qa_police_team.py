@@ -190,6 +190,7 @@ def test_article_cleanup_audit_history_and_preview_api():
     assert 'class="chat-loading-text' in frontend_html
     assert "skel.querySelector('.chat-loading-text')" in frontend_html
     assert "overflow-y-auto overflow-x-hidden" in frontend_html
+    assert 'min-w-0 max-w-[85%]' in frontend_html
 
 
 def test_playwright_runner_endpoints_reject_non_admin_and_handle_missing_chromium():

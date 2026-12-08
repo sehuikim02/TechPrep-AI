@@ -28,3 +28,26 @@ def test_mobile_375x812_no_horizontal_overflow_and_chat_input_maxlength(page_wit
     page.click("#chat-toggle-btn")
     expect(page.locator("#chat-panel")).to_be_visible()
     expect(page.locator("#chat-input")).to_have_attribute("maxlength", "2000")
+
+    # 4. 챗봇 모달/입력 영역 및 로딩 인디케이터가 좌측/우측으로 삐져나오거나 찌그러지지 않는지 검증
+    chat_panel_box = page.locator("#chat-panel").bounding_box()
+    chat_form_box = page.locator("#chat-form").bounding_box()
+    assert chat_panel_box is not None and chat_form_box is not None
+    assert chat_panel_box["x"] >= 0 and chat_panel_box["x"] + chat_panel_box["width"] <= 375
+    assert chat_form_box["x"] >= chat_panel_box["x"]
+    assert chat_form_box["x"] + chat_form_box["width"] <= chat_panel_box["x"] + chat_panel_box["width"]
+
+    page.evaluate("""() => {
+        appendLoadingSkeleton('loading-e2e-test');
+        const skel = document.getElementById('loading-e2e-test');
+        const noticeEl = skel ? skel.querySelector('.chat-loading-text') : null;
+        if (noticeEl) {
+            noticeEl.textContent = '준비 중 / 응답이 지연되고 있습니다. 잠시만 기다려 주세요...';
+        }
+    }""")
+    skel_box = page.locator("#loading-e2e-test").bounding_box()
+    avatar_text = page.locator("#loading-e2e-test > div").first.inner_text().strip()
+    assert avatar_text == "", f"로딩 아바타 영역에 텍스트가 침범함: {avatar_text!r}"
+    assert skel_box is not None and skel_box["x"] >= chat_panel_box["x"]
+    assert page.evaluate("() => { const el = document.getElementById('chat-messages'); return el.scrollWidth <= el.clientWidth; }")
+    page.evaluate("() => removeLoadingSkeleton('loading-e2e-test')")
