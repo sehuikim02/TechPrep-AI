@@ -222,3 +222,83 @@ def test_monitor_test_email_endpoint_admin_only_and_mock_smtp(monkeypatch):
     assert data["email_result"]["sent"] is True
     assert data["email_alert"]["configured"] is True
     assert "secret-pw-123456" not in res.text
+
+
+def test_email_notifier_587_failure_falls_back_to_465_ssl_and_normalizes_password(monkeypatch):
+    email_notifier.reset_email_cooldown()
+    monkeypatch.setenv("ALERT_EMAIL_TO", "ops@gmail.com")
+    monkeypatch.setenv("SMTP_USER", "bot@gmail.com")
+    monkeypatch.setenv("SMTP_APP_PASSWORD", "abcd efgh ijkl mnop")
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
+
+    mock_ssl_instance = MagicMock()
+    mock_ssl_cm = MagicMock()
+    mock_ssl_cm.__enter__.return_value = mock_ssl_instance
+    mock_ssl_cm.__exit__.return_value = False
+
+    with patch("backend.email_notifier.smtplib.SMTP", side_effect=OSError(101, "Network is unreachable")), \
+         patch("backend.email_notifier.smtplib.SMTP_SSL", return_value=mock_ssl_cm) as ssl_cls:
+        res = email_notifier.send_test_alert_email(triggered_by="admin")
+
+    assert ssl_cls.call_count == 1
+    mock_ssl_instance.login.assert_called_once_with("bot@gmail.com", "abcdefghijklmnop")
+    mock_ssl_instance.send_message.assert_called_once()
+    assert res["sent"] is True
+    assert res["channel"] == "smtp_465"
+    assert "465 SSL 폴백" in res["message"]
+    assert "abcdefghijklmnop" not in str(res)
+
+
+def test_email_notifier_oserror_includes_detailed_port_and_errno(monkeypatch):
+    email_notifier.reset_email_cooldown()
+    monkeypatch.setenv("ALERT_EMAIL_TO", "ops@gmail.com")
+    monkeypatch.setenv("SMTP_USER", "bot@gmail.com")
+    monkeypatch.setenv("SMTP_APP_PASSWORD", "my-secret-pw")
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
+
+    with patch("backend.email_notifier.smtplib.SMTP", side_effect=OSError(101, "Network is unreachable")), \
+         patch("backend.email_notifier.smtplib.SMTP_SSL", side_effect=TimeoutError(110, "Connection timed out")):
+        res = email_notifier.send_test_alert_email(triggered_by="admin")
+
+    assert res["sent"] is False
+    assert res["reason"] == "delivery_error"
+    assert "port=587" in res["message"]
+    assert "errno=101" in res["message"]
+    assert "Network is unreachable" in res["message"]
+    assert "port=465" in res["message"]
+    assert "errno=110" in res["message"]
+    assert "my-secret-pw" not in res["message"]
+
+
+def test_email_notifier_resend_https_fallback_when_smtp_blocked(monkeypatch):
+    import json
+
+    email_notifier.reset_email_cooldown()
+    monkeypatch.setenv("ALERT_EMAIL_TO", "ops@gmail.com")
+    monkeypatch.setenv("SMTP_USER", "bot@gmail.com")
+    monkeypatch.setenv("SMTP_APP_PASSWORD", "my-secret-pw")
+    monkeypatch.setenv("RESEND_API_KEY", "re_test_secret_key_999")
+    monkeypatch.delenv("RESEND_FROM", raising=False)
+
+    mock_resp = MagicMock()
+    mock_resp.status = 200
+    mock_resp_cm = MagicMock()
+    mock_resp_cm.__enter__.return_value = mock_resp
+    mock_resp_cm.__exit__.return_value = False
+
+    with patch("backend.email_notifier.smtplib.SMTP", side_effect=OSError(101, "Network is unreachable")), \
+         patch("backend.email_notifier.smtplib.SMTP_SSL", side_effect=OSError(101, "Network is unreachable")), \
+         patch("backend.email_notifier.urllib.request.urlopen", return_value=mock_resp_cm) as urlopen_mock:
+        res = email_notifier.send_test_alert_email(triggered_by="admin")
+
+    assert res["sent"] is True
+    assert res["channel"] == "resend_https"
+    assert "Resend HTTPS 443" in res["message"]
+    assert "re_test_secret_key_999" not in str(res)
+    assert "my-secret-pw" not in str(res)
+
+    req = urlopen_mock.call_args[0][0]
+    assert req.full_url == "https://api.resend.com/emails"
+    sent_payload = json.loads(req.data.decode("utf-8"))
+    assert sent_payload["from"] == "onboarding@resend.dev"
+    assert sent_payload["to"] == ["ops@gmail.com"]

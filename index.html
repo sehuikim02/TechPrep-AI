@@ -2382,12 +2382,12 @@ ${r.content}
                 const emailAlert = snapshot.email_alert || {};
                 if (emailAlert.configured) {
                     emailBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
-                    emailBadge.textContent = emailAlert.recipient_masked
-                        ? `Gmail 알림 설정됨 (${emailAlert.recipient_masked})`
-                        : 'Gmail 알림 설정됨';
+                    const ch = emailAlert.channel_label ? ` [${emailAlert.channel_label}]` : '';
+                    const rcpt = emailAlert.recipient_masked ? ` (${emailAlert.recipient_masked})` : '';
+                    emailBadge.textContent = `이메일 알림 설정됨${ch}${rcpt}`;
                 } else {
                     emailBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
-                    emailBadge.textContent = 'Gmail 알림 미설정';
+                    emailBadge.textContent = '이메일 알림 미설정';
                 }
             }
 

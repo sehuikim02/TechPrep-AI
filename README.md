@@ -202,7 +202,9 @@ tail -n 5 logs/mcp_calls.log
 | `NOTION_PAGE_ID` | (택1) | DB 대신 상위 Page 하위에 생성할 경우 Notion Page ID |
 | `ALERT_EMAIL_TO` | (미설정 시 안전 건너뜀) | 자동 점검 이상 조건(`needs_attention: true`) 발생 시 수신할 Gmail 주소 |
 | `SMTP_USER` | (미설정 시 안전 건너뜀) | 발신용 Gmail 주소 (Google 앱 비밀번호 발급 계정) |
-| `SMTP_APP_PASSWORD` | (미설정 시 안전 건너뜀) | Google 계정 2단계 인증 후 발급한 16자리 앱 비밀번호 |
+| `SMTP_APP_PASSWORD` | (미설정 시 안전 건너뜀) | Google 계정 2단계 인증 후 발급한 16자리 앱 비밀번호 (공백 자동 정규화, 587 실패 시 465 SSL 자동 폴백) |
+| `RESEND_API_KEY` | (선택: SMTP 차단 시 폴백) | Render 등 SMTP(587/465) 차단 환경 대비 포트 443 HTTPS(`api.resend.com`) 발송용 API 키 |
+| `RESEND_FROM` | `onboarding@resend.dev` | Resend HTTPS 폴백 발신자 주소 |
 | `CREWAI_TRACING_ENABLED` / `CREWAI_DISABLE_TELEMETRY` / `OTEL_SDK_DISABLED` | `false` / `true` / `true` | CrewAI 원격 OTLP·대화형 블로킹 방지 설정 |
 
 ### 🔗 Notion API 직접 아카이브 연결 가이드 (`admin` 전용)
