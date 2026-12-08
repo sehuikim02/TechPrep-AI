@@ -1291,6 +1291,30 @@ async def admin_acknowledge_monitor_alerts(
     )
     return {"acknowledged_count": acked, "status_snapshot": snapshot}
 
+
+@app.post("/api/admin/monitor/test-email")
+async def admin_send_monitor_test_email(
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] Gmail SMTP 알림 연동 테스트 메일을 1회 즉시 발송합니다."""
+    from backend.email_notifier import get_email_alert_status, send_test_alert_email
+
+    email_result = await asyncio.to_thread(
+        send_test_alert_email,
+        triggered_by=f"manual:{admin['username']}",
+    )
+    email_alert = await asyncio.to_thread(get_email_alert_status)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="AUTO_MONITOR_TEST_EMAIL",
+        status="SUCCESS" if email_result.get("sent") else ("SKIPPED" if email_result.get("skipped") else "FAILED"),
+        details=f"reason={email_result.get('reason')}",
+    )
+    return {"email_result": email_result, "email_alert": email_alert}
+
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
     req: Optional[ArticleCleanupRequest] = None,

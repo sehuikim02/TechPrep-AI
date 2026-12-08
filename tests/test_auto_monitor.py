@@ -1,10 +1,11 @@
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
 from backend import auto_monitor
 from backend import database as db_mod
+from backend import email_notifier
 from backend.main import app
 
 
@@ -21,6 +22,7 @@ def test_monitor_endpoints_reject_non_admin_with_403():
         assert client.post("/api/admin/monitor/run-now", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
         assert client.post("/api/admin/monitor/config", headers={"Authorization": f"Bearer {user_token}"}, json={"enabled": False}).status_code == 403
         assert client.post("/api/admin/monitor/ack", headers={"Authorization": f"Bearer {user_token}"}, json={}).status_code == 403
+        assert client.post("/api/admin/monitor/test-email", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
 
 
 def test_evaluate_system_health_ok_and_alert_cases():
@@ -113,10 +115,110 @@ def test_frontend_auto_monitor_ui_synced():
         'id="adm-monitor-enabled"',
         'id="adm-monitor-interval"',
         'id="adm-monitor-unread-badge"',
+        'id="adm-monitor-email-badge"',
         'id="btn-monitor-run-now"',
+        'id="btn-monitor-test-email"',
+        'id="adm-monitor-test-email-result"',
         'id="btn-monitor-ack-all"',
         'id="adm-monitor-alerts-list"',
         'id="adm-monitor-runs-list"',
         "/api/admin/monitor/status",
+        "/api/admin/monitor/test-email",
     ):
         assert token in frontend_html, f"Missing monitor UI token: {token}"
+
+
+def test_email_notifier_skips_safely_when_unconfigured(monkeypatch):
+    email_notifier.reset_email_cooldown()
+    monkeypatch.delenv("ALERT_EMAIL_TO", raising=False)
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("SMTP_APP_PASSWORD", raising=False)
+
+    status = email_notifier.get_email_alert_status()
+    assert status["configured"] is False
+    assert status["message"] == "이메일 알림 미설정(건너뜀)"
+
+    res = email_notifier.send_monitor_alert_email(
+        {
+            "status": "alert",
+            "needs_attention": True,
+            "summary": "테스트 이상",
+            "alerts": [{"check_key": "feed_articles", "severity": "alert", "message": "기사 0건"}],
+        }
+    )
+    assert res["sent"] is False
+    assert res["skipped"] is True
+    assert res["reason"] == "unconfigured"
+    assert res["message"] == "이메일 알림 미설정(건너뜀)"
+
+
+def test_email_notifier_sends_and_applies_cooldown(monkeypatch):
+    email_notifier.reset_email_cooldown()
+    monkeypatch.setenv("ALERT_EMAIL_TO", "receiver@gmail.com")
+    monkeypatch.setenv("SMTP_USER", "sender@gmail.com")
+    monkeypatch.setenv("SMTP_APP_PASSWORD", "super-secret-app-pw")
+    monkeypatch.setenv("ALERT_EMAIL_COOLDOWN_MINUTES", "30")
+
+    mock_smtp_instance = MagicMock()
+    mock_smtp_cm = MagicMock()
+    mock_smtp_cm.__enter__.return_value = mock_smtp_instance
+    mock_smtp_cm.__exit__.return_value = False
+
+    eval_res = {
+        "status": "alert",
+        "needs_attention": True,
+        "summary": "피드 기사 0건 감지",
+        "alerts": [{"check_key": "feed_articles", "severity": "alert", "message": "트렌드 피드 기사가 0건입니다."}],
+    }
+
+    with patch("backend.email_notifier.smtplib.SMTP", return_value=mock_smtp_cm) as smtp_cls:
+        first = email_notifier.send_monitor_alert_email(eval_res, triggered_by="scheduler")
+        second = email_notifier.send_monitor_alert_email(eval_res, triggered_by="scheduler")
+
+    assert smtp_cls.call_count == 1
+    mock_smtp_instance.starttls.assert_called_once()
+    mock_smtp_instance.login.assert_called_once_with("sender@gmail.com", "super-secret-app-pw")
+    mock_smtp_instance.send_message.assert_called_once()
+
+    sent_msg = mock_smtp_instance.send_message.call_args[0][0]
+    body = sent_msg.get_content()
+    assert "KST" in body
+    assert "feed_articles" in body
+    assert "https://techprep-ai-vspr.onrender.com/" in body
+    assert "super-secret-app-pw" not in body
+
+    assert first["sent"] is True
+    assert first["reason"] == "sent"
+    assert "super-secret-app-pw" not in str(first)
+
+    assert second["sent"] is False
+    assert second["skipped"] is True
+    assert second["reason"] == "cooldown"
+
+
+def test_monitor_test_email_endpoint_admin_only_and_mock_smtp(monkeypatch):
+    db_mod.init_db()
+    email_notifier.reset_email_cooldown()
+    monkeypatch.setenv("ALERT_EMAIL_TO", "ops@gmail.com")
+    monkeypatch.setenv("SMTP_USER", "bot@gmail.com")
+    monkeypatch.setenv("SMTP_APP_PASSWORD", "secret-pw-123456")
+
+    client = TestClient(app)
+    admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+
+    mock_smtp_instance = MagicMock()
+    mock_smtp_cm = MagicMock()
+    mock_smtp_cm.__enter__.return_value = mock_smtp_instance
+    mock_smtp_cm.__exit__.return_value = False
+
+    with patch("backend.email_notifier.smtplib.SMTP", return_value=mock_smtp_cm):
+        res = client.post(
+            "/api/admin/monitor/test-email",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+
+    assert res.status_code == 200
+    data = res.json()
+    assert data["email_result"]["sent"] is True
+    assert data["email_alert"]["configured"] is True
+    assert "secret-pw-123456" not in res.text

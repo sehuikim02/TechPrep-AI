@@ -134,7 +134,7 @@ devops-copilot/
 | `GET` | `/api/admin/automation/expiring-bookmark-topics` | 30일 경과·만료 임박 기사 중 북마크 인기 주제 추출 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `POST` | `/api/admin/diagnostics/smoke-check` | **배포 화면 실시간 헬스체크** (`playwright_browser` ➔ `http_fallback` 자동 전환) | Admin Only |
 | `POST` | `/api/healthcheck/ai-diagnosis` | 라이브 점검 투어 결과 기반 **AI 진단 요약 및 권장 조치** 생성 (LLM 장애 시 규칙 폴백) | Admin Only |
-| `GET/POST` | `/api/admin/monitor/status`, `/api/admin/monitor/run-now`, `/api/admin/monitor/config`, `/api/admin/monitor/ack` | **내장 자동 점검·알림 모니터** (주기 감시 ON/OFF·간격, 즉시 점검, 미확인 알림/이력 조회·확인 처리) | Admin Only |
+| `GET/POST` | `/api/admin/monitor/status`, `/api/admin/monitor/run-now`, `/api/admin/monitor/config`, `/api/admin/monitor/ack`, `/api/admin/monitor/test-email` | **내장 자동 점검·알림 모니터 & Gmail SMTP 즉시 알림** (주기 감시 ON/OFF·간격, 즉시 점검, 미확인 알림/이력 조회·확인, 이상 조건 시 Gmail 발송 및 테스트 발송) | Admin Only |
 | `POST` | `/api/integrations/n8n/notion` | AI 멘토 답변을 **Notion API(`v1/pages`)**로 직접 아카이브 (미설정 시 안전 안내 반환) | Admin Only |
 | `GET/POST` | `/api/admin/integrations/n8n/status`, `/api/admin/integrations/n8n/test` | `NOTION_TOKEN`·`NOTION_DATABASE_ID`/`PAGE_ID` 설정 상태 조회 및 샘플 저장 테스트 | Admin Only |
 | `GET/POST` | `/api/admin/stats`, `/api/admin/users/*`, `/api/admin/logs/*` | 관제탑 지표, 회원 권한 제어(`admin` 최상단 고정)·일괄 승인, 로그인/사용 감사 로그 | Admin Only |
@@ -200,6 +200,9 @@ tail -n 5 logs/mcp_calls.log
 | `NOTION_TOKEN` | (미설정 시 안전 안내 반환) | Notion Internal Integration Secret (`ntn_...` / `secret_...`) |
 | `NOTION_DATABASE_ID` | (택1) | 아카이브 대상 Notion Database ID |
 | `NOTION_PAGE_ID` | (택1) | DB 대신 상위 Page 하위에 생성할 경우 Notion Page ID |
+| `ALERT_EMAIL_TO` | (미설정 시 안전 건너뜀) | 자동 점검 이상 조건(`needs_attention: true`) 발생 시 수신할 Gmail 주소 |
+| `SMTP_USER` | (미설정 시 안전 건너뜀) | 발신용 Gmail 주소 (Google 앱 비밀번호 발급 계정) |
+| `SMTP_APP_PASSWORD` | (미설정 시 안전 건너뜀) | Google 계정 2단계 인증 후 발급한 16자리 앱 비밀번호 |
 | `CREWAI_TRACING_ENABLED` / `CREWAI_DISABLE_TELEMETRY` / `OTEL_SDK_DISABLED` | `false` / `true` / `true` | CrewAI 원격 OTLP·대화형 블로킹 방지 설정 |
 
 ### 🔗 Notion API 직접 아카이브 연결 가이드 (`admin` 전용)

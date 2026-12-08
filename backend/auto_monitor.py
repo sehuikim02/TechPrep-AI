@@ -20,6 +20,10 @@ from backend.database import (
     is_postgres,
     list_daily_ai_report_dates,
 )
+from backend.email_notifier import (
+    get_email_alert_status,
+    send_monitor_alert_email,
+)
 
 ALLOWED_INTERVAL_MINUTES = (5, 15, 30, 60)
 DEFAULT_INTERVAL_MINUTES = 15
@@ -365,10 +369,30 @@ def run_auto_monitor_check(
                     (run_id, checked_at, alert["severity"], alert["check_key"], alert["message"]),
                 )
 
+    email_notification: Dict[str, Any]
+    if eval_res["needs_attention"]:
+        try:
+            email_notification = send_monitor_alert_email(eval_res, triggered_by=triggered_by)
+        except Exception as exc:
+            email_notification = {
+                "sent": False,
+                "skipped": False,
+                "reason": "unexpected_error",
+                "message": f"이메일 알림 처리 중 예외 ({exc.__class__.__name__})",
+            }
+    else:
+        email_notification = {
+            "sent": False,
+            "skipped": True,
+            "reason": "no_attention_needed",
+            "message": "이상 조건 없음(발송 생략)",
+        }
+
     return {
         "run_id": run_id,
         "checked_at": checked_at,
         "triggered_by": triggered_by,
+        "email_notification": email_notification,
         **eval_res,
     }
 
@@ -404,6 +428,7 @@ def get_monitor_status_snapshot(recent_limit: int = 10) -> Dict[str, Any]:
 
     return {
         "config": cfg,
+        "email_alert": get_email_alert_status(),
         "latest_run": run_rows[0] if run_rows else None,
         "unacknowledged_count": len(unread_rows),
         "unacknowledged_alerts": unread_rows,
