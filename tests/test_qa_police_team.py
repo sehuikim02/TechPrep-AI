@@ -1,0 +1,106 @@
+import hashlib
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from backend import database as db_mod
+from backend import qa_police_team
+from backend.main import app
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_qa_police_endpoints_reject_non_admin_with_403():
+    db_mod.init_db()
+    client = TestClient(app)
+
+    user_token = db_mod.create_access_token({"sub": "qa_regular_user", "role": "user", "api_status": "approved"})
+    with patch(
+        "backend.main.get_user_by_username",
+        return_value={"id": 995, "username": "qa_regular_user", "role": "user", "api_status": "approved"},
+    ):
+        assert client.post("/api/admin/qa/police-review", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
+        assert client.get("/api/admin/qa/review-top3", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
+
+
+def test_police_three_officers_individual_and_round1_no_code_modification(tmp_path):
+    project_root = Path("/home/aws01/devops-copilot")
+    main_py = project_root / "backend" / "main.py"
+    front_html = project_root / "frontend" / "index.html"
+
+    before_main_hash = _sha256(main_py)
+    before_front_hash = _sha256(front_html)
+
+    # 1. 제1형사: TEST 01 & TEST 03
+    detective = qa_police_team.run_detective_input_and_resilience(
+        front_html.read_text(encoding="utf-8"),
+        main_py.read_text(encoding="utf-8"),
+    )
+    assert detective["officer_id"] == "detective_1"
+    assert len(detective["assigned_tests"]) == 2
+
+    # 2. 제2감식관: TEST 02 (375px)
+    inspector = qa_police_team.run_inspector_mobile_375(front_html.read_text(encoding="utf-8"))
+    assert inspector["officer_id"] == "inspector_2"
+    assert inspector["checks_summary"]["viewport_meta"] is True
+
+    # 3. 제3감사관 겸 팀장: TEST 04 + TOP 3 판정
+    chief = qa_police_team.run_auditor_secrets_and_chief(project_root, detective, inspector)
+    assert chief["auditor_report"]["officer_id"] == "auditor_3"
+    assert chief["auditor_report"]["status"] == "PASS"
+    assert len(chief["non_goals"]) >= 1
+
+    # 4. 1라운드 실행: 앱 코드 무수정 + review_top3.md 생성 검증
+    out_md = tmp_path / "review_top3.md"
+    report = qa_police_team.run_qa_police_review(project_root=project_root, output_path=out_md)
+
+    assert _sha256(main_py) == before_main_hash
+    assert _sha256(front_html) == before_front_hash
+    assert out_md.exists()
+    md_content = out_md.read_text(encoding="utf-8")
+    assert "1순위 허점 한 줄 요약" in md_content
+    assert "반려 사유 TOP 3" in md_content
+    assert "Non-Goals" in md_content
+    assert len(report["officers"]) == 3
+
+
+def test_qa_police_admin_api_and_frontend_sync():
+    db_mod.init_db()
+    client = TestClient(app)
+    admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+
+    res_post = client.post(
+        "/api/admin/qa/police-review",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert res_post.status_code == 200
+    body = res_post.json()
+    assert len(body["officers"]) == 3
+    assert Path("/home/aws01/devops-copilot/review_top3.md").exists()
+
+    res_get = client.get(
+        "/api/admin/qa/review-top3",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert res_get.status_code == 200
+    get_body = res_get.json()
+    assert get_body["exists"] is True
+    assert "반려 사유 TOP 3" in get_body["markdown"]
+
+    frontend_html = Path("/home/aws01/devops-copilot/frontend/index.html").read_text(encoding="utf-8")
+    root_html = Path("/home/aws01/devops-copilot/index.html").read_text(encoding="utf-8")
+    assert frontend_html == root_html
+    for token in (
+        'id="adm-qa-police-card"',
+        'id="btn-qa-police-review"',
+        'id="adm-qa-verdict-badge"',
+        'id="adm-qa-officers-grid"',
+        'id="adm-qa-top1-flaw"',
+        'id="adm-qa-top3-list"',
+        "/api/admin/qa/police-review",
+        "/api/admin/qa/review-top3",
+    ):
+        assert token in frontend_html, f"Missing QA police UI token: {token}"

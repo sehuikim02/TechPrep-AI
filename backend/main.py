@@ -1315,6 +1315,36 @@ async def admin_send_monitor_test_email(
     )
     return {"email_result": email_result, "email_alert": email_alert}
 
+
+@app.post("/api/admin/qa/police-review")
+async def admin_run_qa_police_review(
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] PBL 09 경찰 AI 3인 팀을 출동시켜 4종 깨부수기 점검 후 review_top3.md를 발급합니다(코드 무수정)."""
+    from backend.qa_police_team import run_qa_police_review
+
+    report = await asyncio.to_thread(run_qa_police_review)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="QA_POLICE_REVIEW",
+        status="SUCCESS",
+        details=f"verdict={report.get('verdict')}, top3={len(report.get('top3_rejections') or [])}",
+    )
+    return report
+
+
+@app.get("/api/admin/qa/review-top3")
+async def admin_get_qa_review_top3(
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 발급된 review_top3.md 반려장 파일 내용을 조회합니다."""
+    from backend.qa_police_team import read_review_top3
+
+    return await asyncio.to_thread(read_review_top3)
+
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
     req: Optional[ArticleCleanupRequest] = None,

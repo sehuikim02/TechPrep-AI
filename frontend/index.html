@@ -1331,6 +1331,9 @@
                 if (typeof loadAdminMonitorStatus === 'function') {
                     loadAdminMonitorStatus();
                 }
+                if (typeof loadAdminQaReviewTop3 === 'function') {
+                    loadAdminQaReviewTop3();
+                }
             } else {
                 if (viewDashboard) viewDashboard.classList.remove('hidden');
                 if (btnDash) btnDash.className = activeBtnClass;
@@ -2577,6 +2580,130 @@ ${r.content}
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span>테스트 알림 메일 발송</span>';
+                }
+            }
+        }
+
+        function renderAdminQaPoliceReport(report) {
+            const verdictBadge = document.getElementById('adm-qa-verdict-badge');
+            const officersGrid = document.getElementById('adm-qa-officers-grid');
+            const top1Box = document.getElementById('adm-qa-top1-flaw');
+            const top3List = document.getElementById('adm-qa-top3-list');
+            const mdBox = document.getElementById('adm-qa-review-md');
+
+            const officers = Array.isArray(report.officers) ? report.officers : [];
+            const top3 = Array.isArray(report.top3_rejections) ? report.top3_rejections : [];
+            const verdict = String(report.verdict || 'REJECT');
+
+            if (verdictBadge) {
+                if (verdict.startsWith('PASS')) {
+                    verdictBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                } else {
+                    verdictBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
+                }
+                verdictBadge.textContent = verdict;
+            }
+
+            if (officersGrid) {
+                officersGrid.innerHTML = officers.map(off => {
+                    const isPass = off.status === 'PASS';
+                    const cardCls = isPass
+                        ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+                        : 'bg-rose-50/70 border-rose-200 text-rose-900';
+                    const stBadge = isPass
+                        ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-600 text-white">PASS</span>'
+                        : '<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-600 text-white">REJECT</span>';
+                    const tests = Array.isArray(off.assigned_tests) ? off.assigned_tests.join(' · ') : '';
+                    const cnt = Array.isArray(off.findings) ? off.findings.length : 0;
+                    return `
+                        <div class="p-3 rounded-xl border ${cardCls} space-y-1 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-extrabold truncate">${escapeHtml(off.name || '')}</span>
+                                ${stBadge}
+                            </div>
+                            <div class="text-[11px] opacity-80">${escapeHtml(tests)}</div>
+                            <div class="text-[11px] font-bold">적발: ${cnt}건</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (top1Box) {
+                top1Box.classList.remove('hidden');
+                top1Box.innerHTML = `<span class="font-extrabold">🎯 1순위 허점 한 줄 요약:</span> ${escapeHtml(report.top1_flaw_summary || '')}`;
+            }
+
+            if (top3List) {
+                if (top3.length === 0) {
+                    top3List.innerHTML = '<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">적발된 반려 사유가 없습니다.</div>';
+                } else {
+                    top3List.innerHTML = top3.map(item => `
+                        <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200 space-y-1 text-xs">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-extrabold text-[10px]">TOP ${Number(item.rank)} · ${escapeHtml(item.severity || '')}</span>
+                                <span class="font-mono text-[10px] font-bold text-rose-800">${escapeHtml(item.test_id || '')}</span>
+                                <span class="font-extrabold text-slate-900">${escapeHtml(item.title || '')}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700">${escapeHtml(item.detail || '')}</p>
+                            <p class="text-[11px] font-semibold text-indigo-800 bg-indigo-50/80 px-2 py-1 rounded-lg border border-indigo-100">
+                                2라운드 통과 조건: ${escapeHtml(item.round2_pass_condition || '')}
+                            </p>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (mdBox && report.review_top3_markdown) {
+                mdBox.classList.remove('hidden');
+                mdBox.textContent = report.review_top3_markdown;
+            }
+        }
+
+        async function loadAdminQaReviewTop3() {
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}/api/admin/qa/review-top3`, {
+                    headers: getAuthHeaders()
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                const mdBox = document.getElementById('adm-qa-review-md');
+                const verdictBadge = document.getElementById('adm-qa-verdict-badge');
+                if (data.exists && data.markdown) {
+                    if (verdictBadge) {
+                        verdictBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200';
+                        verdictBadge.textContent = `반려장 발급됨 (${data.updated_at || ''})`;
+                    }
+                    if (mdBox) {
+                        mdBox.classList.remove('hidden');
+                        mdBox.textContent = data.markdown;
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load review_top3.md:', err);
+            }
+        }
+
+        async function runAdminQaPoliceReview() {
+            const btn = document.getElementById('btn-qa-police-review');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>경찰 AI 3인 감식 중...</span>';
+            }
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}/api/admin/qa/police-review`, {
+                    method: 'POST',
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok) {
+                    renderAdminQaPoliceReport(data);
+                }
+            } catch (err) {
+                console.error('QA police review failed:', err);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-shield-halved text-xs"></i> <span>1라운드 경찰 AI 3인 출동 (코드 수정 금지)</span>';
                 }
             }
         }
@@ -6243,6 +6370,41 @@ ${r.content}
                             <div class="text-xs text-slate-400 italic">점검 이력을 불러오는 중...</div>
                         </div>
                     </div>
+                </div>
+
+                <!-- Card D: PBL 09 경찰 AI 3인 팀 · 깨부수기 4종 검사 & 1라운드 반려장(TOP 3) -->
+                <div id="adm-qa-police-card" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-300/40 text-rose-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-shield text-base"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-slate-900 flex items-center flex-wrap gap-2">
+                                    <span>🚓 경찰 AI 3인 팀 · 깨부수기 4종 검사 & 1라운드 반려장(TOP 3)</span>
+                                    <span id="adm-qa-verdict-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">출동 대기</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">Admin Only</span>
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    제1형사(TEST 01·03), 제2감식관(TEST 02 375px), 제3감사관 겸 팀장(TEST 04 비밀값·TOP 3 판정)이 코드 수정 없이 합동 감식 후 <code>review_top3.md</code>를 발급합니다.
+                                </p>
+                            </div>
+                        </div>
+                        <button
+                            id="btn-qa-police-review"
+                            type="button"
+                            onclick="runAdminQaPoliceReview()"
+                            class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-700 hover:from-rose-700 hover:to-indigo-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50 shrink-0"
+                        >
+                            <i class="fa-solid fa-shield-halved text-xs"></i>
+                            <span>1라운드 경찰 AI 3인 출동 (코드 수정 금지)</span>
+                        </button>
+                    </div>
+
+                    <div id="adm-qa-officers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                    <div id="adm-qa-top1-flaw" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs"></div>
+                    <div id="adm-qa-top3-list" class="space-y-2"></div>
+                    <pre id="adm-qa-review-md" class="hidden p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-[11px] overflow-x-auto max-h-60 custom-scrollbar whitespace-pre-wrap"></pre>
                 </div>
             </div>
         </div>
