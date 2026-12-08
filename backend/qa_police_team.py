@@ -125,7 +125,7 @@ def run_inspector_mobile_375(frontend_html: str) -> Dict[str, Any]:
 
     has_viewport_meta = 'name="viewport"' in frontend_html and "width=device-width" in frontend_html
     has_body_overflow_x = "overflow-x-hidden" in frontend_html
-    fixed_wide_matches = re.findall(r"(?:min-w-\[(\d+)px\]|w-\[(\d+)px\])", frontend_html)
+    fixed_wide_matches = re.findall(r"(?<![a-z0-9-]:)(?:min-w-\[(\d+)px\]|w-\[(\d+)px\])", frontend_html)
     wide_px_values = [
         int(a or b)
         for (a, b) in fixed_wide_matches
@@ -361,7 +361,7 @@ def run_qa_police_review(
     chief = run_auditor_secrets_and_chief(root, detective, inspector)
 
     officers = [detective, inspector, chief["auditor_report"]]
-    verdict = "REJECT (1라운드 반려)" if chief["top3_rejections"] else "PASS"
+    verdict = "REJECT (1라운드 반려)" if chief["top3_rejections"] else "COMPLETED"
 
     report: Dict[str, Any] = {
         "reviewed_at": _kst_now_str(),

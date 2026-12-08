@@ -11,7 +11,7 @@ from typing import Dict, List, Optional
 from fastapi import FastAPI, HTTPException, Header, Request, Depends, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
 
 from backend.database import (
     init_db,
@@ -2035,12 +2035,19 @@ class InterviewContextPayload(BaseModel):
     target_role: Optional[str] = None
 
 class ChatRequest(BaseModel):
-    message: str
+    message: str = Field(..., min_length=1, max_length=2000)
     room_id: Optional[str] = None
     context_topic: Optional[str] = None
     skip_rag: Optional[bool] = False
     mode: Optional[str] = None
     article_context: Optional[InterviewContextPayload] = None
+
+    @field_validator("message")
+    @classmethod
+    def validate_non_blank_message(cls, v: str) -> str:
+        if not v or not v.strip():
+            raise ValueError("질문 내용은 공백일 수 없습니다.")
+        return v
 
 
 INTERVIEW_ANSWER_SYSTEM_INSTRUCTION = """당신은 IT 대기업 10년 차 시니어 DevOps / 백엔드 / 클라우드 면접관이자 TechPrep-AI 실무 모범답안 코치입니다.

@@ -109,7 +109,7 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+<body class="bg-gradient-to-br from-slate-50 via-indigo-50/40 to-sky-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden selection:bg-indigo-500 selection:text-white">
 
     <!-- Top Navigation Header -->
     <header id="top-main-header" class="hidden border-b border-indigo-100/80 bg-white/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4 shadow-sm">
@@ -571,7 +571,9 @@
                             <input 
                                 type="text" 
                                 id="chat-input" 
-                                placeholder="면접관에게 질문하기... (예: K8s 롤링배포)" 
+                                maxlength="2000"
+                                oninput="updateChatInputCounter()"
+                                placeholder="면접관에게 질문하기... (최대 2000자)" 
                                 class="flex-1 bg-slate-50 border border-slate-200 focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-100 transition"
                                 autocomplete="off"
                             >
@@ -583,6 +585,10 @@
                                 <i class="fa-solid fa-paper-plane text-xs"></i>
                             </button>
                         </form>
+                        <div id="chat-input-hint" class="mt-1 flex items-center justify-between text-[10px] text-slate-400 px-1">
+                            <span>공백·2,000자 초과 입력은 자동 차단됩니다.</span>
+                            <span id="chat-input-counter" class="font-mono">0 / 2000</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2596,7 +2602,7 @@ ${r.content}
             const verdict = String(report.verdict || 'REJECT');
 
             if (verdictBadge) {
-                if (verdict.startsWith('PASS')) {
+                if (verdict.startsWith('PASS') || verdict.startsWith('COMPLETED')) {
                     verdictBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
                 } else {
                     verdictBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-200';
@@ -4880,6 +4886,30 @@ ${r.content}
             return scored.slice(0, 2).map(s => s.art);
         }
 
+        let lastFailedChatRetry = null;
+
+        function updateChatInputCounter() {
+            const input = document.getElementById('chat-input');
+            const counter = document.getElementById('chat-input-counter');
+            if (!input || !counter) return;
+            const len = input.value.length;
+            counter.textContent = `${len} / 2000`;
+            if (len >= 1900) {
+                counter.className = 'font-mono text-amber-600 font-bold';
+            } else {
+                counter.className = 'font-mono text-slate-400';
+            }
+        }
+
+        function retryLastChatMessage() {
+            if (!lastFailedChatRetry || !lastFailedChatRetry.message) return;
+            const input = document.getElementById('chat-input');
+            if (!input) return;
+            input.value = lastFailedChatRetry.message;
+            updateChatInputCounter();
+            handleChatSubmit(null, lastFailedChatRetry.directOptions || null);
+        }
+
         async function handleChatSubmit(e, directOptions = null) {
             if (e && typeof e.preventDefault === 'function') {
                 e.preventDefault();
@@ -4889,6 +4919,10 @@ ${r.content}
             if (!input || input.disabled) return;
             const message = input.value.trim();
             if (!message) return;
+            if (message.length > 2000) {
+                appendChatMessage('model', '⚠️ 입력 길이는 최대 2,000자까지 허용됩니다. 질문을 줄여서 다시 시도해 주세요.', '입력 검증 방어 (Input Guard)', null, false, null);
+                return;
+            }
 
             // 전용 모범답안 모드 여부 판별 (버튼 클릭 시에만 활성화, 일반 자유 질문은 기존 RAG 코치 유지)
             let isInterviewMode = Boolean(
@@ -4919,9 +4953,18 @@ ${r.content}
                 saveChatRooms();
             }
 
-            // 2. Append Loading Skeleton
+            // 2. Append Loading Skeleton + 3초 초과 지연 안내 타이머
             const loadingId = 'loading-' + Date.now();
             appendLoadingSkeleton(loadingId);
+            const slowNoticeTimer = setTimeout(() => {
+                const skel = document.getElementById(loadingId);
+                if (skel) {
+                    const noticeEl = skel.querySelector('span, p, div');
+                    if (noticeEl) {
+                        noticeEl.textContent = '준비 중 / 응답이 지연되고 있습니다. 잠시만 기다려 주세요...';
+                    }
+                }
+            }, 3000);
 
             try {
                 let reply = null;
@@ -4929,10 +4972,17 @@ ${r.content}
                 let references = null;
                 let ragUsed = false;
                 let routeReason = "";
+                let backendTimedOut = false;
 
                 let uiAction = null;
 
-                // 1. Render 또는 로컬 백엔드 호출 시도 (RAG & Session 헤더 포함)
+                // 1. Render 또는 로컬 백엔드 호출 시도 (AbortController 15초 타임아웃)
+                const chatAbortController = new AbortController();
+                const chatTimeoutMs = isInterviewMode ? 20000 : 15000;
+                const chatTimeoutId = setTimeout(() => {
+                    backendTimedOut = true;
+                    chatAbortController.abort();
+                }, chatTimeoutMs);
                 try {
                     const chatHeaders = { 
                         'Content-Type': 'application/json',
@@ -4965,7 +5015,7 @@ ${r.content}
                         method: 'POST',
                         headers: chatHeaders,
                         body: JSON.stringify(requestBody),
-                        signal: AbortSignal.timeout(isInterviewMode ? 20000 : 6000)
+                        signal: chatAbortController.signal
                     });
 
                     if (response.ok) {
@@ -5000,6 +5050,22 @@ ${r.content}
                     }
                 } catch (netErr) {
                     console.log('Backend /api/chat unreachable. Running client-side fallback engine.');
+                    lastFailedChatRetry = { message, directOptions };
+                    if (backendTimedOut) {
+                        removeLoadingSkeleton(loadingId);
+                        const box = document.getElementById('chat-messages');
+                        if (box) {
+                            const retryDiv = document.createElement('div');
+                            retryDiv.className = 'p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs space-y-2';
+                            retryDiv.innerHTML = '<div class="font-bold">⏱️ 응답이 15초를 초과해 준비 중 안내로 전환되었습니다.</div><button type="button" onclick="retryLastChatMessage()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition">다시 시도</button>';
+                            box.appendChild(retryDiv);
+                            box.scrollTop = box.scrollHeight;
+                        }
+                        return;
+                    }
+                } finally {
+                    clearTimeout(chatTimeoutId);
+                    clearTimeout(slowNoticeTimer);
                 }
 
                 // 2. GitHub Pages 모드 또는 서버 응답 없을 때: 전용 모범답안 모드 vs 기존 클라이언트 RAG 분기

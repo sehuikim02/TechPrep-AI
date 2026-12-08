@@ -88,7 +88,11 @@ def test_qa_police_admin_api_and_frontend_sync():
     assert res_get.status_code == 200
     get_body = res_get.json()
     assert get_body["exists"] is True
-    assert "반려 사유 TOP 3" in get_body["markdown"]
+    assert "COMPLETED" in get_body["markdown"]
+
+    assert body["verdict"] == "COMPLETED"
+    assert body["top3_rejections"] == []
+    assert all(off["status"] == "PASS" for off in body["officers"])
 
     frontend_html = Path("/home/aws01/devops-copilot/frontend/index.html").read_text(encoding="utf-8")
     root_html = Path("/home/aws01/devops-copilot/index.html").read_text(encoding="utf-8")
@@ -104,3 +108,25 @@ def test_qa_police_admin_api_and_frontend_sync():
         "/api/admin/qa/review-top3",
     ):
         assert token in frontend_html, f"Missing QA police UI token: {token}"
+
+
+def test_chat_request_rejects_over_2000_chars_and_blank_with_422():
+    db_mod.init_db()
+    client = TestClient(app)
+    admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+
+    # 1. 2001자 초장문 입력 -> 422
+    res_long = client.post(
+        "/api/chat",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={"message": "a" * 2001},
+    )
+    assert res_long.status_code == 422
+
+    # 2. 공백 전용 입력 -> 422
+    res_blank = client.post(
+        "/api/chat",
+        headers={"Authorization": f"Bearer {admin_token}"},
+        json={"message": "   \t\n  "},
+    )
+    assert res_blank.status_code == 422
