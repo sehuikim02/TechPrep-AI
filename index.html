@@ -2183,7 +2183,7 @@ ${r.content}
                 `;
                 return;
             }
-            box.innerHTML = list.slice(0, 3).map((item, idx) => {
+            box.innerHTML = list.slice(0, 5).map((item, idx) => {
                 const mode = String(item.trigger_mode || 'manual');
                 const modeBadge = mode === 'startup'
                     ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">자동(부팅)</span>'
@@ -2193,11 +2193,11 @@ ${r.content}
                 const totalDel = Number(item.total_deleted_count ?? ((Number(item.json_deleted_count || 0)) + (Number(item.db_deleted_count || 0))));
                 const titles = Array.isArray(item.sample_titles) ? item.sample_titles : [];
                 const titleSummary = titles.length > 0
-                    ? `<div class="text-[10px] text-slate-500 truncate mt-0.5">삭제 기사: ${titles.slice(0, 3).map(t => `'${escapeHtml(t)}'`).join(', ')}${titles.length > 3 ? ` 외 ${titles.length - 3}건` : ''}</div>`
-                    : `<div class="text-[10px] text-slate-400 mt-0.5">삭제 대상 없음 (남은 기사: ${Number(item.remaining_count || 0).toLocaleString()}건)</div>`;
+                    ? `<ul class="mt-1.5 space-y-0.5 pl-3 list-disc text-[11px] text-slate-600">${titles.slice(0, 5).map(t => `<li class="truncate">${escapeHtml(t)}</li>`).join('')}${titles.length > 5 ? `<li class="text-slate-400 list-none">외 ${titles.length - 5}건</li>` : ''}</ul>`
+                    : `<div class="text-[11px] text-slate-500 mt-1">삭제 대상 없음 · 현재 보존 기사 ${Number(item.remaining_count || 0).toLocaleString()}건</div>`;
                 const rowCls = idx === 0 ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50/80 border-slate-200';
                 return `
-                    <div class="p-2 rounded-xl border ${rowCls} text-xs">
+                    <div class="p-2.5 rounded-xl border ${rowCls} text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-1.5">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 ${modeBadge}
@@ -6009,30 +6009,29 @@ ${r.content}
                             <div>
                                 <h3 class="font-extrabold text-xs text-slate-800 flex items-center gap-1.5">
                                     <span>30일 경과 기사 자동 삭제 및 보존 주기 관제</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Retention 30d</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">자동 정리 (부팅 · 12h 주기)</span>
                                 </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">발행/수집일 기준 30일 경과 기사는 매 12시간마다 자동 영구 삭제되며, 삭제 전 대상 기사를 미리 확인하거나 즉시 실행할 수 있습니다.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">서버 부팅(startup) 및 매 12시간 주기 자동 정리가 주력으로 동작하며, 아래 사후 감사 로그에서 최근 실행 시각·삭제 건수·삭제된 기사 제목을 바로 확인할 수 있습니다.</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <button onclick="toggleArticleCleanupPreview()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5 border border-slate-200">
                                 <i class="fa-solid fa-eye text-xs text-slate-500"></i>
-                                <span>삭제 대상 미리보기</span>
-                            </button>
-                            <button id="adm-btn-run-cleanup" onclick="triggerManualArticleCleanup()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs">
-                                <i class="fa-solid fa-trash-can text-xs"></i>
-                                <span>즉시 삭제 실행</span>
+                                <span>삭제 대상 미리보기 (읽기 전용)</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- 사후 감사(Audit): 최근 자동/수동 삭제 실행 이력 -->
-                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
-                        <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                            <i class="fa-solid fa-clipboard-check text-amber-600"></i>
-                            <span>최근 자동/수동 삭제 실행 이력 (사후 감사)</span>
+                    <!-- 사후 감사(Audit) 메인 영역: 최근 자동 삭제 이력 -->
+                    <div class="pt-3 border-t border-slate-100 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-extrabold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-clipboard-check text-amber-600"></i>
+                                <span>최근 자동 삭제 이력 (실행 시각 · 삭제 건수 · 삭제된 기사 제목 목록)</span>
+                            </span>
+                            <span class="text-[10px] text-slate-400">북마크 기사 자동 보호</span>
                         </div>
-                        <div id="adm-cleanup-audit-history" class="space-y-1.5">
+                        <div id="adm-cleanup-audit-history" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar">
                             <div class="text-[11px] text-slate-400 italic">삭제 이력을 불러오는 중...</div>
                         </div>
                     </div>

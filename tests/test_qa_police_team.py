@@ -174,3 +174,5 @@ def test_article_cleanup_audit_history_and_preview_api():
     assert frontend_html == root_html
     assert 'id="adm-cleanup-audit-history"' in frontend_html
     assert "renderArticleCleanupAuditHistory" in frontend_html
+    assert 'id="adm-btn-run-cleanup"' not in frontend_html
+    assert "최근 자동 삭제 이력" in frontend_html
