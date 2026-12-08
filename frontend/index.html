@@ -1899,6 +1899,9 @@ ${r.content}
 
         function renderAdminStats(data) {
             const g = data.gemini_monitoring || {};
+            if (typeof renderArticleCleanupAuditHistory === 'function') {
+                renderArticleCleanupAuditHistory(data.article_cleanup_history || []);
+            }
             const t = data.token_usage || {};
             const o = data.overview || {};
 
@@ -2168,6 +2171,47 @@ ${r.content}
         // ==================== Article Retention & Cleanup Preview / Execute ====================
         let isArticleCleanupPreviewOpen = false;
 
+        function renderArticleCleanupAuditHistory(historyList) {
+            const box = document.getElementById('adm-cleanup-audit-history');
+            if (!box) return;
+            const list = Array.isArray(historyList) ? historyList : [];
+            if (list.length === 0) {
+                box.innerHTML = `
+                    <div class="text-[11px] text-slate-400 italic">
+                        아직 기록된 자동/수동 삭제 실행 이력이 없습니다.
+                    </div>
+                `;
+                return;
+            }
+            box.innerHTML = list.slice(0, 3).map((item, idx) => {
+                const mode = String(item.trigger_mode || 'manual');
+                const modeBadge = mode === 'startup'
+                    ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">자동(부팅)</span>'
+                    : mode === 'scheduler'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">자동(12h)</span>'
+                        : `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">수동(${escapeHtml(item.triggered_by || 'admin')})</span>`;
+                const totalDel = Number(item.total_deleted_count ?? ((Number(item.json_deleted_count || 0)) + (Number(item.db_deleted_count || 0))));
+                const titles = Array.isArray(item.sample_titles) ? item.sample_titles : [];
+                const titleSummary = titles.length > 0
+                    ? `<div class="text-[10px] text-slate-500 truncate mt-0.5">삭제 기사: ${titles.slice(0, 3).map(t => `'${escapeHtml(t)}'`).join(', ')}${titles.length > 3 ? ` 외 ${titles.length - 3}건` : ''}</div>`
+                    : `<div class="text-[10px] text-slate-400 mt-0.5">삭제 대상 없음 (남은 기사: ${Number(item.remaining_count || 0).toLocaleString()}건)</div>`;
+                const rowCls = idx === 0 ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50/80 border-slate-200';
+                return `
+                    <div class="p-2 rounded-xl border ${rowCls} text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${modeBadge}
+                                <span class="font-bold text-slate-800">${totalDel}건 삭제 완료</span>
+                                <span class="text-[10px] text-slate-500">(JSON ${Number(item.json_deleted_count || 0)}건 · DB ${Number(item.db_deleted_count || 0)}건)</span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-500">${escapeHtml(item.executed_at_utc || '')} / ${escapeHtml(item.executed_at_kst || '')}</span>
+                        </div>
+                        ${titleSummary}
+                    </div>
+                `;
+            }).join('');
+        }
+
         async function toggleArticleCleanupPreview() {
             const container = document.getElementById('adm-cleanup-preview-container');
             if (!container) return;
@@ -2195,15 +2239,23 @@ ${r.content}
                 });
                 const data = await res.json();
                 if (res.ok) {
+                    renderArticleCleanupAuditHistory(data.recent_cleanup_history || []);
                     if (countElem) countElem.textContent = `${data.cleanup_candidate_count || 0}건`;
                     if (cutoffElem) cutoffElem.textContent = `(기준일: ${data.cutoff_date || '30일 이전'})`;
 
                     const candidates = data.candidates || [];
                     if (candidates.length === 0) {
+                        const last = data.last_cleanup;
+                        const lastHint = last
+                            ? `<div class="text-[11px] text-slate-600 mt-1">최근 실행(${escapeHtml(last.executed_at_utc || '')}, ${escapeHtml(last.trigger_mode || '')}): <strong>${Number(last.total_deleted_count || 0)}건</strong> 처리 완료</div>`
+                            : '';
                         listElem.innerHTML = `
-                            <div class="text-center py-3 text-emerald-600 font-semibold text-xs flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-shield-check"></i>
-                                <span>30일 경과 삭제 대상 기사 없음 (모든 기사가 보존 기준 내에 있습니다)</span>
+                            <div class="text-center py-3 text-emerald-600 font-semibold text-xs flex flex-col items-center justify-center gap-1">
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-check"></i>
+                                    <span>30일 경과 삭제 대상 기사 없음 (모든 기사가 보존 기준 내에 있습니다)</span>
+                                </div>
+                                ${lastHint}
                             </div>
                         `;
                     } else {
@@ -5971,6 +6023,17 @@ ${r.content}
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                                 <span>즉시 삭제 실행</span>
                             </button>
+                        </div>
+                    </div>
+
+                    <!-- 사후 감사(Audit): 최근 자동/수동 삭제 실행 이력 -->
+                    <div class="pt-2 border-t border-slate-100 space-y-1.5">
+                        <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-clipboard-check text-amber-600"></i>
+                            <span>최근 자동/수동 삭제 실행 이력 (사후 감사)</span>
+                        </div>
+                        <div id="adm-cleanup-audit-history" class="space-y-1.5">
+                            <div class="text-[11px] text-slate-400 italic">삭제 이력을 불러오는 중...</div>
                         </div>
                     </div>
 

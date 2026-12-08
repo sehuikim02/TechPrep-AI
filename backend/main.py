@@ -7,7 +7,7 @@ import random
 import re
 import time
 import uuid
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 from fastapi import FastAPI, HTTPException, Header, Request, Depends, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -15,6 +15,8 @@ from pydantic import BaseModel, Field, field_validator
 
 from backend.database import (
     init_db,
+    get_db_cursor,
+    is_postgres,
     hash_password,
     verify_password,
     create_access_token,
@@ -475,6 +477,19 @@ def execute_article_cleanup(retention_days: int = 30, triggered_by: str = "SYSTE
     except Exception as log_err:
         print(f"⚠️ Failed to record cleanup usage log: {log_err}")
 
+    history_entry = None
+    try:
+        history_entry = record_article_cleanup_history(
+            triggered_by=triggered_by,
+            retention_days=retention_days,
+            json_deleted_count=total_deleted_articles,
+            db_deleted_count=db_deleted,
+            remaining_count=remaining_count,
+            sample_titles=deleted_titles_sample[:10],
+        )
+    except Exception as hist_err:
+        print(f"⚠️ Failed to record cleanup history: {hist_err}")
+
     return {
         "status": "success",
         "retention_days": retention_days,
@@ -483,8 +498,132 @@ def execute_article_cleanup(retention_days: int = 30, triggered_by: str = "SYSTE
         "db_deleted_count": db_deleted,
         "remaining_count": remaining_count,
         "affected_files": affected_files,
-        "deleted_titles_sample": deleted_titles_sample[:10]
+        "deleted_titles_sample": deleted_titles_sample[:10],
+        "last_cleanup": history_entry,
     }
+
+
+def ensure_article_cleanup_history_table() -> None:
+    """SQLite 및 PostgreSQL 모두에서 기사 자동/수동 삭제 사후 감사 이력 테이블을 보장합니다."""
+    use_pg = is_postgres()
+    with get_db_cursor() as cursor:
+        if use_pg:
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS article_cleanup_history (
+                id SERIAL PRIMARY KEY,
+                executed_at_utc TEXT NOT NULL,
+                executed_at_kst TEXT NOT NULL,
+                triggered_by TEXT NOT NULL,
+                trigger_mode TEXT NOT NULL,
+                retention_days INTEGER NOT NULL,
+                json_deleted_count INTEGER NOT NULL DEFAULT 0,
+                db_deleted_count INTEGER NOT NULL DEFAULT 0,
+                remaining_count INTEGER NOT NULL DEFAULT 0,
+                sample_titles_json TEXT
+            )
+            """)
+        else:
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS article_cleanup_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                executed_at_utc TEXT NOT NULL,
+                executed_at_kst TEXT NOT NULL,
+                triggered_by TEXT NOT NULL,
+                trigger_mode TEXT NOT NULL,
+                retention_days INTEGER NOT NULL,
+                json_deleted_count INTEGER NOT NULL DEFAULT 0,
+                db_deleted_count INTEGER NOT NULL DEFAULT 0,
+                remaining_count INTEGER NOT NULL DEFAULT 0,
+                sample_titles_json TEXT
+            )
+            """)
+
+
+def _resolve_cleanup_trigger_mode(triggered_by: str) -> str:
+    tb = (triggered_by or "").strip().upper()
+    if tb in ("SYSTEM_STARTUP", "STARTUP"):
+        return "startup"
+    if tb in ("SYSTEM_CRON", "SCHEDULER"):
+        return "scheduler"
+    return "manual"
+
+
+def record_article_cleanup_history(
+    triggered_by: str,
+    retention_days: int,
+    json_deleted_count: int,
+    db_deleted_count: int,
+    remaining_count: int,
+    sample_titles: List[str],
+) -> Dict[str, Any]:
+    """자동/수동 30일 경과 기사 삭제 결과를 SQLite/PostgreSQL 이력에 영구 기록합니다."""
+    ensure_article_cleanup_history_table()
+    now_utc = datetime.now(timezone.utc)
+    kst_tz = timezone(timedelta(hours=9))
+    utc_str = now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
+    kst_str = now_utc.astimezone(kst_tz).strftime("%Y-%m-%d %H:%M:%S KST")
+    trigger_mode = _resolve_cleanup_trigger_mode(triggered_by)
+    titles_list = [str(t) for t in (sample_titles or [])[:10]]
+    titles_json = json.dumps(titles_list, ensure_ascii=False)
+    ph = "%s" if is_postgres() else "?"
+
+    with get_db_cursor() as cursor:
+        cursor.execute(
+            f"INSERT INTO article_cleanup_history "
+            f"(executed_at_utc, executed_at_kst, triggered_by, trigger_mode, retention_days, "
+            f"json_deleted_count, db_deleted_count, remaining_count, sample_titles_json) "
+            f"VALUES ({ph}, {ph}, {ph}, {ph}, {ph}, {ph}, {ph}, {ph}, {ph})",
+            (
+                utc_str,
+                kst_str,
+                triggered_by,
+                trigger_mode,
+                int(retention_days),
+                int(json_deleted_count),
+                int(db_deleted_count),
+                int(remaining_count),
+                titles_json,
+            ),
+        )
+
+    return {
+        "executed_at_utc": utc_str,
+        "executed_at_kst": kst_str,
+        "triggered_by": triggered_by,
+        "trigger_mode": trigger_mode,
+        "retention_days": int(retention_days),
+        "json_deleted_count": int(json_deleted_count),
+        "db_deleted_count": int(db_deleted_count),
+        "total_deleted_count": int(json_deleted_count) + int(db_deleted_count),
+        "remaining_count": int(remaining_count),
+        "sample_titles": titles_list,
+    }
+
+
+def get_recent_article_cleanup_history(limit: int = 5) -> List[Dict[str, Any]]:
+    """최근 자동/수동 기사 삭제 사후 감사 이력을 최신순으로 반환합니다."""
+    ensure_article_cleanup_history_table()
+    ph = "%s" if is_postgres() else "?"
+    with get_db_cursor() as cursor:
+        cursor.execute(
+            f"SELECT id, executed_at_utc, executed_at_kst, triggered_by, trigger_mode, "
+            f"retention_days, json_deleted_count, db_deleted_count, remaining_count, sample_titles_json "
+            f"FROM article_cleanup_history ORDER BY id DESC LIMIT {ph}",
+            (int(limit),),
+        )
+        rows = cursor.fetchall()
+
+    results: List[Dict[str, Any]] = []
+    for r in rows:
+        d = dict(r)
+        try:
+            d["sample_titles"] = json.loads(d.get("sample_titles_json") or "[]")
+        except Exception:
+            d["sample_titles"] = []
+        d.pop("sample_titles_json", None)
+        d["total_deleted_count"] = int(d.get("json_deleted_count") or 0) + int(d.get("db_deleted_count") or 0)
+        results.append(d)
+    return results
 
 async def periodic_article_cleanup_worker():
     """백그라운드에서 주기적으로(12시간마다) 30일 경과 기사를 자동 청소하는 워커 루프"""
@@ -1041,6 +1180,14 @@ async def admin_get_article_cleanup_preview(
         }
     except Exception as ex:
         print(f"⚠️ [Cleanup Preview] Bookmarked topic enrichment skipped: {ex}")
+    try:
+        history = get_recent_article_cleanup_history(limit=5)
+        preview["recent_cleanup_history"] = history
+        preview["last_cleanup"] = history[0] if history else None
+    except Exception as hist_err:
+        print(f"⚠️ [Cleanup Preview] Cleanup history fetch skipped: {hist_err}")
+        preview["recent_cleanup_history"] = []
+        preview["last_cleanup"] = None
     return preview
 
 @app.get("/api/admin/automation/login-alert-rules")
@@ -1385,6 +1532,15 @@ async def admin_get_stats(admin: dict = Depends(require_admin_user), request: Re
         "remaining_tokens_est": remaining_tokens,
         "tokens_usage_percent": round(min(100.0, (total_tokens / daily_token_limit) * 100), 1),
     }
+
+    try:
+        cleanup_hist = get_recent_article_cleanup_history(limit=5)
+        stats["article_cleanup_history"] = cleanup_hist
+        stats["last_article_cleanup"] = cleanup_hist[0] if cleanup_hist else None
+    except Exception as hist_err:
+        print(f"⚠️ [Admin Stats] Cleanup history fetch skipped: {hist_err}")
+        stats["article_cleanup_history"] = []
+        stats["last_article_cleanup"] = None
 
     return stats
 

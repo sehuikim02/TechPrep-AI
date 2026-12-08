@@ -17,9 +17,9 @@
    - F12 디바이스 에뮬레이션(`375x812`) 전환 ➔ `document.documentElement.scrollWidth <= 375` 가로 스크롤 0건 및 카드/버튼 비겹침 확인
    - 📸 캡처: [screenshots/02_mobile_375_responsive.png](./screenshots/02_mobile_375_responsive.png)
 
-3. **20~30초 · 관리자 관제탑 `[실시간 헬스체크]` (`admin` 전용)**
-   - **관리자 관제탑** ➔ **`[실시간 헬스체크]`** 탭 전환
-   - **자동 점검·알림 모니터**(SMTP 587/465 + Resend HTTPS 443 폴백 상태 배지 & 테스트 발송) 및 **경찰 AI 3인 팀** **`COMPLETED`** 판정 확인
+3. **20~30초 · 관리자 관제탑 · 사후 감사 & 실시간 헬스체크 (`admin` 전용)**
+   - **관리자 관제탑** 기본 화면에서 **「30일 경과 기사 자동 삭제 및 보존 주기 관제」** 사후 감사(Audit) 이력(`#adm-cleanup-audit-history`: 실행 시각 UTC/KST, `startup`/`12h`/`manual`, 삭제 건수 및 대표 기사 제목 요약) 확인
+   - **`[실시간 헬스체크]`** 탭 전환 후 **자동 점검·알림 모니터**(SMTP 587/465 + Resend HTTPS 443 폴백) 및 **경찰 AI 3인 팀** **`COMPLETED`** 판정 확인
    - 📸 캡처: [screenshots/03_admin_healthcheck_completed.png](./screenshots/03_admin_healthcheck_completed.png)
 
 ---

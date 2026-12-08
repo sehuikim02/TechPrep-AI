@@ -130,3 +130,47 @@ def test_chat_request_rejects_over_2000_chars_and_blank_with_422():
         json={"message": "   \t\n  "},
     )
     assert res_blank.status_code == 422
+
+
+def test_article_cleanup_audit_history_and_preview_api():
+    from backend import main as main_mod
+
+    db_mod.init_db()
+    entry = main_mod.record_article_cleanup_history(
+        triggered_by="SYSTEM_STARTUP",
+        retention_days=30,
+        json_deleted_count=12,
+        db_deleted_count=3,
+        remaining_count=1850,
+        sample_titles=["Sample Expired Article 1", "Sample Expired Article 2"],
+    )
+    assert entry["trigger_mode"] == "startup"
+    assert entry["total_deleted_count"] == 15
+    assert "UTC" in entry["executed_at_utc"]
+    assert "KST" in entry["executed_at_kst"]
+
+    client = TestClient(app)
+    admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+
+    res_preview = client.get(
+        "/api/admin/articles/cleanup-preview?retention_days=30",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert res_preview.status_code == 200
+    preview_data = res_preview.json()
+    assert len(preview_data["recent_cleanup_history"]) >= 1
+    assert preview_data["last_cleanup"]["total_deleted_count"] == 15
+
+    res_stats = client.get(
+        "/api/admin/stats",
+        headers={"Authorization": f"Bearer {admin_token}"},
+    )
+    assert res_stats.status_code == 200
+    stats_data = res_stats.json()
+    assert len(stats_data["article_cleanup_history"]) >= 1
+
+    frontend_html = Path("/home/aws01/devops-copilot/frontend/index.html").read_text(encoding="utf-8")
+    root_html = Path("/home/aws01/devops-copilot/index.html").read_text(encoding="utf-8")
+    assert frontend_html == root_html
+    assert 'id="adm-cleanup-audit-history"' in frontend_html
+    assert "renderArticleCleanupAuditHistory" in frontend_html
