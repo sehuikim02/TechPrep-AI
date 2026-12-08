@@ -149,6 +149,17 @@ def test_article_cleanup_audit_history_and_preview_api():
     assert "UTC" in entry["executed_at_utc"]
     assert "KST" in entry["executed_at_kst"]
 
+    # 0건 실행은 기존 유효(15건) 이력을 덮어쓰거나 중복 누적하지 않아야 함
+    zero_entry = main_mod.record_article_cleanup_history(
+        triggered_by="admin",
+        retention_days=30,
+        json_deleted_count=0,
+        db_deleted_count=0,
+        remaining_count=1850,
+        sample_titles=[],
+    )
+    assert zero_entry["total_deleted_count"] == 15
+
     client = TestClient(app)
     admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
 
@@ -158,7 +169,7 @@ def test_article_cleanup_audit_history_and_preview_api():
     )
     assert res_preview.status_code == 200
     preview_data = res_preview.json()
-    assert len(preview_data["recent_cleanup_history"]) >= 1
+    assert len(preview_data["recent_cleanup_history"]) == 1
     assert preview_data["last_cleanup"]["total_deleted_count"] == 15
 
     res_stats = client.get(
@@ -167,7 +178,7 @@ def test_article_cleanup_audit_history_and_preview_api():
     )
     assert res_stats.status_code == 200
     stats_data = res_stats.json()
-    assert len(stats_data["article_cleanup_history"]) >= 1
+    assert len(stats_data["article_cleanup_history"]) == 1
 
     frontend_html = Path("/home/aws01/devops-copilot/frontend/index.html").read_text(encoding="utf-8")
     root_html = Path("/home/aws01/devops-copilot/index.html").read_text(encoding="utf-8")

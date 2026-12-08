@@ -2183,7 +2183,12 @@ ${r.content}
                 `;
                 return;
             }
-            box.innerHTML = list.slice(0, 5).map((item, idx) => {
+            const nonZero = list.filter(item => {
+                const total = Number(item.total_deleted_count ?? ((Number(item.json_deleted_count || 0)) + (Number(item.db_deleted_count || 0))));
+                return total > 0;
+            });
+            const displayList = (nonZero.length > 0 ? nonZero : list).slice(0, 1);
+            box.innerHTML = displayList.map((item, idx) => {
                 const mode = String(item.trigger_mode || 'manual');
                 const modeBadge = mode === 'startup'
                     ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">자동(부팅)</span>'

@@ -566,6 +566,25 @@ def record_article_cleanup_history(
     titles_list = [str(t) for t in (sample_titles or [])[:10]]
     titles_json = json.dumps(titles_list, ensure_ascii=False)
     ph = "%s" if is_postgres() else "?"
+    total_deleted = int(json_deleted_count) + int(db_deleted_count)
+
+    # 0건 실행은 DB 이력에 중복 적재하지 않고 기존 최신 유효 이력을 유지
+    if total_deleted == 0:
+        existing = get_recent_article_cleanup_history(limit=1)
+        if existing:
+            return existing[0]
+        return {
+            "executed_at_utc": utc_str,
+            "executed_at_kst": kst_str,
+            "triggered_by": triggered_by,
+            "trigger_mode": trigger_mode,
+            "retention_days": int(retention_days),
+            "json_deleted_count": 0,
+            "db_deleted_count": 0,
+            "total_deleted_count": 0,
+            "remaining_count": int(remaining_count),
+            "sample_titles": [],
+        }
 
     with get_db_cursor() as cursor:
         cursor.execute(
@@ -600,18 +619,28 @@ def record_article_cleanup_history(
     }
 
 
-def get_recent_article_cleanup_history(limit: int = 5) -> List[Dict[str, Any]]:
-    """최근 자동/수동 기사 삭제 사후 감사 이력을 최신순으로 반환합니다."""
+def get_recent_article_cleanup_history(limit: int = 1) -> List[Dict[str, Any]]:
+    """최근 자동/수동 기사 삭제 사후 감사 이력을 중복·0건 누적 없이 최신 1건(또는 지정 건수)만 반환합니다."""
     ensure_article_cleanup_history_table()
     ph = "%s" if is_postgres() else "?"
     with get_db_cursor() as cursor:
         cursor.execute(
             f"SELECT id, executed_at_utc, executed_at_kst, triggered_by, trigger_mode, "
             f"retention_days, json_deleted_count, db_deleted_count, remaining_count, sample_titles_json "
-            f"FROM article_cleanup_history ORDER BY id DESC LIMIT {ph}",
+            f"FROM article_cleanup_history "
+            f"WHERE (json_deleted_count + db_deleted_count) > 0 "
+            f"ORDER BY id DESC LIMIT {ph}",
             (int(limit),),
         )
         rows = cursor.fetchall()
+        if not rows:
+            cursor.execute(
+                f"SELECT id, executed_at_utc, executed_at_kst, triggered_by, trigger_mode, "
+                f"retention_days, json_deleted_count, db_deleted_count, remaining_count, sample_titles_json "
+                f"FROM article_cleanup_history ORDER BY id DESC LIMIT {ph}",
+                (int(limit),),
+            )
+            rows = cursor.fetchall()
 
     results: List[Dict[str, Any]] = []
     for r in rows:
@@ -1181,7 +1210,7 @@ async def admin_get_article_cleanup_preview(
     except Exception as ex:
         print(f"⚠️ [Cleanup Preview] Bookmarked topic enrichment skipped: {ex}")
     try:
-        history = get_recent_article_cleanup_history(limit=5)
+        history = get_recent_article_cleanup_history(limit=1)
         preview["recent_cleanup_history"] = history
         preview["last_cleanup"] = history[0] if history else None
     except Exception as hist_err:
@@ -1534,7 +1563,7 @@ async def admin_get_stats(admin: dict = Depends(require_admin_user), request: Re
     }
 
     try:
-        cleanup_hist = get_recent_article_cleanup_history(limit=5)
+        cleanup_hist = get_recent_article_cleanup_history(limit=1)
         stats["article_cleanup_history"] = cleanup_hist
         stats["last_article_cleanup"] = cleanup_hist[0] if cleanup_hist else None
     except Exception as hist_err:
