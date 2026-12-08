@@ -2636,7 +2636,13 @@ ${r.content}
 
             if (top1Box) {
                 top1Box.classList.remove('hidden');
-                top1Box.innerHTML = `<span class="font-extrabold">🎯 1순위 허점 한 줄 요약:</span> ${escapeHtml(report.top1_flaw_summary || '')}`;
+                if (verdict.startsWith('COMPLETED') || verdict.startsWith('PASS')) {
+                    top1Box.className = 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs';
+                    top1Box.innerHTML = `<span class="font-extrabold">✅ 2라운드 방어 완료 (${escapeHtml(verdict)}):</span> TEST 01~04 전원 PASS · 시연 준비 완료`;
+                } else {
+                    top1Box.className = 'p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs';
+                    top1Box.innerHTML = `<span class="font-extrabold">🎯 1순위 허점 한 줄 요약:</span> ${escapeHtml(report.top1_flaw_summary || '')}`;
+                }
             }
 
             if (top3List) {
@@ -2709,7 +2715,7 @@ ${r.content}
             } finally {
                 if (btn) {
                     btn.disabled = false;
-                    btn.innerHTML = '<i class="fa-solid fa-shield-halved text-xs"></i> <span>1라운드 경찰 AI 3인 출동 (코드 수정 금지)</span>';
+                    btn.innerHTML = '<i class="fa-solid fa-shield-halved text-xs"></i> <span>경찰 AI 3인 출동 (4종 재검증)</span>';
                 }
             }
         }
@@ -6463,7 +6469,7 @@ ${r.content}
                             class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-indigo-700 hover:from-rose-700 hover:to-indigo-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50 shrink-0"
                         >
                             <i class="fa-solid fa-shield-halved text-xs"></i>
-                            <span>1라운드 경찰 AI 3인 출동 (코드 수정 금지)</span>
+                            <span>경찰 AI 3인 출동 (4종 재검증)</span>
                         </button>
                     </div>
 

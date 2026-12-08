@@ -34,3 +34,6 @@ data/*.db
 tests/e2e/artifacts/*
 !tests/e2e/artifacts/.gitkeep
 .pytest_cache/
+
+# Local Safe Backups
+backups/
