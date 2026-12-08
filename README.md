@@ -20,14 +20,15 @@
 ### 1. 📰 기술 기사 피드 · 북마크 · 30일 자동 정리 & 미리보기
 - **5대 핵심 도메인 피드**: IT 트렌드, 클라우드 아키텍처, 인프라/DevOps, 보안/침해사고, AI/머신러닝 기사를 자동 수집(`collector/`)하고 기사별 실무 핵심 인사이트(`interview_insight`)를 제공합니다.
 - **대시보드 북마크 & 필터링**: 기사 카드 별표(★) 토글로 계정별 북마크를 저장·해제하며 상단 **`북마크만 보기`** 필터(0건 안전 안내 포함)를 지원합니다.
-- **30일 경과 기사 자동 정리 & 북마크 영구 보호**:
-  - 서버 기동 시 및 12시간 주기로 보관 주기(`ARTICLE_RETENTION_DAYS=30`)를 초과한 기사를 JSON 피드 및 DB에서 자동 정리하고 감사 로그(`ARTICLE_CLEANUP`)를 기록합니다.
-  - 관리자 관제탑에서 **삭제 대상 미리보기(Preview)** 와 수동 즉시 정리를 제공하며, **사용자가 북마크한 기사는 미리보기 및 실제 삭제 모두에서 일관되게 완전 제외(보호)** 됩니다.
+- **30일 경과 기사 자동 정리(24시간 주기) & 사후 감사(Audit) UI**:
+  - 서버 기동 시(`startup`) 및 **24시간(1일) 주기**로 보관 주기(`ARTICLE_RETENTION_DAYS=30`)를 초과한 기사를 JSON 피드 및 DB에서 자동 정리하고, `article_cleanup_history` 테이블에 실행 시각(UTC/KST)·주체·삭제 건수·대표 기사 제목을 기록합니다(`0건` 실행은 중복 적재 방지).
+  - 관리자 관제탑에서 **최근 자동 삭제 이력(최신 유효 1건)**을 메인 영역으로 상시 표시하며, **읽기 전용 삭제 대상 미리보기**에서 **사용자가 북마크한 기사는 일관되게 완전 제외(보호)** 됩니다.
 
 ### 2. 🤖 지능형 AI 멘토 챗봇 (Intent Routing & Agentic Navigation)
 - **선택적 RAG 라우팅**: 일상 대화·인사·진로 고민은 일반 대화(Bypass)로 자연스럽게 응답하고, 기술·도메인 질문에는 최신 IT 기사를 검색해 `RAG 활성` 모드로 정밀 답변합니다 (`gemini-2.5-flash` ➔ `gemini-3.5-flash-lite` ➔ REST 직접 호출 다중 폴백).
 - **Agentic Navigation (대시보드 자동 이동 & 하이라이트)**: *"AWS 관련 기사 찾아서 보여줘"* 요청 시 페이지를 자동 계산해 이동·스크롤하고 카드에 3초간 하이라이트(`.agentic-highlight`)를 표시합니다.
 - **문맥 되묻기(Pending) & 후보 선택 Quick Reply**: 키워드가 누락된 *"기사 보여줘"* 요청은 되묻기(`pending_action`) 후 후속 키워드 턴에서 즉시 이어 실행하며, 다중 후보 시 Quick Reply 버튼과 선택 강조(`.active-candidate`)를 제공합니다.
+- **챗봇 입력 방어 · 지연 안내 · 원클릭 재시도**: `#chat-input` `maxlength="2000"` 실시간 카운터 + 백엔드 `ChatRequest` `max_length=2000`/공백 거부(`422`), `3초` 초과 시 `'준비 중'` 안내, `AbortController` 15초 타임아웃 및 원클릭 `다시 시도` 버튼을 제공합니다.
 - **챗봇 패널 UX**: 마우스/터치 드래그 이동, 뷰포트 클램핑, 좌/우 도킹 전환, 최소화(`_`) 후 원래 좌표 복원 및 사용자별 격리 대화방(`Session`) 관리.
 
 ### 3. 🛡️ 인증 게이트 · 30분 세션 만료 & 자동 로그아웃
@@ -55,11 +56,14 @@
   - `daily_ai_reports` 테이블 날짜별 저장/재조회 및 `.md 저장` 다운로드 지원.
   - `renderMarkdownToHtml()`은 HTML 특수문자 선제 이스케이프(XSS 방어)를 유지한 채 중첩 `*`/`-` 불릿, `---` 구분선, **컬럼 정렬(`:---`, `:---:`, `---:`) 지원 마크다운 표(`| ... |`)**, 속성 없는 안전한 `<br>`/`<br/>` 줄바꿈을 깔끔하게 렌더링합니다.
 
-### 6. 🩺 배포 화면 실시간 헬스체크 (스모크 진단)
-- **관리자 전용 진단 API (`POST /api/admin/diagnostics/smoke-check`, [backend/smoke_diagnostics.py](./backend/smoke_diagnostics.py))**:
-  - **1순위 `playwright_browser` 모드**: 헤드리스 Chromium으로 대상 URL에 접속해 ① 메인 피드 로딩 및 기사 목록 표시, ② 챗봇 위젯 열기 및 입력창 표시, ③ 관리자 관제탑 ➔ `[오늘의 AI 리포트]` 뷰 렌더링, ④ `console.error`/`pageerror` 0건 여부, 단계별 소요 시간(ms), 최종 화면 **base64 PNG 스크린샷**을 수집합니다.
-  - **2순위 `http_fallback` 자동 안전 전환**: Render 컨테이너처럼 Chromium 바이너리나 메모리가 부족한 환경에서는 500 에러 없이 `urllib` 기반 HTTP·HTML 구조 및 `/api/status` 헬스체크로 자동 전환하고 진단 모드와 사유를 명확히 표시합니다.
-- **관제탑 UI 카드**: `[관제 현황]` 내 `배포 화면 실시간 헬스체크 (스모크 진단)` 카드에서 대상 URL(`Render` / `현재 서버` 프리셋 포함)을 지정해 실행하면 항목별 `PASS`/`WARN`/`FAIL` 배지, 소요 시간, 콘솔 에러 로그, 캡처된 스크린샷 미리보기를 즉시 확인할 수 있습니다.
+### 6. 🩺 배포 화면 실시간 헬스체크 · 내장 자동 모니터(60분) · 이메일 알림 · 경찰 AI 3인 팀 QA
+- **🎭 실제 Playwright 헤드리스 Chromium 검증 ([backend/playwright_runner.py](./backend/playwright_runner.py))**:
+  - 관제탑 `[실시간 헬스체크]` 탭에서 `playwright.async_api`로 실제 헤드리스 Chromium(`--no-sandbox --disable-dev-shm-usage --disable-gpu`, 동시 실행 락, `try...finally` 자원 해제)을 기동해 ① 메인 HTTP 200·DOM ② `pageerror`·`5xx` 0건 ③ 실제 `375x812` 가로 스크롤(`scrollWidth <= 375`) ④ 챗봇 빈 값·2,000자 방어를 검증하고 실제 캡처 스크린샷을 반환합니다. 실패 시 `error_type`·`error_detail`·`checked_paths`를 노출합니다.
+- **🔔 내장 자동 점검·알림 모니터(60분 고정) & Gmail SMTP / Resend HTTPS(443) 알림 ([backend/auto_monitor.py](./backend/auto_monitor.py), [backend/email_notifier.py](./backend/email_notifier.py))**:
+  - **60분 고정 주기**로 피드 기사 수·AI 리포트 가용성·Notion 연동·DB 무결성을 점검하고, `needs_attention: true` 감지 시 Gmail SMTP(`587` STARTTLS → 실패 시 `465` `SMTP_SSL` 폴백, 앱 비밀번호 공백 정규화, `errno`/`strerror` 상세 진단) 또는 Render SMTP 차단 대비 **Resend HTTPS(443)** 폴백(`RESEND_API_KEY`)으로 즉시 알림을 발송합니다(30분 쿨다운, 미설정 시 안전 건너뜀, 관제탑 `테스트 알림 메일 발송` 지원).
+- **🚓 PBL 09 경찰 AI 3인 팀 QA 검수 ([backend/qa_police_team.py](./backend/qa_police_team.py))**:
+  - 제1형사(`TEST 01·03`), 제2감식관(`TEST 02 375px`), 제3감사관 겸 팀장(`TEST 04 비밀값 0건 + TOP 3 판정`) 합동 감식으로 [review_top3.md](./review_top3.md), [qa_notes.md](./qa_notes.md), [demo_ready.md](./demo_ready.md), [screenshots/](./screenshots/)를 생성하고 2라운드 방어 후 최종 **`COMPLETED`** 판정을 검증했습니다.
+- **서버 스모크 진단 API ([backend/smoke_diagnostics.py](./backend/smoke_diagnostics.py))**: `POST /api/admin/diagnostics/smoke-check` 하위 호환 API를 유지합니다.
 
 ### 7. 📊 DB 기반 운영 자동화 2종 & 브라우저 `.json` 다운로드
 - **① 로그인 실패 급증 패턴 분석 및 보안 알림 규칙 생성 ([backend/db_automation.py](./backend/db_automation.py))**:
@@ -95,17 +99,26 @@ devops-copilot/
 │   ├── crew_pipeline.py                 # CrewAI 3단계 멀티 에이전트 감사 파이프라인 (원인별 진단 Fallback 포함)
 │   ├── db_automation.py                 # DB 운영 자동화 2종 (로그인 실패 패턴/알림 규칙, 만료·북마크 인기 주제)
 │   ├── db_mcp_server.py                 # 읽기 전용 안전 DB MCP 서버 + logs/mcp_calls.log '[MCP 경유]' 로깅
+│   ├── auto_monitor.py                  # 내장 자동 점검·알림 모니터 (60분 고정 주기)
+│   ├── email_notifier.py                # Gmail SMTP(587/465 폴백) + Resend HTTPS(443) 알림 발송기
+│   ├── qa_police_team.py                # PBL 09 경찰 AI 3인 팀 QA 검수 엔진 (review_top3.md 발급)
+│   ├── playwright_runner.py             # 실제 헤드리스 Chromium E2E 검증 & 스크린샷 캡처 엔진
 │   ├── smoke_diagnostics.py             # 배포 화면 실시간 스모크 진단 엔진 (Playwright ➔ HTTP Fallback)
 │   └── serve_all.py                     # 로컬 통합 개발/E2E 테스트 서버 (FastAPI + Frontend)
 ├── collector/                           # IT 뉴스 RSS 수집 및 실무 인사이트 정제 파이프라인
 ├── scripts/
 │   └── verify_db_mcp_client.py          # DB MCP Stdio Python 클라이언트 직접 호출 검증 스크립트
 ├── tests/
+│   ├── test_auto_monitor.py             # 자동 점검 모니터·SMTP 587/465·Resend HTTPS(443) 테스트 (10건)
+│   ├── test_qa_police_team.py           # 경찰 AI 3인 팀·2000자/공백 422·정리 이력·Playwright 실행기 테스트 (6건)
 │   ├── test_crew_pipeline.py            # CrewAI 파이프라인·타임아웃·에러 분류 단위 테스트 (10건)
 │   ├── test_db_automation.py            # DB 자동화 2종·MCP 읽기 전용/마스킹/로깅·JSON 다운로드 테스트 (4건)
 │   ├── test_session_expiration.py       # 30분 JWT 세션 만료·401 반환·비로그인 호환성 테스트 (4건)
-│   ├── test_smoke_diagnostics.py        # 실시간 헬스체크 권한·Playwright/HTTP Fallback 테스트 (4건)
+│   ├── test_smoke_diagnostics.py        # 실시간 헬스체크 권한·Playwright UI·HTTP Fallback 테스트 (5건)
 │   └── e2e/                             # Playwright E2E 통합 스위트 (run_e2e_tests.sh)
+├── render.yaml                          # Render 빌드/실행 설정 (PLAYWRIGHT_BROWSERS_PATH=0 Chromium 설치)
+├── review_top3.md / qa_notes.md / demo_ready.md # PBL 09 1·2라운드 QA 반려장·방어 노트·시연 준비 보고서
+├── screenshots/                         # 데스크톱·모바일 375px·관제탑 핵심 화면 캡처 3장
 ├── .agents/
 │   ├── skills/techprep-ai-safe-ops/     # SKILL.md 워크스페이스 스킬 심볼릭 링크
 │   ├── plugins/playwright-mcp/          # 프로젝트 전용 Playwright MCP 플러그인
@@ -134,7 +147,9 @@ devops-copilot/
 | `GET` | `/api/admin/automation/expiring-bookmark-topics` | 30일 경과·만료 임박 기사 중 북마크 인기 주제 추출 (`?download=true` `.json` 첨부 지원) | Admin Only |
 | `POST` | `/api/admin/diagnostics/smoke-check` | **배포 화면 실시간 헬스체크** (`playwright_browser` ➔ `http_fallback` 자동 전환) | Admin Only |
 | `POST` | `/api/healthcheck/ai-diagnosis` | 라이브 점검 투어 결과 기반 **AI 진단 요약 및 권장 조치** 생성 (LLM 장애 시 규칙 폴백) | Admin Only |
-| `GET/POST` | `/api/admin/monitor/status`, `/api/admin/monitor/run-now`, `/api/admin/monitor/config`, `/api/admin/monitor/ack`, `/api/admin/monitor/test-email` | **내장 자동 점검·알림 모니터 & Gmail SMTP 즉시 알림** (주기 감시 ON/OFF·간격, 즉시 점검, 미확인 알림/이력 조회·확인, 이상 조건 시 Gmail 발송 및 테스트 발송) | Admin Only |
+| `GET/POST` | `/api/admin/monitor/status`, `/api/admin/monitor/run-now`, `/api/admin/monitor/config`, `/api/admin/monitor/ack`, `/api/admin/monitor/test-email` | **내장 자동 점검·알림 모니터(60분 고정) & 이메일 알림** (SMTP 587/465·Resend HTTPS 443 폴백 및 테스트 발송) | Admin Only |
+| `GET/POST` | `/api/admin/qa/police-review`, `/api/admin/qa/review-top3` | **PBL 09 경찰 AI 3인 팀 4종 QA 점검** 및 `review_top3.md` 발급·조회 | Admin Only |
+| `GET/POST` | `/api/admin/qa/playwright-status`, `/api/admin/qa/playwright-run` | **실제 헤드리스 Chromium E2E 검증** 및 실측 스크린샷 반환 | Admin Only |
 | `POST` | `/api/integrations/n8n/notion` | AI 멘토 답변을 **Notion API(`v1/pages`)**로 직접 아카이브 (미설정 시 안전 안내 반환) | Admin Only |
 | `GET/POST` | `/api/admin/integrations/n8n/status`, `/api/admin/integrations/n8n/test` | `NOTION_TOKEN`·`NOTION_DATABASE_ID`/`PAGE_ID` 설정 상태 조회 및 샘플 저장 테스트 | Admin Only |
 | `GET/POST` | `/api/admin/stats`, `/api/admin/users/*`, `/api/admin/logs/*` | 관제탑 지표, 회원 권한 제어(`admin` 최상단 고정)·일괄 승인, 로그인/사용 감사 로그 | Admin Only |
@@ -160,12 +175,8 @@ cd ~/devops-copilot
 # 프론트엔드 정적 파일 동기화 확인
 diff -q frontend/index.html index.html && echo "HTML_SYNC_OK"
 
-# 전체 단위/통합 테스트 (22건: CrewAI, DB 자동화/MCP, 30분 세션 만료, 실시간 스모크 진단)
-/home/aws01/miniconda3/envs/antigravity/bin/pytest \
-  tests/test_crew_pipeline.py \
-  tests/test_db_automation.py \
-  tests/test_session_expiration.py \
-  tests/test_smoke_diagnostics.py -v
+# 전체 단위/통합 테스트 (53건)
+/home/aws01/miniconda3/envs/antigravity/bin/pytest tests/ --ignore=tests/e2e -v
 
 # 전체 Playwright E2E 스위트
 bash tests/e2e/run_e2e_tests.sh
@@ -205,6 +216,7 @@ tail -n 5 logs/mcp_calls.log
 | `SMTP_APP_PASSWORD` | (미설정 시 안전 건너뜀) | Google 계정 2단계 인증 후 발급한 16자리 앱 비밀번호 (공백 자동 정규화, 587 실패 시 465 SSL 자동 폴백) |
 | `RESEND_API_KEY` | (선택: SMTP 차단 시 폴백) | Render 등 SMTP(587/465) 차단 환경 대비 포트 443 HTTPS(`api.resend.com`) 발송용 API 키 |
 | `RESEND_FROM` | `onboarding@resend.dev` | Resend HTTPS 폴백 발신자 주소 |
+| `PLAYWRIGHT_BROWSERS_PATH` | `0` | Render 빌드 시 설치한 Chromium을 런타임 가상환경 내부에 보존 |
 | `CREWAI_TRACING_ENABLED` / `CREWAI_DISABLE_TELEMETRY` / `OTEL_SDK_DISABLED` | `false` / `true` / `true` | CrewAI 원격 OTLP·대화형 블로킹 방지 설정 |
 
 ### 🔗 Notion API 직접 아카이브 연결 가이드 (`admin` 전용)
