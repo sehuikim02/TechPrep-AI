@@ -25,8 +25,8 @@ from backend.email_notifier import (
     send_monitor_alert_email,
 )
 
-ALLOWED_INTERVAL_MINUTES = (5, 15, 30, 60)
-DEFAULT_INTERVAL_MINUTES = 15
+ALLOWED_INTERVAL_MINUTES = (60,)
+DEFAULT_INTERVAL_MINUTES = 60
 DEFAULT_MIN_ARTICLES = 5
 
 
@@ -110,12 +110,18 @@ def ensure_monitor_tables() -> None:
             )
             """)
 
-        cursor.execute("SELECT id FROM monitor_config WHERE id = 1")
-        if not cursor.fetchone():
+        cursor.execute("SELECT id, interval_minutes FROM monitor_config WHERE id = 1")
+        row = cursor.fetchone()
+        if not row:
             cursor.execute(
                 f"INSERT INTO monitor_config (id, enabled, interval_minutes, min_articles, updated_at) "
                 f"VALUES ({ph}, {ph}, {ph}, {ph}, {ph})",
                 (1, 1, DEFAULT_INTERVAL_MINUTES, DEFAULT_MIN_ARTICLES, now_str),
+            )
+        elif int(row["interval_minutes"]) != DEFAULT_INTERVAL_MINUTES:
+            cursor.execute(
+                f"UPDATE monitor_config SET interval_minutes = {ph}, updated_at = {ph} WHERE id = 1",
+                (DEFAULT_INTERVAL_MINUTES, now_str),
             )
 
 
@@ -148,10 +154,8 @@ def update_monitor_config(
     current = get_monitor_config()
 
     new_enabled = current["enabled"] if enabled is None else bool(enabled)
-    new_interval = current["interval_minutes"]
-    if interval_minutes is not None:
-        val = int(interval_minutes)
-        new_interval = max(1, min(val, 1440))
+    # 자동 감시 주기는 60분으로 고정
+    new_interval = DEFAULT_INTERVAL_MINUTES
     new_min_articles = current["min_articles"]
     if min_articles is not None:
         new_min_articles = max(1, min(int(min_articles), 10000))

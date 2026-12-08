@@ -2572,7 +2572,7 @@ ${r.content}
             const intervalSel = document.getElementById('adm-monitor-interval');
             const payload = {
                 enabled: enabledToggle ? Boolean(enabledToggle.checked) : true,
-                interval_minutes: intervalSel ? parseInt(intervalSel.value, 10) : 15
+                interval_minutes: 60
             };
             try {
                 const res = await fetch(`${BACKEND_BASE_URL}/api/admin/monitor/config`, {
@@ -6557,11 +6557,8 @@ ${r.content}
                                 <input id="adm-monitor-enabled" type="checkbox" checked onchange="updateAdminMonitorConfig()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
                                 <span>자동 감시</span>
                             </label>
-                            <select id="adm-monitor-interval" onchange="updateAdminMonitorConfig()" class="bg-white text-slate-800 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-300">
-                                <option value="5">5분 주기</option>
-                                <option value="15" selected>15분 주기</option>
-                                <option value="30">30분 주기</option>
-                                <option value="60">60분 주기</option>
+                            <select id="adm-monitor-interval" disabled title="자동 감시 주기는 60분으로 고정되어 있습니다." class="bg-slate-50 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-xl border border-slate-200 cursor-not-allowed">
+                                <option value="60" selected>60분 주기 (고정)</option>
                             </select>
                             <button
                                 id="btn-monitor-run-now"

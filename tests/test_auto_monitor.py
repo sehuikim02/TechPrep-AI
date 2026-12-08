@@ -65,7 +65,7 @@ def test_monitor_api_run_now_config_and_ack_flow():
     # Acknowledge any pre-existing unread alerts first for clean isolation
     client.post("/api/admin/monitor/ack", headers={"Authorization": f"Bearer {admin_token}"}, json={})
 
-    # 1. Update config (enabled=False, interval=30)
+    # 1. Update config (enabled=False, interval_minutes fixed at 60)
     res_cfg = client.post(
         "/api/admin/monitor/config",
         headers={"Authorization": f"Bearer {admin_token}"},
@@ -73,7 +73,7 @@ def test_monitor_api_run_now_config_and_ack_flow():
     )
     assert res_cfg.status_code == 200
     assert res_cfg.json()["config"]["enabled"] is False
-    assert res_cfg.json()["config"]["interval_minutes"] == 30
+    assert res_cfg.json()["config"]["interval_minutes"] == 60
 
     # 2. Trigger run-now with simulated abnormal feed (0 articles) & unconfigured Notion -> creates alerts
     with patch("backend.main.load_cached_articles", return_value=[]), \
@@ -98,11 +98,11 @@ def test_monitor_api_run_now_config_and_ack_flow():
     assert res_ack.json()["acknowledged_count"] >= 2
     assert res_ack.json()["status_snapshot"]["unacknowledged_count"] == 0
 
-    # Restore default enabled=True, interval=15
+    # Restore default enabled=True, interval=60
     client.post(
         "/api/admin/monitor/config",
         headers={"Authorization": f"Bearer {admin_token}"},
-        json={"enabled": True, "interval_minutes": 15},
+        json={"enabled": True, "interval_minutes": 60},
     )
 
 
