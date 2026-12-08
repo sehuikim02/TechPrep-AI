@@ -35,7 +35,7 @@ def _default_target_url() -> str:
 
 
 def _detect_chromium_binary() -> Dict[str, Any]:
-    """Playwright 패키지 및 Chromium 실행 바이너리 설치 여부를 가볍게 점검합니다."""
+    """Playwright 패키지 및 Chromium/Headless Shell 실행 바이너리 설치 여부를 점검합니다."""
     try:
         import playwright  # noqa: F401
         from playwright.async_api import async_playwright  # noqa: F401
@@ -44,36 +44,55 @@ def _detect_chromium_binary() -> Dict[str, Any]:
             "playwright_installed": False,
             "chromium_available": False,
             "reason": "playwright_not_installed",
+            "checked_paths": [],
             "message": "playwright 패키지가 설치되어 있지 않습니다. (pip install -r requirements.txt 필요)",
         }
 
-    # Playwright 기본 캐시 및 환경변수 경로 점검 (프로세스 기동 없이 빠르게 확인)
-    browsers_path = os.getenv("PLAYWRIGHT_BROWSERS_PATH")
+    browsers_path = (os.getenv("PLAYWRIGHT_BROWSERS_PATH") or "").strip()
     search_roots: List[Path] = []
-    if browsers_path and browsers_path != "0":
+    if browsers_path == "0":
+        search_roots.append(Path(playwright.__file__).resolve().parent / "driver" / "package" / ".local-browsers")
+    elif browsers_path:
         search_roots.append(Path(browsers_path))
-    search_roots.append(Path.home() / ".cache" / "ms-playwright")
-    search_roots.append(Path("/opt/render/.cache/ms-playwright"))
+    search_roots.extend([
+        Path(playwright.__file__).resolve().parent / "driver" / "package" / ".local-browsers",
+        Path.home() / ".cache" / "ms-playwright",
+        Path("/opt/render/.cache/ms-playwright"),
+        Path("/opt/render/project/src/.playwright"),
+        Path("/ms-playwright"),
+    ])
 
-    found_exec = False
+    checked_paths: List[str] = []
+    found_exec: Optional[str] = None
+    seen: set = set()
     for root in search_roots:
+        root_str = str(root)
+        if root_str in seen:
+            continue
+        seen.add(root_str)
+        checked_paths.append(root_str)
         if not root.exists():
             continue
-        for candidate in root.glob("chromium*/**/chrome"):
-            if candidate.is_file():
-                found_exec = True
+        for pattern in ("chromium*/**/chrome", "chromium*/**/chrome-headless-shell", "chromium_headless_shell*/**/chrome-headless-shell"):
+            for candidate in root.glob(pattern):
+                if candidate.is_file():
+                    found_exec = str(candidate)
+                    break
+            if found_exec:
                 break
         if found_exec:
             break
 
     return {
         "playwright_installed": True,
-        "chromium_available": found_exec,
+        "chromium_available": bool(found_exec),
+        "executable_path": found_exec,
+        "checked_paths": checked_paths,
         "reason": "ready" if found_exec else "chromium_missing_hint",
         "message": (
             "Playwright + Chromium 준비됨"
             if found_exec
-            else "Chromium 바이너리 경로가 감지되지 않았습니다. (python -m playwright install chromium 실행 필요)"
+            else f"Chromium 바이너리 경로가 감지되지 않았습니다 (탐색: {', '.join(checked_paths[:3])})."
         ),
     }
 
@@ -274,17 +293,37 @@ async def run_playwright_verification(
             return res
         except Exception as exc:
             err_text = str(exc)
+            detail_lines = [line.strip() for line in err_text.splitlines() if line.strip()]
+            detail_summary = " | ".join(detail_lines[:3])[:360] if detail_lines else exc.__class__.__name__
+
             is_missing_browser = (
                 "Executable doesn't exist" in err_text
                 or "playwright install" in err_text
-                or "Failed to launch" in err_text
             )
-            reason = "chromium_missing" if is_missing_browser else "execution_error"
-            remediation = (
-                "Render Build Command에 `python -m playwright install chromium`을 포함해 재배포하세요."
-                if is_missing_browser
-                else f"Chromium 실행 오류 ({exc.__class__.__name__}) — 저메모리/권한 환경을 확인하세요."
+            is_missing_libs = (
+                "error while loading shared libraries" in err_text
+                or "missing dependencies" in err_text
             )
+            if is_missing_browser:
+                reason = "chromium_missing"
+                remediation = (
+                    "Render Build Command에 `PLAYWRIGHT_BROWSERS_PATH=0 pip install -r requirements.txt && "
+                    "PLAYWRIGHT_BROWSERS_PATH=0 python -m playwright install chromium` 및 환경변수 `PLAYWRIGHT_BROWSERS_PATH=0`을 설정하세요."
+                )
+            elif is_missing_libs:
+                reason = "missing_system_libs"
+                remediation = (
+                    "컨테이너 OS에 Chromium 공유 라이브러리가 부족합니다. "
+                    "Docker 기반 Render 환경 또는 `playwright install-deps chromium`이 필요합니다."
+                )
+            else:
+                reason = "execution_error"
+                remediation = (
+                    f"Chromium 실행 오류({exc.__class__.__name__}) 상세 원인을 확인하고 "
+                    "저메모리/권한/브라우저 경로(PLAYWRIGHT_BROWSERS_PATH=0)를 점검하세요."
+                )
+
+            probe = _detect_chromium_binary()
             res = {
                 "ok": False,
                 "status": "ERROR",
@@ -292,7 +331,10 @@ async def run_playwright_verification(
                 "checked_at": _kst_now_str(),
                 "target_url": url,
                 "checks": checks,
-                "message": f"Playwright 실행 실패: {exc.__class__.__name__}",
+                "error_type": exc.__class__.__name__,
+                "error_detail": detail_summary,
+                "checked_paths": probe.get("checked_paths", []),
+                "message": f"Playwright 실행 실패 ({exc.__class__.__name__}): {detail_summary}",
                 "remediation": remediation,
             }
             _LAST_RESULT = res

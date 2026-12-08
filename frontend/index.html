@@ -2831,6 +2831,12 @@ ${r.content}
                 const metricsLine = (data && data.scroll_width_375 !== undefined && data.scroll_width_375 !== null)
                     ? `<div class="text-[11px] mt-1 font-mono">375px 실측 scrollWidth=${Number(data.scroll_width_375)}px · pageerror=${Number(data.page_errors_count || 0)}건 · http_5xx=${Number(data.http_5xx_count || 0)}건</div>`
                     : '';
+                const errDetailLine = (data && data.error_detail && !String(data.message || '').includes(data.error_detail))
+                    ? `<div class="text-[11px] mt-1 font-mono break-all text-rose-700">${escapeHtml(data.error_detail)}</div>`
+                    : '';
+                const pathsLine = (data && Array.isArray(data.checked_paths) && data.checked_paths.length > 0 && !isOk)
+                    ? `<div class="text-[10px] mt-1 font-mono text-slate-600 break-all">탐색 경로: ${escapeHtml(data.checked_paths.slice(0, 4).join(', '))}</div>`
+                    : '';
                 const remLine = (data && data.remediation)
                     ? `<div class="text-[11px] mt-1 font-semibold text-rose-800">조치 방법: ${escapeHtml(data.remediation)}</div>`
                     : '';
@@ -2839,11 +2845,13 @@ ${r.content}
                     <div class="flex items-center justify-between gap-2 flex-wrap">
                         <div class="flex items-center gap-2">
                             ${statusBadge}
-                            <span class="font-extrabold">${escapeHtml((data && data.message) || '검증 완료')}</span>
+                            <span class="font-extrabold break-words">${escapeHtml((data && data.message) || '검증 완료')}</span>
                         </div>
                         <span class="font-mono text-[10px] opacity-75">${escapeHtml((data && data.checked_at) || '')}</span>
                     </div>
                     ${metricsLine}
+                    ${errDetailLine}
+                    ${pathsLine}
                     ${remLine}
                 `;
             }

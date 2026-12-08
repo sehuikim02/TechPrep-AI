@@ -226,4 +226,25 @@ def test_playwright_runner_endpoints_reject_non_admin_and_handle_missing_chromiu
     assert res["ok"] is False
     assert res["status"] == "ERROR"
     assert res["reason"] == "chromium_missing"
+    assert res["error_type"] == "RuntimeError"
+    assert "Executable doesn't exist" in res["error_detail"]
+    assert "Executable doesn't exist" in res["message"]
+    assert isinstance(res["checked_paths"], list) and len(res["checked_paths"]) >= 1
     assert "playwright install chromium" in res["remediation"]
+
+    # 공유 라이브러리 누락 시 missing_system_libs 상세 원인 반환 검증
+    mock_pw_cm_lib = AsyncMock()
+    mock_pw_cm_lib.chromium.launch = AsyncMock(
+        side_effect=RuntimeError("BrowserType.launch: error while loading shared libraries: libnss3.so")
+    )
+
+    class _DummyAsyncPwLib:
+        async def start(self):
+            return mock_pw_cm_lib
+
+    with patch("playwright.async_api.async_playwright", return_value=_DummyAsyncPwLib()):
+        res_lib = asyncio.run(playwright_runner.run_playwright_verification(target_url="http://127.0.0.1:8000"))
+    assert res_lib["ok"] is False
+    assert res_lib["reason"] == "missing_system_libs"
+    assert "libnss3.so" in res_lib["error_detail"]
+    assert "libnss3.so" in res_lib["message"]
