@@ -187,6 +187,9 @@ def test_article_cleanup_audit_history_and_preview_api():
     assert "renderArticleCleanupAuditHistory" in frontend_html
     assert 'id="adm-btn-run-cleanup"' not in frontend_html
     assert "최근 자동 삭제 이력" in frontend_html
+    assert 'class="chat-loading-text' in frontend_html
+    assert "skel.querySelector('.chat-loading-text')" in frontend_html
+    assert "overflow-y-auto overflow-x-hidden" in frontend_html
 
 
 def test_playwright_runner_endpoints_reject_non_admin_and_handle_missing_chromium():

@@ -26,7 +26,7 @@
    - 원인이 되는 로직 블록만 정밀하게 타겟팅하여 수정합니다.
 2. **기존 핵심 기능 회귀 방지 (절대 깨뜨리지 말아야 할 기능 목록)**:
    - 🤖 **챗봇 엔진**: Intent Routing(RAG vs 일상 대화 Bypass), 키워드 누락 시 되묻기(Clarification), 후보 선택 Quick Reply, 대화방(Session) 관리.
-   - 🪟 **챗봇 UI**: 마우스 드래그 이동, 창 크기 변경 시 뷰포트 클램핑, 최소화(`_`) 후 복원(`+`) 시 원래 좌표 복귀.
+   - 🪟 **챗봇 UI**: 마우스 드래그 이동, 창 크기 변경 시 뷰포트 클램핑, 최소화(`_`) 후 복원(`+`) 시 원래 좌표 복귀, `#chat-messages` `overflow-x-hidden` 및 3초 지연 안내(`.chat-loading-text`) 말풍선 내부 정상 줄바꿈 유지.
    - 🧹 **30일 기사 자동 정리 & 사후 감사(Audit) UI**: 앱 기동 시(`startup`) 및 백그라운드 24시간(1일) 주기 실행을 주력으로 유지하며, 삭제 대상 기사 미리보기(읽기 전용), 감사 로그(`ARTICLE_CLEANUP`) 상세 요약 기록을 유지합니다. 또한 `article_cleanup_history` 테이블(`record_article_cleanup_history`, `get_recent_article_cleanup_history`)에서 `0건` 실행의 중복 적재를 방지하고 `/api/admin/stats`·`/api/admin/articles/cleanup-preview` 및 관제탑 `#adm-cleanup-audit-history`에 **가장 최신 유효 삭제 이력 1건**만 깔끔하게 표시하도록 유지합니다.
    - 🔖 **북마크 시스템 & 삭제 보호 정합성**: 대시보드 카드 토글, 상단 `북마크만 보기` 필터(0건 시 안내 문구). **사용자가 북마크한 기사는 30일 경과 대상 기사 미리보기(Preview) 및 실제 일괄 삭제(Cleanup) 모두에서 일관되게 완전 제외(보호)**되도록 연계 정합성 필수 유지.
    - 🎯 **TechPrep 면접·실무 체크포인트 (LLM 0회 호출 & 전용 모범답안 직답 모드)**: 메인 피드 카드 하단에는 카테고리별 고정 템플릿 및 중복 회색 키워드 태그 줄 없이 [collector/checkpoint_generator.py](./collector/checkpoint_generator.py)로 LLM 호출 0회 기반 기사별 고유 `interview_question` + `answer_keywords`(2~3개)를 생성·표시합니다(지명·행정명칭·일반 수식어 불용어 필터링 + 실제 기술/인프라 용어 우선 추출 적용). **`AI 멘토에게 모범답안 묻기 →`** 버튼 클릭 시 챗봇 API(`POST /api/chat`)에 `skip_rag: true`, `mode: "interview_answer"`, `article_context`를 전달해 RAG 검색 및 일반 되묻기 Fallback을 완전히 우회하고 **① 핵심 결론 ➔ ② 실무 설계·트레이드오프 분석 ➔ ③ 면접 답변 요약** 모범답안을 즉시 생성합니다(사용자가 챗봇에 직접 입력하는 자유 질문은 기존 RAG 코치 유지, 기사 검색 필터는 `item.keywords` + `item.answer_keywords` 모두 유지).

@@ -531,7 +531,7 @@
                 <!-- Main Messages View -->
                 <div class="flex-1 flex flex-col bg-slate-50/60 overflow-hidden w-full">
                     <!-- Messages Stream Area -->
-                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3.5 custom-scrollbar text-xs">
+                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto overflow-x-hidden space-y-3.5 custom-scrollbar text-xs">
                         <!-- Welcome Message -->
                         <div class="flex items-start space-x-2.5">
                             <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
@@ -5159,7 +5159,7 @@ ${r.content}
             const slowNoticeTimer = setTimeout(() => {
                 const skel = document.getElementById(loadingId);
                 if (skel) {
-                    const noticeEl = skel.querySelector('span, p, div');
+                    const noticeEl = skel.querySelector('.chat-loading-text');
                     if (noticeEl) {
                         noticeEl.textContent = '준비 중 / 응답이 지연되고 있습니다. 잠시만 기다려 주세요...';
                     }
@@ -5938,14 +5938,14 @@ ${r.content}
             const messagesContainer = document.getElementById('chat-messages');
             const loadDiv = document.createElement('div');
             loadDiv.id = loadingId;
-            loadDiv.className = "flex items-start space-x-2.5";
+            loadDiv.className = "flex items-start space-x-2.5 max-w-full";
             loadDiv.innerHTML = `
                 <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                     <i class="fa-solid fa-robot text-xs"></i>
                 </div>
-                <div class="bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3 shadow-xs text-slate-400 text-xs flex items-center space-x-2">
-                    <i class="fa-solid fa-circle-notch fa-spin text-indigo-500"></i>
-                    <span>최신 IT 기사 검색(RAG) 및 면접 코칭 생성 중...</span>
+                <div class="min-w-0 max-w-full bg-white border border-slate-200/90 rounded-2xl rounded-tl-xs p-3 shadow-xs text-slate-500 text-xs flex items-center space-x-2">
+                    <i class="fa-solid fa-circle-notch fa-spin text-indigo-500 shrink-0"></i>
+                    <span class="chat-loading-text leading-relaxed break-words">최신 IT 기사 검색(RAG) 및 면접 코칭 생성 중...</span>
                 </div>
             `;
             messagesContainer.appendChild(loadDiv);
