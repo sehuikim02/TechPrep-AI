@@ -2196,7 +2196,7 @@ ${r.content}
                 const modeBadge = mode === 'startup'
                     ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">자동(부팅)</span>'
                     : mode === 'scheduler'
-                        ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">자동(12h)</span>'
+                        ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold text-[10px]">자동(24h)</span>'
                         : `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold text-[10px]">수동(${escapeHtml(item.triggered_by || 'admin')})</span>`;
                 const totalDel = Number(item.total_deleted_count ?? ((Number(item.json_deleted_count || 0)) + (Number(item.db_deleted_count || 0))));
                 const titles = Array.isArray(item.sample_titles) ? item.sample_titles : [];
@@ -6151,9 +6151,9 @@ ${r.content}
                             <div>
                                 <h3 class="font-extrabold text-xs text-slate-800 flex items-center gap-1.5">
                                     <span>30일 경과 기사 자동 삭제 및 보존 주기 관제</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">자동 정리 (부팅 · 12h 주기)</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">자동 정리 (부팅 · 24h 주기)</span>
                                 </h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">서버 부팅(startup) 및 매 12시간 주기 자동 정리가 주력으로 동작하며, 아래 사후 감사 로그에서 최근 실행 시각·삭제 건수·삭제된 기사 제목을 바로 확인할 수 있습니다.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">서버 부팅(startup) 및 매 24시간(1일) 주기 자동 정리가 주력으로 동작하며, 아래 사후 감사 로그에서 최근 실행 시각·삭제 건수·삭제된 기사 제목을 바로 확인할 수 있습니다.</p>
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">

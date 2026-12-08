@@ -655,11 +655,11 @@ def get_recent_article_cleanup_history(limit: int = 1) -> List[Dict[str, Any]]:
     return results
 
 async def periodic_article_cleanup_worker():
-    """백그라운드에서 주기적으로(12시간마다) 30일 경과 기사를 자동 청소하는 워커 루프"""
+    """백그라운드에서 주기적으로(24시간/1일마다) 30일 경과 기사를 자동 청소하는 워커 루프"""
     while True:
         try:
-            # 12시간 대기
-            await asyncio.sleep(43200)
+            # 24시간(1일) 대기
+            await asyncio.sleep(86400)
             enabled, retention_days = get_article_cleanup_config()
             if enabled:
                 execute_article_cleanup(retention_days=retention_days, triggered_by="SYSTEM_CRON")
