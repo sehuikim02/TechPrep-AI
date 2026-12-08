@@ -1340,6 +1340,9 @@
                 if (typeof loadAdminQaReviewTop3 === 'function') {
                     loadAdminQaReviewTop3();
                 }
+                if (typeof loadAdminPlaywrightStatus === 'function') {
+                    loadAdminPlaywrightStatus();
+                }
             } else {
                 if (viewDashboard) viewDashboard.classList.remove('hidden');
                 if (btnDash) btnDash.className = activeBtnClass;
@@ -2773,6 +2776,132 @@ ${r.content}
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa-solid fa-shield-halved text-xs"></i> <span>경찰 AI 3인 출동 (4종 재검증)</span>';
+                }
+            }
+        }
+
+        async function loadAdminPlaywrightStatus() {
+            const badge = document.getElementById('adm-playwright-engine-badge');
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}/api/admin/qa/playwright-status`, {
+                    headers: getAuthHeaders()
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (badge) {
+                    if (data.is_running) {
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 animate-pulse';
+                        badge.textContent = 'Chromium 실행 중';
+                    } else if (data.playwright_installed && data.chromium_available) {
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                        badge.textContent = 'Chromium 준비됨';
+                    } else if (data.playwright_installed) {
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200';
+                        badge.textContent = 'Chromium 설치 확인 필요';
+                    } else {
+                        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200';
+                        badge.textContent = 'Playwright 미설치';
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to load Playwright status:', err);
+            }
+        }
+
+        function renderAdminPlaywrightResult(data) {
+            const container = document.getElementById('adm-playwright-result-container');
+            const summaryEl = document.getElementById('adm-playwright-summary');
+            const checksEl = document.getElementById('adm-playwright-checks-list');
+            const shotWrap = document.getElementById('adm-playwright-screenshot-wrap');
+            const shotImg = document.getElementById('adm-playwright-screenshot-img');
+
+            if (!container) return;
+            container.classList.remove('hidden');
+
+            const isOk = Boolean(data && data.ok);
+            const checks = Array.isArray(data && data.checks) ? data.checks : [];
+
+            if (summaryEl) {
+                const cls = isOk
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : 'bg-rose-50 border-rose-200 text-rose-900';
+                const statusBadge = isOk
+                    ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-extrabold text-[10px]">PASS</span>'
+                    : `<span class="px-2 py-0.5 rounded bg-rose-600 text-white font-extrabold text-[10px]">${escapeHtml((data && data.status) || 'FAIL')}</span>`;
+                const metricsLine = (data && data.scroll_width_375 !== undefined && data.scroll_width_375 !== null)
+                    ? `<div class="text-[11px] mt-1 font-mono">375px 실측 scrollWidth=${Number(data.scroll_width_375)}px · pageerror=${Number(data.page_errors_count || 0)}건 · http_5xx=${Number(data.http_5xx_count || 0)}건</div>`
+                    : '';
+                const remLine = (data && data.remediation)
+                    ? `<div class="text-[11px] mt-1 font-semibold text-rose-800">조치 방법: ${escapeHtml(data.remediation)}</div>`
+                    : '';
+                summaryEl.className = `p-3 rounded-xl border ${cls} text-xs`;
+                summaryEl.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2">
+                            ${statusBadge}
+                            <span class="font-extrabold">${escapeHtml((data && data.message) || '검증 완료')}</span>
+                        </div>
+                        <span class="font-mono text-[10px] opacity-75">${escapeHtml((data && data.checked_at) || '')}</span>
+                    </div>
+                    ${metricsLine}
+                    ${remLine}
+                `;
+            }
+
+            if (checksEl) {
+                if (checks.length === 0) {
+                    checksEl.innerHTML = '';
+                } else {
+                    checksEl.innerHTML = checks.map(c => {
+                        const pass = c.status === 'PASS';
+                        const badge = pass
+                            ? '<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white font-extrabold text-[10px]">PASS</span>'
+                            : '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white font-extrabold text-[10px]">FAIL</span>';
+                        return `
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-800">${escapeHtml(c.name || '')}</div>
+                                    <div class="text-[11px] text-slate-500 font-mono truncate">${escapeHtml(c.detail || '')}</div>
+                                </div>
+                                ${badge}
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (shotWrap && shotImg) {
+                if (data && data.screenshot_data_url && String(data.screenshot_data_url).startsWith('data:image/')) {
+                    shotWrap.classList.remove('hidden');
+                    shotImg.src = data.screenshot_data_url;
+                } else {
+                    shotWrap.classList.add('hidden');
+                    shotImg.removeAttribute('src');
+                }
+            }
+        }
+
+        async function runAdminPlaywrightCheck() {
+            const btn = document.getElementById('btn-run-playwright-check');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>Chromium 검증 실행 중...</span>';
+            }
+            try {
+                const res = await fetch(`${BACKEND_BASE_URL}/api/admin/qa/playwright-run`, {
+                    method: 'POST',
+                    headers: getAuthHeaders()
+                });
+                const data = await res.json().catch(() => ({ ok: false, status: 'ERROR', message: '응답 파싱 실패' }));
+                renderAdminPlaywrightResult(data);
+                await loadAdminPlaywrightStatus();
+            } catch (err) {
+                console.error('Playwright run failed:', err);
+                renderAdminPlaywrightResult({ ok: false, status: 'ERROR', message: '네트워크 오류로 Playwright 실행에 실패했습니다.' });
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-play text-xs"></i> <span>실제 Playwright 검증 실행</span>';
                 }
             }
         }
@@ -6307,78 +6436,48 @@ ${r.content}
 
             <!-- 3. Sub-view C: 실시간 헬스체크 (라이브 인터랙티브 점검 투어 + 서버 스모크 진단) -->
             <div id="adm-view-healthcheck" class="hidden p-6 overflow-y-auto space-y-6 custom-scrollbar flex-1 bg-slate-50/60">
-                <!-- Card A: 웹 화면 내부 라이브 인터랙티브 점검 투어 (Render 환경 완벽 대응) -->
-                <div class="bg-white rounded-2xl border border-indigo-200/80 shadow-xs p-5 space-y-4">
+                <!-- Card A: 실제 Playwright 헤드리스 브라우저 검증 (Chromium) -->
+                <div id="adm-playwright-runner-card" class="bg-white rounded-2xl border border-indigo-200/80 shadow-xs p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                         <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
-                                <i class="fa-solid fa-route text-base"></i>
+                            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                                <i class="fa-solid fa-masks-theater text-base"></i>
                             </div>
                             <div>
                                 <h3 class="text-sm md:text-base font-extrabold text-slate-900 flex items-center flex-wrap gap-2">
-                                    <span>웹 화면 라이브 인터랙티브 점검 투어</span>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200">Render 배포 화면 대응</span>
-                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-200">Real DOM Tour</span>
+                                    <span>🎭 실제 Playwright 헤드리스 브라우저 검증 (Chromium)</span>
+                                    <span id="adm-playwright-engine-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">엔진 확인 중</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">Admin Only</span>
                                 </h3>
                                 <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                                    서버에 Playwright 브라우저가 없는 Render 배포 환경에서도 현재 열려 있는 웹 화면 내부를 가상 포인터·하이라이트로 직접 순회(① 메인 피드·카드 ➔ ② 챗봇 열기·입력창 ➔ ③ 관제탑·AI 리포트 탭 ➔ ④ 백엔드 API 상태)하며 실시간 점검합니다.
+                                    백엔드에서 실제 헤드리스 Chromium(<code>--no-sandbox --disable-dev-shm-usage --disable-gpu</code>)을 기동해 ① 메인 HTTP 200·DOM ② 런타임 JS·5xx 오류 0건 ③ 실제 375x812 가로 스크롤 0건 ④ 챗봇 빈 값 방어를 검증하고 실제 스크린샷을 캡처합니다.
                                 </p>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                                <label for="adm-tour-speed" class="text-[11px] font-bold text-slate-600 pl-2">속도:</label>
-                                <select id="adm-tour-speed" class="bg-white text-slate-800 text-[11px] font-semibold px-2 py-1 rounded-lg border border-slate-200 focus:outline-hidden focus:ring-2 focus:ring-indigo-300">
-                                    <option value="750" selected>보통 (750ms)</option>
-                                    <option value="250">빠르게 (250ms)</option>
-                                    <option value="1250">천천히 시연 (1250ms)</option>
-                                </select>
-                            </div>
                             <button
-                                id="btn-start-live-tour"
+                                id="btn-run-playwright-check"
                                 type="button"
-                                onclick="startLiveInteractiveTour()"
+                                onclick="runAdminPlaywrightCheck()"
                                 class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 hover:from-indigo-700 hover:to-emerald-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm active:scale-95 disabled:opacity-50"
                             >
                                 <i class="fa-solid fa-play text-xs"></i>
-                                <span>라이브 인터랙티브 점검 투어 시작</span>
-                            </button>
-                            <button
-                                id="btn-stop-live-tour"
-                                type="button"
-                                onclick="stopLiveInteractiveTour()"
-                                class="hidden px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-xs"
-                            >
-                                <i class="fa-solid fa-stop text-xs"></i>
-                                <span>중단</span>
+                                <span>실제 Playwright 검증 실행</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- 4-Step Overview Chips -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 text-[11px]">
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
-                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">1</span>
-                            <span>메인 피드·기사 카드 확인</span>
+                    <div id="adm-playwright-result-container" class="hidden pt-3 border-t border-slate-100 space-y-3">
+                        <div id="adm-playwright-summary"></div>
+                        <div id="adm-playwright-checks-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+                        <div id="adm-playwright-screenshot-wrap" class="hidden space-y-1.5">
+                            <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-camera text-indigo-500"></i>
+                                <span>실제 헤드리스 Chromium 캡처 스크린샷</span>
+                            </div>
+                            <img id="adm-playwright-screenshot-img" alt="Playwright Captured Screenshot" class="w-full max-h-72 object-contain rounded-xl border border-slate-200 bg-slate-900/5" />
                         </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
-                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">2</span>
-                            <span>챗봇 열기·입력창 확인</span>
-                        </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
-                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">3</span>
-                            <span>관제탑·AI 리포트 탭 전환</span>
-                        </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-2 text-slate-700 font-semibold">
-                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 font-black text-[10px] flex items-center justify-center shrink-0">4</span>
-                            <span>백엔드 API·런타임 점검</span>
-                        </div>
-                    </div>
-
-                    <!-- Live Tour Summary & Step Results -->
-                    <div id="adm-live-tour-result-container" class="hidden pt-3 border-t border-slate-100">
-                        <div id="adm-live-tour-result-body"></div>
                     </div>
                 </div>
 

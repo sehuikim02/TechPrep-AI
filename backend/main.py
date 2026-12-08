@@ -1521,6 +1521,38 @@ async def admin_get_qa_review_top3(
 
     return await asyncio.to_thread(read_review_top3)
 
+
+@app.get("/api/admin/qa/playwright-status")
+async def admin_get_playwright_status(
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 실제 Playwright(Chromium) 헤드리스 검증 엔진 상태 및 최근 요약을 조회합니다."""
+    from backend.playwright_runner import get_playwright_status
+
+    return await asyncio.to_thread(get_playwright_status)
+
+
+@app.post("/api/admin/qa/playwright-run")
+async def admin_run_playwright_check(
+    request: Request,
+    admin: dict = Depends(require_admin_user),
+):
+    """[admin 전용] 실제 헤드리스 Chromium을 실행해 웹 화면 E2E 4종 검증 및 스크린샷 캡처를 수행합니다."""
+    from backend.playwright_runner import run_playwright_verification
+
+    auth_header = request.headers.get("authorization", "") if request else ""
+    bearer_token = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else None
+    result = await run_playwright_verification(auth_token=bearer_token)
+    client_ip = get_client_ip(request) if request else "unknown"
+    record_usage_log(
+        username=admin["username"],
+        ip=client_ip,
+        action="QA_PLAYWRIGHT_RUN",
+        status="SUCCESS" if result.get("ok") else "WARNING",
+        details=f"status={result.get('status')}, reason={result.get('reason')}",
+    )
+    return result
+
 @app.post("/api/admin/articles/cleanup")
 async def admin_trigger_article_cleanup(
     req: Optional[ArticleCleanupRequest] = None,

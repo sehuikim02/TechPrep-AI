@@ -210,20 +210,20 @@ def test_healthcheck_subview_separated_and_live_tour_markup_present():
     assert 'id="adm-n8n-status-badge"' in health_section
     assert 'id="btn-test-n8n-notion"' in health_section
 
-    # Live Interactive Inspection Tour controls & floating overlays
+    # Real Playwright Headless Browser Verification controls
     for token in (
-        'id="btn-start-live-tour"',
-        'id="adm-tour-speed"',
-        'id="adm-live-tour-result-container"',
-        'id="live-tour-spotlight"',
-        'id="live-tour-pointer"',
-        'id="live-tour-hud"',
-        "async function startLiveInteractiveTour()",
-        "exportLiveTourReport",
-        "copyLiveTourReport",
-        "/api/healthcheck/ai-diagnosis",
+        'id="adm-playwright-runner-card"',
+        'id="adm-playwright-engine-badge"',
+        'id="btn-run-playwright-check"',
+        'id="adm-playwright-result-container"',
+        'id="adm-playwright-checks-list"',
+        'id="adm-playwright-screenshot-img"',
+        "async function runAdminPlaywrightCheck()",
+        "async function loadAdminPlaywrightStatus()",
+        "/api/admin/qa/playwright-run",
+        "/api/admin/qa/playwright-status",
     ):
-        assert token in frontend_html, f"Missing expected live tour token: {token}"
+        assert token in frontend_html, f"Missing expected Playwright runner token: {token}"
 
 
 def test_healthcheck_ai_diagnosis_llm_and_rule_fallback():

@@ -38,7 +38,9 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     expect(page.locator("#adm-view-healthcheck")).to_be_visible()
     expect(page.locator("#adm-view-dashboard")).to_be_hidden()
     expect(page.locator("#adm-view-report")).to_be_hidden()
-    expect(page.locator("#btn-start-live-tour")).to_be_visible()
+    expect(page.locator("#adm-playwright-runner-card")).to_be_visible()
+    expect(page.locator("#adm-playwright-engine-badge")).to_be_visible()
+    expect(page.locator("#btn-run-playwright-check")).to_be_visible()
     expect(page.locator("#adm-n8n-status-badge")).to_be_visible()
     expect(page.locator("#btn-test-n8n-notion")).to_be_visible()
     page.click("#btn-test-n8n-notion")
@@ -62,32 +64,10 @@ def test_admin_healthcheck_subview_and_live_interactive_tour(page_with_telemetry
     page.click("#btn-subview-healthcheck")
     expect(page.locator("#adm-view-healthcheck")).to_be_visible()
 
-    # 4. Run Live Interactive Inspection Tour (fast speed = 250ms)
-    page.select_option("#adm-tour-speed", "250")
-    page.click("#btn-start-live-tour")
-
-    # Floating HUD should appear during the tour
-    expect(page.locator("#live-tour-hud")).to_be_visible(timeout=5000)
-
-    # Wait for tour completion and verify PASS summary inside #adm-view-healthcheck
-    overall_box = page.locator('[data-live-tour-overall="PASS"]')
-    expect(overall_box).to_be_visible(timeout=20000)
-    expect(page.locator("#adm-view-healthcheck")).to_be_visible()
-
-    step_cards = page.locator(".live-tour-step-card")
-    expect(step_cards).to_have_count(4)
-    for step_id in ("feed_and_cards", "chatbot_widget", "admin_and_report_tab", "backend_and_runtime"):
-        step_card = page.locator(f'.live-tour-step-card[data-tour-step-id="{step_id}"]')
-        expect(step_card).to_be_visible()
-        expect(step_card).to_have_attribute("data-tour-step-status", "PASS")
-        expect(step_card.locator(".live-tour-step-hint")).to_be_visible()
-
-    expect(page.locator("#adm-live-tour-ai-diagnosis")).to_be_visible(timeout=5000)
-    expect(page.locator("#btn-export-tour-json")).to_be_visible()
-    expect(page.locator("#btn-export-tour-txt")).to_be_visible()
-    expect(page.locator("#btn-copy-tour-report")).to_be_visible()
-    expect(page.locator("#adm-live-tour-log-list")).to_contain_text("투어 종료: PASS")
-    assert len(telemetry.page_errors) == 0, f"Unexpected page errors during live tour: {telemetry.page_errors}"
+    # 4. Verify Playwright Runner Panel is ready & interactive without errors
+    expect(page.locator("#adm-playwright-runner-card")).to_be_visible()
+    expect(page.locator("#btn-run-playwright-check")).to_be_enabled()
+    assert len(telemetry.page_errors) == 0, f"Unexpected page errors in healthcheck subview: {telemetry.page_errors}"
 
     # 5. Close Admin Modal & Verify 'AI 멘토에게 모범답안 묻기 →' triggers skip_rag / interview_answer direct mode
     page.locator("#admin-modal button[onclick='closeAdminModal()']").click()

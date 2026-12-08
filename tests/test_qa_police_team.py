@@ -187,3 +187,43 @@ def test_article_cleanup_audit_history_and_preview_api():
     assert "renderArticleCleanupAuditHistory" in frontend_html
     assert 'id="adm-btn-run-cleanup"' not in frontend_html
     assert "최근 자동 삭제 이력" in frontend_html
+
+
+def test_playwright_runner_endpoints_reject_non_admin_and_handle_missing_chromium():
+    import asyncio
+    from unittest.mock import AsyncMock
+    from backend import playwright_runner
+
+    db_mod.init_db()
+    client = TestClient(app)
+
+    user_token = db_mod.create_access_token({"sub": "pw_regular_user", "role": "user", "api_status": "approved"})
+    with patch(
+        "backend.main.get_user_by_username",
+        return_value={"id": 994, "username": "pw_regular_user", "role": "user", "api_status": "approved"},
+    ):
+        assert client.get("/api/admin/qa/playwright-status", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
+        assert client.post("/api/admin/qa/playwright-run", headers={"Authorization": f"Bearer {user_token}"}).status_code == 403
+
+    admin_token = db_mod.create_access_token({"sub": "admin", "role": "admin", "api_status": "approved"})
+    res_status = client.get("/api/admin/qa/playwright-status", headers={"Authorization": f"Bearer {admin_token}"})
+    assert res_status.status_code == 200
+    st = res_status.json()
+    assert "--no-sandbox" in st["low_mem_args"]
+    assert "--disable-dev-shm-usage" in st["low_mem_args"]
+    assert "--disable-gpu" in st["low_mem_args"]
+
+    # Chromium 미설치 시 가짜 통과 금지 & 명확한 chromium_missing + 조치 반환 검증
+    mock_pw_cm = AsyncMock()
+    mock_pw_cm.chromium.launch = AsyncMock(side_effect=RuntimeError("Executable doesn't exist at /root/.cache/ms-playwright"))
+
+    class _DummyAsyncPw:
+        async def start(self):
+            return mock_pw_cm
+
+    with patch("playwright.async_api.async_playwright", return_value=_DummyAsyncPw()):
+        res = asyncio.run(playwright_runner.run_playwright_verification(target_url="http://127.0.0.1:8000"))
+    assert res["ok"] is False
+    assert res["status"] == "ERROR"
+    assert res["reason"] == "chromium_missing"
+    assert "playwright install chromium" in res["remediation"]
