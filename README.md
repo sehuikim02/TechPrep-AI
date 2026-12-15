@@ -165,7 +165,7 @@ devops-copilot/
 ```bash
 cd ~/devops-copilot
 /home/aws01/miniconda3/envs/antigravity/bin/python backend/serve_all.py
-# -> http://127.0.0.1:8000 접속 (관리자 기본 계정: admin / admin1234)
+# -> http://127.0.0.1:8000 접속 
 ```
 
 ### 2. 단위 테스트 & 전체 Playwright E2E 테스트
