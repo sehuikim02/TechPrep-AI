@@ -1,17 +1,86 @@
 {
   "metadata": {
     "title": "TechPrep-AI: 개발자 취업 및 면접 대비 실시간 IT 트렌드 브리핑",
-    "last_updated": "2026-12-25 05:10:06 UTC",
-    "total_articles": 2745,
+    "last_updated": "2026-12-25 18:30:49 UTC",
+    "total_articles": 2670,
     "categories": {
-      "보안/침해사고": 448,
-      "AI/머신러닝": 1555,
-      "IT 트렌드": 323,
-      "인프라/DevOps": 157,
-      "클라우드 아키텍처": 262
+      "인프라/DevOps": 158,
+      "보안/침해사고": 442,
+      "AI/머신러닝": 1506,
+      "IT 트렌드": 308,
+      "클라우드 아키텍처": 256
     }
   },
   "articles": [
+    {
+      "title": "네이버클라우드 해킹 피해…공공기관 관리자 이메일·전화번호 유출",
+      "link": "https://www.etnews.com/20261226000001",
+      "source": "전자신문 (AI·SW)",
+      "published": "Sat, 26 Dec 2026 00:06:55 +0900",
+      "category": "인프라/DevOps",
+      "summary": "네이버클라우드가 운영하는 공공기관용 클라우드 서비스가 해킹 공격을 받아 일부 고객사 관리자의 이메일 주소와 전화번호가 유출됐다. 25일 네이버클라우드에 따르면 회사는 지난 23일 공공기관용 클라우드의 관리형 쿠버네티스 서비스(NKS)에서 외부 공격자의 비정상적인 접근 시도를 포착해 개인정보보호위원회와 한국인터넷진흥원(KISA) 등에 신고했다. 쿠버네티스는 ...",
+      "keywords": [
+        "해킹",
+        "이메일",
+        "공공기관용",
+        "네이버클라우드"
+      ],
+      "interview_question": "네이버클라우드와 해킹 중심의 '네이버클라우드 해킹 피해' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "answer_keywords": [
+        "네이버클라우드",
+        "해킹",
+        "로그 추적·접근 통제"
+      ],
+      "interview_insight": "네이버클라우드와 해킹 중심의 '네이버클라우드 해킹 피해' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "target_role": "정보보호 / 보안 관제",
+      "raw_snippet": "네이버클라우드가 운영하는 공공기관용 클라우드 서비스가 해킹 공격을 받아 일부 고객사 관리자의 이메일 주소와 전화번호가 유출됐다. 25일 네이버클라우드에 따르면 회사는 지난 23일 공공기관용 클라우드의 관리형 쿠버네티스 서비스(NKS)에서 외부 공격자의 비정상적인 접근 시도를 포착해 개인정보보호위원회와 한국인터넷진흥원(KISA) 등에 신고했다. 쿠버네티스는 애플리케이션과 실행 환경을 하나로 묶은 '컨테이너'를 여러 서버에 배포·관리하는 오픈소스"
+    },
+    {
+      "title": "휴가 없는 AI 해커에…호주, 연말연시 정부 온라인서비스 중단",
+      "link": "https://www.etnews.com/20261225000143",
+      "source": "전자신문 (AI·SW)",
+      "published": "Fri, 25 Dec 2026 21:05:53 +0900",
+      "category": "보안/침해사고",
+      "summary": "호주 정부가 연말연시 보안 인력 공백을 노린 사이버공격에 대비해 일부 온라인 행정서비스 운영을 중단했다. 인공지능(AI)을 활용한 해킹으로 사이버 위협이 커지자 국민 불편을 감수하고 선제적으로 공격 대상 자체를 줄이기로 했다. 25일 호주 정부와 외신 등을 종합하면 호주 재무부와 고용노사관계부, 증권투자위원회(ASIC), 국세청 등은 지난 23일부터 순차적...",
+      "keywords": [
+        "호주",
+        "연말연시",
+        "AI",
+        "일부"
+      ],
+      "interview_question": "AI와 보안 중심의 '휴가 없는 AI 해커에' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "answer_keywords": [
+        "AI",
+        "보안",
+        "위협 인텔리전스·탐지 자동화"
+      ],
+      "interview_insight": "AI와 보안 중심의 '휴가 없는 AI 해커에' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
+      "target_role": "보안 관제 / SecOps",
+      "raw_snippet": "호주 정부가 연말연시 보안 인력 공백을 노린 사이버공격에 대비해 일부 온라인 행정서비스 운영을 중단했다. 인공지능(AI)을 활용한 해킹으로 사이버 위협이 커지자 국민 불편을 감수하고 선제적으로 공격 대상 자체를 줄이기로 했다. 25일 호주 정부와 외신 등을 종합하면 호주 재무부와 고용노사관계부, 증권투자위원회(ASIC), 국세청 등은 지난 23일부터 순차적으로 일부 온라인 서비스 운영을 중단했다. 연말연시 연휴가 끝나는 내년 1월 4일 서비스를"
+    },
+    {
+      "title": "추미애 경기도정 출범 6개월…42조원 예산 확정·첨단산업 기반 확충",
+      "link": "https://www.etnews.com/20261225000059",
+      "source": "전자신문 (AI·SW)",
+      "published": "Fri, 25 Dec 2026 16:39:25 +0900",
+      "category": "AI/머신러닝",
+      "summary": "민선 9기 경기도가 재정위기 속에서 첨단산업 육성과 광역교통망 확충에 나섰다. 25일 경기도에 따르면 지난 7월 추미애 지사 취임 이후 6개월간 지방세제 개편을 추진하고, 8개 시를 연결하는 반도체 산업벨트 조성 전략을 마련했다. 경기남부광역철도 등 29개 철도사업이 국가계획안에 반영됐으며, 내년도 본예산은 42조2562억원으로 확정됐다. 주거·돌봄·안전 ...",
+      "keywords": [
+        "추미애",
+        "첨단산업",
+        "경기도정",
+        "출범"
+      ],
+      "interview_question": "첨단산업과 추미애 중심의 '추미애 경기도정 출범 6개월' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
+      "answer_keywords": [
+        "첨단산업",
+        "추미애",
+        "열관리·클러스터 스케일링"
+      ],
+      "interview_insight": "첨단산업과 추미애 중심의 '추미애 경기도정 출범 6개월' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
+      "target_role": "AI 인프라 / MLOps 엔지니어",
+      "raw_snippet": "민선 9기 경기도가 재정위기 속에서 첨단산업 육성과 광역교통망 확충에 나섰다. 25일 경기도에 따르면 지난 7월 추미애 지사 취임 이후 6개월간 지방세제 개편을 추진하고, 8개 시를 연결하는 반도체 산업벨트 조성 전략을 마련했다. 경기남부광역철도 등 29개 철도사업이 국가계획안에 반영됐으며, 내년도 본예산은 42조2562억원으로 확정됐다. 주거·돌봄·안전 분야에서도 인공지능(AI)을 활용한 행정서비스와 새로운 복지정책을 도입하는 등 도민 생활과"
+    },
     {
       "title": "美 전쟁부, 공세적 사이버 작전 확대…민간기업 참여 늘린다",
       "link": "https://www.etnews.com/20261225000046",
@@ -979,52 +1048,6 @@
       "raw_snippet": "인공지능(AI) 산업의 경쟁우위가 모델 자체의 성능보다 이를 둘러싼 시스템 설계 역량에 따라 갈릴 것이라는 전망이 나왔다. AI가 창출하는 경제적 가치가 기술 발전의 진정한 척도가 돼야 하며, 사업 가치 검증을 앞지르는 인프라 투자나 AI 발전 속도를 따라가지 못하는 인간 통제 역량은 위험 요인으로 분석됐다. 아룬 찬드라세카란 가트너 수석부사장급 애널리스트는 최근 전자신문과 인터뷰에서 “프런티어 AI의 진정한 차별화 요소는 지속적인 피드백과 학"
     },
     {
-      "title": "제조 AX, 무엇을 믿고 도입할 것인가 토론회",
-      "link": "https://www.etnews.com/20261223000437",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 23 Dec 2026 16:53:18 +0900",
-      "category": "IT 트렌드",
-      "summary": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 패널토론이 진행되고 있다.",
-      "keywords": [
-        "제조",
-        "AX",
-        "무엇을",
-        "믿고"
-      ],
-      "interview_question": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AX",
-        "무엇",
-        "엣지 수집·설비 이상예지"
-      ],
-      "interview_insight": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
-      "target_role": "스마트제조 / IoT 엔지니어",
-      "raw_snippet": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 패널토론이 진행되고 있다."
-    },
-    {
-      "title": "제조 AX, 무엇을 믿고 도입할 것인가 토론회",
-      "link": "https://www.etnews.com/20261223000435",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 23 Dec 2026 16:52:38 +0900",
-      "category": "IT 트렌드",
-      "summary": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 권향엽 더불어민주당 의원을 비롯한 참석자들이 기념촬영 하고 있다.",
-      "keywords": [
-        "제조",
-        "AX",
-        "무엇을",
-        "믿고"
-      ],
-      "interview_question": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AX",
-        "무엇",
-        "엣지 수집·설비 이상예지"
-      ],
-      "interview_insight": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
-      "target_role": "스마트제조 / IoT 엔지니어",
-      "raw_snippet": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 권향엽 더불어민주당 의원을 비롯한 참석자들이 기념촬영 하고 있다."
-    },
-    {
       "title": "PHP 8.2 연말 기술지원 종료 임박… 턱스케어, 기업 웹서비스 보안 공백 주의 당부",
       "link": "https://www.etnews.com/20261223000423",
       "source": "전자신문 (보안)",
@@ -1807,52 +1830,6 @@
       "raw_snippet": "기업 현장이 기술을 바라보는 시선이 빠르게 달라지고 있다. 화려한 미래 청사진이나 일회성 시연에 머무르기보다, 실제 업무 프로세스 속에서 끊김 없이 작동하고 보안과 데이터 신뢰성을 담보하는 '실행 가능한 기술'을 찾는 움직임이 뚜렷해졌다. 전자신문이 선정한 '2026년 하반기 혁신상품' 명단에는 이 같은 산업 현장의 절박함과 진화가 고스란히 투영돼 있다. AI 에이전트와 업무 플랫폼을 비롯해 통합 보안·제로트러스트·침해대응 솔루션, 데이터베이스"
     },
     {
-      "title": "[2026 하반기 혁신상품 대상] 아란타, 용역통제시스템 '위즈헬퍼원'",
-      "link": "https://www.etnews.com/20261218000390",
-      "source": "전자신문 (보안)",
-      "published": "Mon, 21 Dec 2026 18:00:00 +0900",
-      "category": "보안/침해사고",
-      "summary": "아란타가 개발한 위즈헬퍼원은 외부 용역업체의 원격작업을 중계하고, 작업 신청·승인부터 접근권한 관리, 작업 중 통제, 사후감사까지 직접 관리할 수 있도록 설계한 보안 솔루션이다. 공공기관에서 정보시스템 장애가 발생하면 외부 용역업체가 신속히 접속해 원인을 파악하고 복구해야 한다. 이때 기관은 조치에 필요한 접근을 허용하면서도 작업자가 어떤 시스템에 접속해 ...",
-      "keywords": [
-        "위즈헬퍼원",
-        "위즈헬퍼원은",
-        "외부",
-        "작업"
-      ],
-      "interview_question": "'아란타, 용역통제시스템 위즈헬퍼원'에서 선보인 위즈헬퍼원과 보안 기능을 프로덕션에 적용할 때 최소 권한·위협 탐지 관점에서 검토해야 할 트레이드오프는?",
-      "answer_keywords": [
-        "위즈헬퍼원",
-        "보안",
-        "아란타"
-      ],
-      "interview_insight": "'아란타, 용역통제시스템 위즈헬퍼원'에서 선보인 위즈헬퍼원과 보안 기능을 프로덕션에 적용할 때 최소 권한·위협 탐지 관점에서 검토해야 할 트레이드오프는?",
-      "target_role": "보안 / 정보보호 엔지니어",
-      "raw_snippet": "아란타가 개발한 위즈헬퍼원은 외부 용역업체의 원격작업을 중계하고, 작업 신청·승인부터 접근권한 관리, 작업 중 통제, 사후감사까지 직접 관리할 수 있도록 설계한 보안 솔루션이다. 공공기관에서 정보시스템 장애가 발생하면 외부 용역업체가 신속히 접속해 원인을 파악하고 복구해야 한다. 이때 기관은 조치에 필요한 접근을 허용하면서도 작업자가 어떤 시스템에 접속해 어디까지 작업할 수 있는지 관리해야 하는데, 위즈헬퍼원은 이같은 업무를 돕는다. 위즈헬퍼원"
-    },
-    {
-      "title": "[2026년 하반기 혁신상품 대상]와치텍, AI기반 통합관제 솔루션 '와치올(WatchAll)'",
-      "link": "https://www.etnews.com/20261218000386",
-      "source": "전자신문 (보안)",
-      "published": "Mon, 21 Dec 2026 18:00:00 +0900",
-      "category": "클라우드 아키텍처",
-      "summary": "와치텍은 대표 솔루션 '와치올(WatchAll)'에 시스템 간 연관관계를 분석해 운영자의 판단과 대응을 돕는 AI 기반 IT 통합운영관리 체계를 구현했다. 와치올은 기존 IT 인프라부터 클라우드 환경까지 서버, 네트워크, 애플리케이션, 데이터베이스 등에서 발생하는 성능 데이터와 이벤트, 로그를 통합 수집한다. 이를 시스템 간 연결 관계와 함께 분석해 IT ...",
-      "keywords": [
-        "IT",
-        "솔루션",
-        "와치올",
-        "WatchAll"
-      ],
-      "interview_question": "'와치텍, AI기반 통합관제 솔루션 와치올(WatchAll)' 사례에서 와치올(WatchAll)과 AI 전환을 추진할 때 기존 서비스 중단을 막고 고가용성·FinOps 비용 최적화를 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "와치올(WatchAll)",
-        "AI",
-        "고가용성·FinOps 비용 최적화"
-      ],
-      "interview_insight": "'와치텍, AI기반 통합관제 솔루션 와치올(WatchAll)' 사례에서 와치올(WatchAll)과 AI 전환을 추진할 때 기존 서비스 중단을 막고 고가용성·FinOps 비용 최적화를 달성하는 단계적 이행 전략은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "와치텍은 대표 솔루션 '와치올(WatchAll)'에 시스템 간 연관관계를 분석해 운영자의 판단과 대응을 돕는 AI 기반 IT 통합운영관리 체계를 구현했다. 와치올은 기존 IT 인프라부터 클라우드 환경까지 서버, 네트워크, 애플리케이션, 데이터베이스 등에서 발생하는 성능 데이터와 이벤트, 로그를 통합 수집한다. 이를 시스템 간 연결 관계와 함께 분석해 IT 서비스 전반의 상태와 구성 요소 간 연관성을 파악할 수 있는 풀스택 옵저버빌리티(Full-"
-    },
-    {
       "title": "반도체 가동 전 하천부터 점검…경기도, 용인 클러스터 상시 환경관리",
       "link": "https://www.etnews.com/20261225000006",
       "source": "전자신문 (정책·사회)",
@@ -2060,6 +2037,52 @@
       "raw_snippet": "제조 인공지능 전환(AX)을 믿고 맡길 공급기업을 공정별 등급으로 가리자는 제안이 나왔다. 합격·불합격으로 나누는 대신 공정별 수행 수준에 따라 L0부터 L5까지 등급을 매기는 방식이다. 내년 제조 AX 예산이 두 배 넘게 늘지만 수요기업이 누구에게 공장을 맡길지 판단할 기준은 부족하다는 문제의식에서 비롯됐다. 최재식 KAIST 김재철AI대학원 교수는 23일 서울 여의도 국회의원회관에서 열린 '제조 AX, 무엇을 믿고 도입할 것인가' 정책토론회"
     },
     {
+      "title": "제조 AX, 무엇을 믿고 도입할 것인가 토론회",
+      "link": "https://www.etnews.com/20261223000437",
+      "source": "전자신문 (정책·사회)",
+      "published": "Wed, 23 Dec 2026 16:53:18 +0900",
+      "category": "IT 트렌드",
+      "summary": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 패널토론이 진행되고 있다.",
+      "keywords": [
+        "제조",
+        "AX",
+        "무엇을",
+        "믿고"
+      ],
+      "interview_question": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
+      "answer_keywords": [
+        "AX",
+        "무엇",
+        "엣지 수집·설비 이상예지"
+      ],
+      "interview_insight": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
+      "target_role": "스마트제조 / IoT 엔지니어",
+      "raw_snippet": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 패널토론이 진행되고 있다."
+    },
+    {
+      "title": "제조 AX, 무엇을 믿고 도입할 것인가 토론회",
+      "link": "https://www.etnews.com/20261223000435",
+      "source": "전자신문 (정책·사회)",
+      "published": "Wed, 23 Dec 2026 16:52:38 +0900",
+      "category": "IT 트렌드",
+      "summary": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 권향엽 더불어민주당 의원을 비롯한 참석자들이 기념촬영 하고 있다.",
+      "keywords": [
+        "제조",
+        "AX",
+        "무엇을",
+        "믿고"
+      ],
+      "interview_question": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
+      "answer_keywords": [
+        "AX",
+        "무엇",
+        "엣지 수집·설비 이상예지"
+      ],
+      "interview_insight": "'제조 AX, 무엇을 믿고 도입할 것인가 토론회' 사례에서 AX와 무엇 전환을 추진할 때 기존 서비스 중단을 막고 엣지 수집·설비 이상예지를 달성하는 단계적 이행 전략은?",
+      "target_role": "스마트제조 / IoT 엔지니어",
+      "raw_snippet": "제조 AX, 무엇을 믿고 도입할 것인가 국회 정책토론회가 23일 서울 여의도 국회의원회관에서 열렸다. 권향엽 더불어민주당 의원을 비롯한 참석자들이 기념촬영 하고 있다."
+    },
+    {
       "title": "로봇기업 5곳, 대구에 1조2000억 투자…경북대는 전문인력 양성",
       "link": "https://www.etnews.com/20261223000387",
       "source": "전자신문 (정책·사회)",
@@ -2104,6 +2127,52 @@
       "interview_insight": "AI와 레코스를 결합한 '레코스, 오픈배지 활용한 AI 학습 추천 구상 공개' 파이프라인에서 콜드 스타트 문제와 피처 스토어·콜드 스타트 대응을 개선하는 실무 접근법은?",
       "target_role": "ML / 추천시스템 엔지니어",
       "raw_snippet": "레코스가 디지털배지에 담긴 학습성과를 인공지능(AI)으로 분석해 개인별 교육과정을 추천하는 서비스 구상을 공개한다. 학습자가 취득한 배지로 확인할 수 있는 역량과 희망 직무에 필요한 역량을 비교해 다음에 무엇을 배우면 좋을지 제안하는 방식이다. 레코스는 내년 1월 27일 오후 1시부터 5시까지 서울 코엑스 리더스 아카데미에서 '2027 대한민국 교육박람회' 세미나로 '레코스 오픈배지 성과공유회'를 연다. 주제는 '교육을 넘어, 역량을 연결하다'"
+    },
+    {
+      "title": "관세청 여행자 세관신고 웹 AI해킹… 86만명 개인정보 노출 추정",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000004203",
+      "source": "IT조선",
+      "published": "2026-12-25 15:52:16",
+      "category": "보안/침해사고",
+      "summary": "관세청의 여행자 휴대품 세관신고 웹이 해킹 공격을 받았다. 이번 해킹은 인공지능(AI)을 활용한 정황이 포착됐다. 이번 해킹으로 약 86만명의 개인정보가 노출된 것으로 추정되고 있다.관세청은 지난 22일 여행자 휴대품 세관신고 웹에서 AI를 활용한 해킹으로 판단되는 비정상적 접근을 확인하고 즉시 긴급 차단 등 보안 조치를 실시했다고 25일 밝혔다.관세청은 ...",
+      "keywords": [
+        "세관신고",
+        "여행자",
+        "관세청은",
+        "노출"
+      ],
+      "interview_question": "'관세청 여행자 세관신고 웹 AI해킹' 사례처럼 해킹 환경의 AI 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "answer_keywords": [
+        "해킹",
+        "AI",
+        "로그 추적·접근 통제"
+      ],
+      "interview_insight": "'관세청 여행자 세관신고 웹 AI해킹' 사례처럼 해킹 환경의 AI 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "target_role": "정보보호 / 보안 관제",
+      "raw_snippet": "관세청의 여행자 휴대품 세관신고 웹이 해킹 공격을 받았다. 이번 해킹은 인공지능(AI)을 활용한 정황이 포착됐다. 이번 해킹으로 약 86만명의 개인정보가 노출된 것으로 추정되고 있다.관세청은 지난 22일 여행자 휴대품 세관신고 웹에서 AI를 활용한 해킹으로 판단되는 비정상적 접근을 확인하고 즉시 긴급 차단 등 보안 조치를 실시했다고 25일 밝혔다.관세청은 현재까지 약 86만명의 이름·생년월일·여권번호 앞 세 자리·일부 세관신고 내역·동반가족 수·승무원 여부 등 개인정보가 노출된 것으로 추정하고 있다.관세청은 정확한 정보 노출 규모와"
+    },
+    {
+      "title": "기업용 AI 앞세운 앤트로픽, 글로벌 LLM 시장 1위",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000004200",
+      "source": "IT조선",
+      "published": "2026-12-25 14:25:56",
+      "category": "AI/머신러닝",
+      "summary": "미국 인공지능(AI) 기업 앤트로픽이 올해 3분기 전 세계 대형언어모델(LLM) 시장 점유율 1위를 차지했다. 일반 소비자 대상 서비스보다 기업용 AI 등 고부가가치 시장에 집중하면서 높은 성장세를 나타내고 있다는 분석이 나온다.시장조사업체 카운터포인트리서치에 따르면, 3분기 앤트로픽은 매출액 기준 45.8%의 시장 점유율을 기록하며 1위에 올랐다. 오픈A...",
+      "keywords": [
+        "AI",
+        "시장",
+        "기업용",
+        "LLM"
+      ],
+      "interview_question": "'기업용 AI 앞세운 앤트로픽, 글로벌 LLM 시장 1위' 사례의 AI와 LLM 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "AI",
+        "LLM",
+        "추론 지연시간·양자화 최적화"
+      ],
+      "interview_insight": "'기업용 AI 앞세운 앤트로픽, 글로벌 LLM 시장 1위' 사례의 AI와 LLM 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "MLOps / AI 플랫폼 엔지니어",
+      "raw_snippet": "미국 인공지능(AI) 기업 앤트로픽이 올해 3분기 전 세계 대형언어모델(LLM) 시장 점유율 1위를 차지했다. 일반 소비자 대상 서비스보다 기업용 AI 등 고부가가치 시장에 집중하면서 높은 성장세를 나타내고 있다는 분석이 나온다.시장조사업체 카운터포인트리서치에 따르면, 3분기 앤트로픽은 매출액 기준 45.8%의 시장 점유율을 기록하며 1위에 올랐다. 오픈AI는 26.8%로 2위를 차지했으며 구글이 12.3%, 마이크로소프트가 6.8%로 뒤따랐다. 상위 4개 사업자의 합산 매출 점유율은 91.7%에 달했다.앤트로픽은 사용자당 높은 매"
     },
     {
       "title": "국가자격시험 ‘AI 부정’ 1차 검증대상 8901명 추려",
@@ -2589,27 +2658,27 @@
       "raw_snippet": "SK그룹은 24일 사회복지공동모금회에 연말 이웃사랑 성금 400억원을 기탁했다고 밝혔다. 지난해 기탁한 200억원의 두 배 규모다.박성택 SK수펙스추구협의회 SV위원장은 이날 서울 중구 정동 사회복지공동모금회를 방문해 ‘희망2027나눔캠페인’ 성금을 전달했다. 성금은 SK하이닉스 340억원과 SK텔레콤 30억원 등 계열사 기부금으로 마련했다. SK그룹이 1999년부터 사회복지공동모금회에 기탁한 누적 성금은 3065억원이다.SK하이닉스와 SK이노베이션, SK AX 등 계열사 임직원도 별도로 약 58억원의 기금을 조성했다. 이를 포함한"
     },
     {
-      "title": "아이티센피엔에스·인스피언, 포스트 양자 시대 보안에 협력 나서",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000004113",
-      "source": "IT조선",
-      "published": "2026-12-24 15:02:26",
-      "category": "보안/침해사고",
-      "summary": "아이티센피엔에스(ITCEN PNS)가 인스피언(INSPIEN)과 PQC(양자내성암호) 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업에 본격적으로 나선다. 양 사는 이번 협약을 통해 보안 진단부터 전환 컨설팅 및 구축까지 이어지는 통합 보안 사업모델을 발굴할 계획이다.아이티센피엔에스와 인스피언은 PQC 기반 공급망 보안 및 데이터 보호, 통합...",
+      "title": "“만나는 창업가의 폭 넓어졌다”…더벤처스가 ‘모두의 창업’에서 찾은 가능성 [서울창경 x 모두의 창업]",
+      "link": "https://it.donga.com/110252/",
+      "source": "IT동아",
+      "published": "Fri, 25 Dec 2026 15:42:59 +0900",
+      "category": "AI/머신러닝",
+      "summary": "[서울창조경제혁신센터 x IT동아 공동기획] 중소벤처기업부와 창업진흥원, 서울창조경제혁신센터가 추진하는 '모두의 창업' 프로젝트는 창업에 관심 있는 국민 누구나 아이디어를 실현하고 창업에 도전할 수 있도록 지원합니다. 서울창조경제혁신센터와 협력해 창업자를 돕는 조력 멘토기관을 통해 모두의 창업 관련 정보와 소식을 전합니다. [IT동아 남시현 기자] ‘창업자...",
       "keywords": [
-        "보안",
-        "PQC",
-        "보호",
-        "통합"
+        "모두의",
+        "창업",
+        "더벤처스",
+        "있다"
       ],
-      "interview_question": "'인스피언, 포스트 양자 시대 보안에 협력 나서'처럼 보안과 PQC 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
+      "interview_question": "'더벤처스가 모두의 창업에서 찾은 가능성' 맥락에서 모두의 창업과 만나는 창업가의 폭 넓어졌다 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
       "answer_keywords": [
-        "보안",
-        "PQC",
-        "암호 민첩성(Crypto-Agility)"
+        "모두의 창업",
+        "만나는 창업가의 폭 넓어졌다",
+        "더벤처스"
       ],
-      "interview_insight": "'인스피언, 포스트 양자 시대 보안에 협력 나서'처럼 보안과 PQC 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "보안 아키텍트 / 암호 엔지니어",
-      "raw_snippet": "아이티센피엔에스(ITCEN PNS)가 인스피언(INSPIEN)과 PQC(양자내성암호) 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업에 본격적으로 나선다. 양 사는 이번 협약을 통해 보안 진단부터 전환 컨설팅 및 구축까지 이어지는 통합 보안 사업모델을 발굴할 계획이다.아이티센피엔에스와 인스피언은 PQC 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업을 위한 업무협약을 체결했다고 24일 밝혔다. 양사는 이번 업무협약을 통해 암호자산 식별 및 PQC 전환 기술에 기업 시스템 연계·보호 기술과 보안 취약점 진"
+      "interview_insight": "'더벤처스가 모두의 창업에서 찾은 가능성' 맥락에서 모두의 창업과 만나는 창업가의 폭 넓어졌다 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
+      "target_role": "AI/ML / 데이터 엔지니어",
+      "raw_snippet": "[서울창조경제혁신센터 x IT동아 공동기획] 중소벤처기업부와 창업진흥원, 서울창조경제혁신센터가 추진하는 '모두의 창업' 프로젝트는 창업에 관심 있는 국민 누구나 아이디어를 실현하고 창업에 도전할 수 있도록 지원합니다. 서울창조경제혁신센터와 협력해 창업자를 돕는 조력 멘토기관을 통해 모두의 창업 관련 정보와 소식을 전합니다. [IT동아 남시현 기자] ‘창업자를 돕는 창업자들(Founders backing founders)’ 액셀러레이터 겸 벤처캐피털 더벤처스의 정체성이자 모토다. 더벤처스는 2014년 설립된 초기 투자사로 2020년 "
     },
     {
       "title": "[위클리_피지컬AI] 자율 복구 또는 집단학습, 로봇 AI 모델 구축 다양화에 나선 업계 외",
@@ -4406,29 +4475,6 @@
       "raw_snippet": "[IT동아 김영우 기자] 스타트업이 선보인 새 상품이나 서비스, 인사와 수상, 행사 참여와 간담회 개최 소식 등 최신 동정을 한 눈에 보기 쉽게 전해드립니다. 네오사피엔스, 챗GPT 안에서 바로 AI 목소리 만든다…‘타입캐스트’ 플러그인 출시 대화형 보이스 AI 기업 네오사피엔스(대표 김태수)가 자사의 AI 목소리 콘텐츠 제작 플랫폼 ‘타입캐스트(Typecast)’의 챗GPT 플러그인을 공식 출시했다고 12월 15일 밝혔다. 11월 26일 선보인 이 플러그인은 챗GPT 플러그인 목록에서 ‘Typecast’를 검색해 연결하기만 하면,"
     },
     {
-      "title": "[SBA 글로벌] 말과학놀이터 “뉴로톡 앞세워 인공지능·디지털 언어 치료 전파”",
-      "link": "https://it.donga.com/110152/",
-      "source": "IT동아",
-      "published": "Wed, 16 Dec 2026 16:23:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "[동아닷컴 x SBA x IT동아 공동기획] 서울시와 서울경제진흥원(SBA)은 창업의 요람 서울창업허브를 운영한다. 유망 스타트업을 투자자와 함께 선발하고, 창업지원 전문가와 전문기관의 체계적인 프로그램을 더해 이들의 성장을 이끈다. 대·중견 기업과 스타트업의 동반 성장을 이끄는 개방형 혁신도 포함한다. 동아닷컴과 IT동아는 서울시, SBA와 함께 서울창업...",
-      "keywords": [
-        "언어",
-        "말과학놀이터",
-        "뉴로톡",
-        "재활"
-      ],
-      "interview_question": "SBA와 말과학놀이터 중심의 '말과학놀이터 뉴로톡 앞세워 인공지능' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "answer_keywords": [
-        "SBA",
-        "말과학놀이터",
-        "뉴로톡"
-      ],
-      "interview_insight": "SBA와 말과학놀이터 중심의 '말과학놀이터 뉴로톡 앞세워 인공지능' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "[동아닷컴 x SBA x IT동아 공동기획] 서울시와 서울경제진흥원(SBA)은 창업의 요람 서울창업허브를 운영한다. 유망 스타트업을 투자자와 함께 선발하고, 창업지원 전문가와 전문기관의 체계적인 프로그램을 더해 이들의 성장을 이끈다. 대·중견 기업과 스타트업의 동반 성장을 이끄는 개방형 혁신도 포함한다. 동아닷컴과 IT동아는 서울시, SBA와 함께 서울창업허브 공덕에서 두각을 나타낸 우수 스타트업을 소개한다. [IT동아 차주경 기자] 인공지능은 거의 모든 산업 부문의 발전을 이끌었다. 특히 사람의 삶의 질을 높이고 건강을 가져다줄 "
-    },
-    {
       "title": "AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent",
       "link": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
       "source": "AWS Architecture & News",
@@ -6039,6 +6085,167 @@
       "raw_snippet": "The Kubernetes project relies on transparency to empower cluster administrators and security researchers. One important way we do that is by publishing CVE records into the Common Vulnerabilities and Exposures database. As part of our ongoing effort to mature the official Kubernetes CVE Feed , we ha"
     },
     {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 22:49:21 +0530",
+      "category": "AI/머신러닝",
+      "summary": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the ...",
+      "keywords": [
+        "the",
+        "to",
+        "bug",
+        "Coinbase"
+      ],
+      "interview_question": "'Hackers Exploit Coinbase Deposit' 맥락에서 said와 Coinbase 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "said",
+        "Coinbase",
+        "Bug"
+      ],
+      "interview_insight": "'Hackers Exploit Coinbase Deposit' 맥락에서 said와 Coinbase 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
+      "target_role": "AI/ML / 데이터 엔지니어",
+      "raw_snippet": "Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds w"
+    },
+    {
+      "title": "Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version",
+      "link": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 21:23:47 +0530",
+      "category": "인프라/DevOps",
+      "summary": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management ...",
+      "keywords": [
+        "the",
+        "Adminer",
+        "Docker",
+        "to"
+      ],
+      "interview_question": "Pre-Auth RCE Flaw와 Adminer을 활용한 'Adminer Fixes Critical Pre-Auth' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Pre-Auth RCE Flaw",
+        "Adminer",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "Pre-Auth RCE Flaw와 Adminer을 활용한 'Adminer Fixes Critical Pre-Auth' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool's PostgreSQL connection code. Its maintainer rates the flaw 9.8 out of 10 in a security advisor"
+    },
+    {
+      "title": "Lazarus Deploys Rewritten BLINDINGCAN With Tools to Decrypt Chrome and Edge Passwords",
+      "link": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 15:31:01 +0530",
+      "category": "보안/침해사고",
+      "summary": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in ...",
+      "keywords": [
+        "and",
+        "Lazarus",
+        "BLINDINGCAN",
+        "to"
+      ],
+      "interview_question": "BLINDINGCAN·Lazarus 이슈('Lazarus Deploys Rewritten')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "BLINDINGCAN",
+        "Lazarus",
+        "저지연 라우팅·장애 페일오버"
+      ],
+      "interview_insight": "BLINDINGCAN·Lazarus 이슈('Lazarus Deploys Rewritten')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "네트워크 / 인프라 엔지니어",
+      "raw_snippet": "Cybersecurity researchers have identified a new generation of a backdoor called BLINDINGCAN that has been put to use by the North Korea-linked Lazarus Group (aka Hidden Cobra), targeting a machine in Japan in November 2026. \"It keeps the command set and response formats of earlier builds, but its co"
+    },
+    {
+      "title": "Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track",
+      "link": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 14:45:38 +0530",
+      "category": "보안/침해사고",
+      "summary": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result,...",
+      "keywords": [
+        "client",
+        "certificate",
+        "the",
+        "wolfSSL"
+      ],
+      "interview_question": "'Researcher Finds 3 wolfSSL Client' 사례처럼 No CVEs 환경의 Certificate 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "answer_keywords": [
+        "No CVEs",
+        "Certificate",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "'Researcher Finds 3 wolfSSL Client' 사례처럼 No CVEs 환경의 Certificate 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "An nginx server that rejected a client's certificate accepted the same client's next request, because the failed first attempt had changed which certificate authorities the server trusted. The result, disclosed this week by security researcher Abhinav Agarwal, is one of three ways he found to get pa"
+    },
+    {
+      "title": "iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap",
+      "link": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 12:23:34 +0530",
+      "category": "보안/침해사고",
+      "summary": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif r...",
+      "keywords": [
+        "iOS",
+        "the",
+        "to",
+        "AirDrop"
+      ],
+      "interview_question": "AirDrop·Force 이슈('iOS Certificate Flaw Could Let')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "AirDrop",
+        "Force",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "AirDrop·Force 이슈('iOS Certificate Flaw Could Let')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as CVE-2026-114015, on Monday in iOS 27.3.1. The ad"
+    },
+    {
+      "title": "Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL",
+      "link": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 11:39:38 +0530",
+      "category": "인프라/DevOps",
+      "summary": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host f...",
+      "keywords": [
+        "the",
+        "Adoptium",
+        "to",
+        "Temurin"
+      ],
+      "interview_question": "'Leaked Adoptium Key Used to Sign' 사례의 Adoptium과 Temurin 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "Adoptium",
+        "Temurin",
+        "라이선스 점검·업스트림 대응"
+      ],
+      "interview_insight": "'Leaked Adoptium Key Used to Sign' 사례의 Adoptium과 Temurin 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "플랫폼 / 시스템 엔지니어",
+      "raw_snippet": "A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project's widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against"
+    },
+    {
+      "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+      "link": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "source": "The Hacker News",
+      "published": "Fri, 25 Dec 2026 11:16:28 +0530",
+      "category": "보안/침해사고",
+      "summary": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which origi...",
+      "keywords": [
+        "Google",
+        "Linux",
+        "in",
+        "Anacron"
+      ],
+      "interview_question": "Anacron·Google Uncovers Linux 이슈('Google Uncovers Linux Backdoor')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Anacron",
+        "Google Uncovers Linux",
+        "라이선스 점검·업스트림 대응"
+      ],
+      "interview_insight": "Anacron·Google Uncovers Linux 이슈('Google Uncovers Linux Backdoor')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "플랫폼 / 시스템 엔지니어",
+      "raw_snippet": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher "
+    },
+    {
       "title": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers",
       "link": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
       "source": "The Hacker News",
@@ -7005,167 +7212,6 @@
       "raw_snippet": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation."
     },
     {
-      "title": "New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks",
-      "link": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 23:15:31 +0530",
-      "category": "보안/침해사고",
-      "summary": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMI...",
-      "keywords": [
-        "Rust",
-        "SUOMIRAT",
-        "and",
-        "via"
-      ],
-      "interview_question": "'New Rust-Based SUOMIRAT Backdoor' 맥락에서 New Rust-Based SUOMIRAT와 Backdoor With Worming 아키텍처를 실제 프로덕션에 적용할 때 최소 권한·위협 탐지 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "New Rust-Based SUOMIRAT",
-        "Backdoor With Worming",
-        "Capabilities Deployed"
-      ],
-      "interview_insight": "'New Rust-Based SUOMIRAT Backdoor' 맥락에서 New Rust-Based SUOMIRAT와 Backdoor With Worming 아키텍처를 실제 프로덕션에 적용할 때 최소 권한·위협 탐지 관점의 핵심 설계 과제는?",
-      "target_role": "보안 / 정보보호 엔지니어",
-      "raw_snippet": "ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT. \"SUOMIRAT is delivered as a malicious loader DLL that decrypts, decompresses, and manually maps"
-    },
-    {
-      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
-      "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 23:14:35 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening s...",
-      "keywords": [
-        "and",
-        "Mitel",
-        "MiCollab",
-        "MiVoice"
-      ],
-      "interview_question": "Including Critical RCE와 MiVoice Flaws를 활용한 'Hackers Exploit Eight Mitel' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "answer_keywords": [
-        "Including Critical RCE",
-        "MiVoice Flaws",
-        "영향도 평가·긴급 패치"
-      ],
-      "interview_insight": "Including Critical RCE와 MiVoice Flaws를 활용한 'Hackers Exploit Eight Mitel' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CV"
-    },
-    {
-      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
-      "link": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 17:32:23 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the proje...",
-      "keywords": [
-        "the",
-        "and",
-        "AI",
-        "LiteLLM"
-      ],
-      "interview_question": "LiteLLM·AI 이슈('Critical LiteLLM Proxy Flaws')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "LiteLLM",
-        "AI",
-        "고가용성·FinOps 비용 최적화"
-      ],
-      "interview_insight": "LiteLLM·AI 이슈('Critical LiteLLM Proxy Flaws')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. LiteLLM is an open-source AI gateway t"
-    },
-    {
-      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
-      "link": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 17:07:38 +0530",
-      "category": "AI/머신러닝",
-      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal...",
-      "keywords": [
-        "and",
-        "to",
-        "the",
-        "Iranian"
-      ],
-      "interview_question": "to·Iranian 이슈('Suspected Iranian Hackers Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "to",
-        "Iranian",
-        "청킹·리랭킹·환각 억제"
-      ],
-      "interview_insight": "to·Iranian 이슈('Suspected Iranian Hackers Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI/ML / 검색 엔지니어",
-      "raw_snippet": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank fellows, former officials, and outside experts. First signs"
-    },
-    {
-      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
-      "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 16:55:19 +0530",
-      "category": "AI/머신러닝",
-      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls aroun...",
-      "keywords": [
-        "to",
-        "AI",
-        "and",
-        "on"
-      ],
-      "interview_question": "'How to Prove Your AI Guardrails' 사례의 AI와 EDR 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "AI",
-        "EDR",
-        "to"
-      ],
-      "interview_insight": "'How to Prove Your AI Guardrails' 사례의 AI와 EDR 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to the same standard yet. Most went into production configured,"
-    },
-    {
-      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
-      "link": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 16:43:35 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious ...",
-      "keywords": [
-        "in",
-        "Apache",
-        "10",
-        "and"
-      ],
-      "interview_question": "Flaws·Apache Traffic Server 이슈('Apache Traffic Server Patches 39')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "Flaws",
-        "Apache Traffic Server",
-        "영향도 평가·긴급 패치"
-      ],
-      "interview_insight": "Flaws·Apache Traffic Server 이슈('Apache Traffic Server Patches 39')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules"
-    },
-    {
-      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-      "link": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
-      "source": "The Hacker News",
-      "published": "Fri, 18 Dec 2026 14:26:08 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exp...",
-      "keywords": [
-        "and",
-        "CISA",
-        "PingAM",
-        "Barracuda"
-      ],
-      "interview_question": "'CISA Flags 21 Flaws Under Active' 맥락에서 Drupal과 Flaws 아키텍처를 실제 프로덕션에 적용할 때 고가용성·FinOps 비용 최적화 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "Drupal",
-        "Flaws",
-        "고가용성·FinOps 비용 최적화"
-      ],
-      "interview_insight": "'CISA Flags 21 Flaws Under Active' 맥락에서 Drupal과 Flaws 아키텍처를 실제 프로덕션에 적용할 때 고가용성·FinOps 비용 최적화 관점의 핵심 설계 과제는?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The first vulnerabilit"
-    },
-    {
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
       "link": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
       "source": "TechCrunch",
@@ -7578,6 +7624,236 @@
       "interview_insight": "'Are we in the middle of the next' 사례의 in과 AI 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
       "target_role": "AI/ML / 데이터 엔지니어",
       "raw_snippet": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption."
+    },
+    {
+      "title": "[2026 하반기 혁신상품 대상] 아란타, 용역통제시스템 '위즈헬퍼원'",
+      "link": "https://www.etnews.com/20261218000390",
+      "source": "전자신문 (보안)",
+      "published": "Mon, 21 Dec 2026 18:00:00 +0900",
+      "category": "보안/침해사고",
+      "summary": "아란타가 개발한 위즈헬퍼원은 외부 용역업체의 원격작업을 중계하고, 작업 신청·승인부터 접근권한 관리, 작업 중 통제, 사후감사까지 직접 관리할 수 있도록 설계한 보안 솔루션이다. 공공기관에서 정보시스템 장애가 발생하면 외부 용역업체가 신속히 접속해 원인을 파악하고 복구해야 한다. 이때 기관은 조치에 필요한 접근을 허용하면서도 작업자가 어떤 시스템에 접속해 ...",
+      "keywords": [
+        "위즈헬퍼원",
+        "위즈헬퍼원은",
+        "외부",
+        "작업"
+      ],
+      "interview_question": "'아란타, 용역통제시스템 위즈헬퍼원'에서 선보인 위즈헬퍼원과 보안 기능을 프로덕션에 적용할 때 최소 권한·위협 탐지 관점에서 검토해야 할 트레이드오프는?",
+      "answer_keywords": [
+        "위즈헬퍼원",
+        "보안",
+        "아란타"
+      ],
+      "interview_insight": "'아란타, 용역통제시스템 위즈헬퍼원'에서 선보인 위즈헬퍼원과 보안 기능을 프로덕션에 적용할 때 최소 권한·위협 탐지 관점에서 검토해야 할 트레이드오프는?",
+      "target_role": "보안 / 정보보호 엔지니어",
+      "raw_snippet": "아란타가 개발한 위즈헬퍼원은 외부 용역업체의 원격작업을 중계하고, 작업 신청·승인부터 접근권한 관리, 작업 중 통제, 사후감사까지 직접 관리할 수 있도록 설계한 보안 솔루션이다. 공공기관에서 정보시스템 장애가 발생하면 외부 용역업체가 신속히 접속해 원인을 파악하고 복구해야 한다. 이때 기관은 조치에 필요한 접근을 허용하면서도 작업자가 어떤 시스템에 접속해 어디까지 작업할 수 있는지 관리해야 하는데, 위즈헬퍼원은 이같은 업무를 돕는다. 위즈헬퍼원"
+    },
+    {
+      "title": "[2026년 하반기 혁신상품 대상]와치텍, AI기반 통합관제 솔루션 '와치올(WatchAll)'",
+      "link": "https://www.etnews.com/20261218000386",
+      "source": "전자신문 (보안)",
+      "published": "Mon, 21 Dec 2026 18:00:00 +0900",
+      "category": "클라우드 아키텍처",
+      "summary": "와치텍은 대표 솔루션 '와치올(WatchAll)'에 시스템 간 연관관계를 분석해 운영자의 판단과 대응을 돕는 AI 기반 IT 통합운영관리 체계를 구현했다. 와치올은 기존 IT 인프라부터 클라우드 환경까지 서버, 네트워크, 애플리케이션, 데이터베이스 등에서 발생하는 성능 데이터와 이벤트, 로그를 통합 수집한다. 이를 시스템 간 연결 관계와 함께 분석해 IT ...",
+      "keywords": [
+        "IT",
+        "솔루션",
+        "와치올",
+        "WatchAll"
+      ],
+      "interview_question": "'와치텍, AI기반 통합관제 솔루션 와치올(WatchAll)' 사례에서 와치올(WatchAll)과 AI 전환을 추진할 때 기존 서비스 중단을 막고 고가용성·FinOps 비용 최적화를 달성하는 단계적 이행 전략은?",
+      "answer_keywords": [
+        "와치올(WatchAll)",
+        "AI",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "'와치텍, AI기반 통합관제 솔루션 와치올(WatchAll)' 사례에서 와치올(WatchAll)과 AI 전환을 추진할 때 기존 서비스 중단을 막고 고가용성·FinOps 비용 최적화를 달성하는 단계적 이행 전략은?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "와치텍은 대표 솔루션 '와치올(WatchAll)'에 시스템 간 연관관계를 분석해 운영자의 판단과 대응을 돕는 AI 기반 IT 통합운영관리 체계를 구현했다. 와치올은 기존 IT 인프라부터 클라우드 환경까지 서버, 네트워크, 애플리케이션, 데이터베이스 등에서 발생하는 성능 데이터와 이벤트, 로그를 통합 수집한다. 이를 시스템 간 연결 관계와 함께 분석해 IT 서비스 전반의 상태와 구성 요소 간 연관성을 파악할 수 있는 풀스택 옵저버빌리티(Full-"
+    },
+    {
+      "title": "아이티센피엔에스·인스피언, 포스트 양자 시대 보안에 협력 나서",
+      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000004113",
+      "source": "IT조선",
+      "published": "2026-12-24 15:02:26",
+      "category": "보안/침해사고",
+      "summary": "아이티센피엔에스(ITCEN PNS)가 인스피언(INSPIEN)과 PQC(양자내성암호) 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업에 본격적으로 나선다. 양 사는 이번 협약을 통해 보안 진단부터 전환 컨설팅 및 구축까지 이어지는 통합 보안 사업모델을 발굴할 계획이다.아이티센피엔에스와 인스피언은 PQC 기반 공급망 보안 및 데이터 보호, 통합...",
+      "keywords": [
+        "보안",
+        "PQC",
+        "보호",
+        "통합"
+      ],
+      "interview_question": "'인스피언, 포스트 양자 시대 보안에 협력 나서'처럼 보안과 PQC 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
+      "answer_keywords": [
+        "보안",
+        "PQC",
+        "암호 민첩성(Crypto-Agility)"
+      ],
+      "interview_insight": "'인스피언, 포스트 양자 시대 보안에 협력 나서'처럼 보안과 PQC 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
+      "target_role": "보안 아키텍트 / 암호 엔지니어",
+      "raw_snippet": "아이티센피엔에스(ITCEN PNS)가 인스피언(INSPIEN)과 PQC(양자내성암호) 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업에 본격적으로 나선다. 양 사는 이번 협약을 통해 보안 진단부터 전환 컨설팅 및 구축까지 이어지는 통합 보안 사업모델을 발굴할 계획이다.아이티센피엔에스와 인스피언은 PQC 기반 공급망 보안 및 데이터 보호, 통합 보안 서비스 공동사업을 위한 업무협약을 체결했다고 24일 밝혔다. 양사는 이번 업무협약을 통해 암호자산 식별 및 PQC 전환 기술에 기업 시스템 연계·보호 기술과 보안 취약점 진"
+    },
+    {
+      "title": "[SBA 글로벌] 말과학놀이터 “뉴로톡 앞세워 인공지능·디지털 언어 치료 전파”",
+      "link": "https://it.donga.com/110152/",
+      "source": "IT동아",
+      "published": "Wed, 16 Dec 2026 16:23:00 +0900",
+      "category": "AI/머신러닝",
+      "summary": "[동아닷컴 x SBA x IT동아 공동기획] 서울시와 서울경제진흥원(SBA)은 창업의 요람 서울창업허브를 운영한다. 유망 스타트업을 투자자와 함께 선발하고, 창업지원 전문가와 전문기관의 체계적인 프로그램을 더해 이들의 성장을 이끈다. 대·중견 기업과 스타트업의 동반 성장을 이끄는 개방형 혁신도 포함한다. 동아닷컴과 IT동아는 서울시, SBA와 함께 서울창업...",
+      "keywords": [
+        "언어",
+        "말과학놀이터",
+        "뉴로톡",
+        "재활"
+      ],
+      "interview_question": "SBA와 말과학놀이터 중심의 '말과학놀이터 뉴로톡 앞세워 인공지능' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
+      "answer_keywords": [
+        "SBA",
+        "말과학놀이터",
+        "뉴로톡"
+      ],
+      "interview_insight": "SBA와 말과학놀이터 중심의 '말과학놀이터 뉴로톡 앞세워 인공지능' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
+      "target_role": "AI/ML / 데이터 엔지니어",
+      "raw_snippet": "[동아닷컴 x SBA x IT동아 공동기획] 서울시와 서울경제진흥원(SBA)은 창업의 요람 서울창업허브를 운영한다. 유망 스타트업을 투자자와 함께 선발하고, 창업지원 전문가와 전문기관의 체계적인 프로그램을 더해 이들의 성장을 이끈다. 대·중견 기업과 스타트업의 동반 성장을 이끄는 개방형 혁신도 포함한다. 동아닷컴과 IT동아는 서울시, SBA와 함께 서울창업허브 공덕에서 두각을 나타낸 우수 스타트업을 소개한다. [IT동아 차주경 기자] 인공지능은 거의 모든 산업 부문의 발전을 이끌었다. 특히 사람의 삶의 질을 높이고 건강을 가져다줄 "
+    },
+    {
+      "title": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
+      "link": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 23:14:35 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening s...",
+      "keywords": [
+        "and",
+        "Mitel",
+        "MiCollab",
+        "MiVoice"
+      ],
+      "interview_question": "Including Critical RCE와 MiVoice Flaws를 활용한 'Hackers Exploit Eight Mitel' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "answer_keywords": [
+        "Including Critical RCE",
+        "MiVoice Flaws",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "Including Critical RCE와 MiVoice Flaws를 활용한 'Hackers Exploit Eight Mitel' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure. The list of exploited vulnerabilities is below - CV"
+    },
+    {
+      "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+      "link": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 17:32:23 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the proje...",
+      "keywords": [
+        "the",
+        "and",
+        "AI",
+        "LiteLLM"
+      ],
+      "interview_question": "LiteLLM·AI 이슈('Critical LiteLLM Proxy Flaws')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "LiteLLM",
+        "AI",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "LiteLLM·AI 이슈('Critical LiteLLM Proxy Flaws')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project's maintainers disclosed today in five security advisories. LiteLLM is an open-source AI gateway t"
+    },
+    {
+      "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+      "link": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 17:07:38 +0530",
+      "category": "AI/머신러닝",
+      "summary": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal...",
+      "keywords": [
+        "and",
+        "to",
+        "the",
+        "Iranian"
+      ],
+      "interview_question": "to·Iranian 이슈('Suspected Iranian Hackers Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "to",
+        "Iranian",
+        "청킹·리랭킹·환각 억제"
+      ],
+      "interview_insight": "to·Iranian 이슈('Suspected Iranian Hackers Use')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "AI/ML / 검색 엔지니어",
+      "raw_snippet": "A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru. It's assessed that the goal of the campaign is to target think-tank fellows, former officials, and outside experts. First signs"
+    },
+    {
+      "title": "How to Prove Your AI Guardrails Stop Real Attacks",
+      "link": "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 16:55:19 +0530",
+      "category": "AI/머신러닝",
+      "summary": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls aroun...",
+      "keywords": [
+        "to",
+        "AI",
+        "and",
+        "on"
+      ],
+      "interview_question": "'How to Prove Your AI Guardrails' 사례의 AI와 EDR 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "answer_keywords": [
+        "AI",
+        "EDR",
+        "to"
+      ],
+      "interview_insight": "'How to Prove Your AI Guardrails' 사례의 AI와 EDR 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
+      "target_role": "AI/ML / 데이터 엔지니어",
+      "raw_snippet": "Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one. The controls around AI applications haven't progressed to the same standard yet. Most went into production configured,"
+    },
+    {
+      "title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+      "link": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 16:43:35 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious ...",
+      "keywords": [
+        "in",
+        "Apache",
+        "10",
+        "and"
+      ],
+      "interview_question": "Flaws·Apache Traffic Server 이슈('Apache Traffic Server Patches 39')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "answer_keywords": [
+        "Flaws",
+        "Apache Traffic Server",
+        "영향도 평가·긴급 패치"
+      ],
+      "interview_insight": "Flaws·Apache Traffic Server 이슈('Apache Traffic Server Patches 39')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
+      "target_role": "보안 엔지니어 / SRE",
+      "raw_snippet": "The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules"
+    },
+    {
+      "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+      "link": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+      "source": "The Hacker News",
+      "published": "Fri, 18 Dec 2026 14:26:08 +0530",
+      "category": "클라우드 아키텍처",
+      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exp...",
+      "keywords": [
+        "and",
+        "CISA",
+        "PingAM",
+        "Barracuda"
+      ],
+      "interview_question": "'CISA Flags 21 Flaws Under Active' 맥락에서 Drupal과 Flaws 아키텍처를 실제 프로덕션에 적용할 때 고가용성·FinOps 비용 최적화 관점의 핵심 설계 과제는?",
+      "answer_keywords": [
+        "Drupal",
+        "Flaws",
+        "고가용성·FinOps 비용 최적화"
+      ],
+      "interview_insight": "'CISA Flags 21 Flaws Under Active' 맥락에서 Drupal과 Flaws 아키텍처를 실제 프로덕션에 적용할 때 고가용성·FinOps 비용 최적화 관점의 핵심 설계 과제는?",
+      "target_role": "Cloud Architect / DevOps",
+      "raw_snippet": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation. The first vulnerabilit"
     },
     {
       "title": "메가존클라우드, AI OS '에어 스튜디오 v3' GS 1등급 인증 획득",
@@ -36951,75 +37227,6 @@
       "raw_snippet": "[IT동아 강형석 기자] 생성형 인공지능(AI)이 세상을 바꿨다면, 피지컬 AI(실물 인공지능)는 세상을 뒤흔들 것으로 전망된다. 생성형 AI는 온라인상에서 원하는 결과물을 얻고 창의적인 활동을 가능케 하지만, 피지컬 AI는 산업현장부터 일상환경, 재해극복까지 사람이 하기 어려운 영역을 폭넓게 풀어낼 잠재력을 지녔기 때문이다. 현재 전 세계 기술 기업들이 피지컬 AI 경쟁에 뛰어들었고, 기술 개발도 활발하게 이어진다. [위클리_피지컬AI]는 지난 한 주간 주목받은 기술 기업 소식과 연구 성과를 다루고자 한다. 시디, 중장비 임바디드"
     },
     {
-      "title": "서울창조경제혁신센터, '소버린 AI 얼라이언스' 발대식 개최... 국산 LLM+NPU와 동반 성장할 스타트업 모집",
-      "link": "https://it.donga.com/110010/",
-      "source": "IT동아",
-      "published": "Wed, 25 Nov 2026 19:17:51 +0900",
-      "category": "AI/머신러닝",
-      "summary": "[IT동아] (재)서울창조경제혁신센터(대표이사 이영근, 이하 서울창경센터)가 11월 25일 '소버린 AI 얼라이언스 발대식'을 열고, 국산 AI 기술 기반의 생태계 조성을 위한 본격적인 행보에 나섰다. 소버린 AI 얼라이언스는 서울창경센터를 중심으로 업스테이지, 퓨리오사AI, IT동아가 협력해 공동 추진하는 국가 주도형 AI 생태계 조성 프로젝트다. 국산 ...",
-      "keywords": [
-        "AI",
-        "국산",
-        "소버린",
-        "스타트업"
-      ],
-      "interview_question": "'서울창조경제혁신센터, 소버린 AI 얼라이언스 발대식' 맥락에서 AI와 LLM+NPU 아키텍처를 실제 프로덕션에 적용할 때 열관리·클러스터 스케일링 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "AI",
-        "LLM+NPU",
-        "열관리·클러스터 스케일링"
-      ],
-      "interview_insight": "'서울창조경제혁신센터, 소버린 AI 얼라이언스 발대식' 맥락에서 AI와 LLM+NPU 아키텍처를 실제 프로덕션에 적용할 때 열관리·클러스터 스케일링 관점의 핵심 설계 과제는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "[IT동아] (재)서울창조경제혁신센터(대표이사 이영근, 이하 서울창경센터)가 11월 25일 '소버린 AI 얼라이언스 발대식'을 열고, 국산 AI 기술 기반의 생태계 조성을 위한 본격적인 행보에 나섰다. 소버린 AI 얼라이언스는 서울창경센터를 중심으로 업스테이지, 퓨리오사AI, IT동아가 협력해 공동 추진하는 국가 주도형 AI 생태계 조성 프로젝트다. 국산 거대언어모델(LLM, 업스테이지 ‘솔라’)과 국산 신경망처리장치(NPU, 퓨리오사AI ‘레니게이드’)를 스타트업의 실제 사업 및 서비스 현장에 접목해, 외산 AI 기술 의존도를 낮"
-    },
-    {
-      "title": "고객 리뷰 5만 건에 주목한 화장품 기업이 AI를 활용하는 법",
-      "link": "https://it.donga.com/110009/",
-      "source": "IT동아",
-      "published": "Wed, 25 Nov 2026 18:42:57 +0900",
-      "category": "AI/머신러닝",
-      "summary": "[IT동아 김동진 기자] 화장품을 사용한 소비자가 남기는 리뷰에는 제품의 장단점뿐만 아니라 피부 고민과 개선 요구 등 다양한 정보가 담긴다. 하지만 수만 건에 달하는 리뷰를 일일이 분석해 제품 개발과 마케팅에 반영하기란 쉽지 않다. 화장품 소재 연구개발부터 생산, 판매까지 직접 수행하는 위튼컴퍼니는 이 같은 문제를 해결하기 위해 인공지능(AI)에 주목했다....",
-      "keywords": [
-        "고객",
-        "제품",
-        "AI",
-        "데이터를"
-      ],
-      "interview_question": "'고객 리뷰 5만 건에 주목한 화장품 기업이 AI를 활용하는 법' 사례의 AI와 화장품 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "AI",
-        "화장품",
-        "고객"
-      ],
-      "interview_insight": "'고객 리뷰 5만 건에 주목한 화장품 기업이 AI를 활용하는 법' 사례의 AI와 화장품 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "[IT동아 김동진 기자] 화장품을 사용한 소비자가 남기는 리뷰에는 제품의 장단점뿐만 아니라 피부 고민과 개선 요구 등 다양한 정보가 담긴다. 하지만 수만 건에 달하는 리뷰를 일일이 분석해 제품 개발과 마케팅에 반영하기란 쉽지 않다. 화장품 소재 연구개발부터 생산, 판매까지 직접 수행하는 위튼컴퍼니는 이 같은 문제를 해결하기 위해 인공지능(AI)에 주목했다. AI 솔루션을 도입해 고객 데이터를 분석하고, 이를 제품 개발과 경영 의사결정에 활용하기 시작한 것이다. 나아가 연구개발과 해외 수출을 위한 규제 검토 등으로 AI 활용 범위를 "
-    },
-    {
-      "title": "한승호 이화의료아카데미 원장 “AI 특화 공동훈련센터, 바이오·헬스케어 AX 중심지로”",
-      "link": "https://it.donga.com/109995/",
-      "source": "IT동아",
-      "published": "Wed, 25 Nov 2026 17:39:25 +0900",
-      "category": "AI/머신러닝",
-      "summary": "[IT동아 차주경 기자] 서울 강서 이대서울병원에 자리 잡은 ‘이화의료아카데미’는 우리나라에서 처음으로 문을 연 병원 기반 의료 교육·연구 전문 기관이다. 이 곳의 중심은 ‘응용 해부학’이다. 해부학은 기원전 1600년 전부터 지금까지 이어져 내려올 정도로 유서 깊은 학문이다. 이 지식을 병원 내 의료 현장에 대입해서 해부 교육과 임상술기 연수, 기관해부견...",
-      "keywords": [
-        "인공지능",
-        "의료",
-        "이화의료아카데미",
-        "한승호"
-      ],
-      "interview_question": "'한승호 이화의료아카데미 원장 AI 특화 공동훈련센터, 바이오' 국면에서 이화의료아카데미와 AI 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 데이터 비식별화·모델 신뢰성 검증 구현 방안은?",
-      "answer_keywords": [
-        "이화의료아카데미",
-        "AI",
-        "데이터 비식별화·모델 신뢰성 검증"
-      ],
-      "interview_insight": "'한승호 이화의료아카데미 원장 AI 특화 공동훈련센터, 바이오' 국면에서 이화의료아카데미와 AI 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 데이터 비식별화·모델 신뢰성 검증 구현 방안은?",
-      "target_role": "AI 리서치 / 데이터 엔지니어",
-      "raw_snippet": "[IT동아 차주경 기자] 서울 강서 이대서울병원에 자리 잡은 ‘이화의료아카데미’는 우리나라에서 처음으로 문을 연 병원 기반 의료 교육·연구 전문 기관이다. 이 곳의 중심은 ‘응용 해부학’이다. 해부학은 기원전 1600년 전부터 지금까지 이어져 내려올 정도로 유서 깊은 학문이다. 이 지식을 병원 내 의료 현장에 대입해서 해부 교육과 임상술기 연수, 기관해부견학 등 의료인들의 역량을 높일 방안을 제공하는 것이다. 여기에 이화의료아카데미는 데이터·인공지능·가상현실 등 각종 정보통신기술을 활용해서 의료 데이터 기반 정밀의료 기술, 스마트 "
-    },
-    {
       "title": "GitHub Commit History Exposes 80,409 Espionage Commands From Chinese-Speaking Hackers",
       "link": "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html",
       "source": "The Hacker News",
@@ -52890,167 +53097,6 @@
       ]
     },
     {
-      "title": "Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains",
-      "link": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 18:18:54 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Threat actors are actively exploiting two newly patched security flaws in GeoServer, according to watchTowr. The vulnerabilities in question are CVE-2026-120705 and CVE-2026-129243, details of which a...",
-      "keywords": [
-        "GeoServer",
-        "are",
-        "CVE",
-        "2026"
-      ],
-      "interview_insight": "'Hackers Exploit Two GeoServer' 이슈에서 Flaws와 Unauthenticated RCE Chains 관련 보안 위협을 사전 탐지하고 영향도 평가·긴급 패치 체계를 구축하는 구체적인 방안은?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "Threat actors are actively exploiting two newly patched security flaws in GeoServer, according to watchTowr. The vulnerabilities in question are CVE-2026-120705 and CVE-2026-129243, details of which are below - CVE-2026-120705 (CVSS score: 8.6) - An arbitrary file read vulnerability that could enabl",
-      "interview_question": "'Hackers Exploit Two GeoServer' 이슈에서 Flaws와 Unauthenticated RCE Chains 관련 보안 위협을 사전 탐지하고 영향도 평가·긴급 패치 체계를 구축하는 구체적인 방안은?",
-      "answer_keywords": [
-        "Flaws",
-        "Unauthenticated RCE Chains",
-        "영향도 평가·긴급 패치"
-      ]
-    },
-    {
-      "title": "U.S. Treasury's Financial Crimes Agency Takes Some Systems Offline After Cyber Intrusion",
-      "link": "https://thehackernews.com/2026/11/us-treasurys-fincen-takes-some-systems.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 18:00:08 +0530",
-      "category": "보안/침해사고",
-      "summary": "The U.S. Treasury Department's Financial Crimes Enforcement Network (FinCEN) has been hit by a cybersecurity incident that resulted in \"unauthorized access to a limited subset of its systems,\" the bur...",
-      "keywords": [
-        "Treasury",
-        "Financial",
-        "Crimes",
-        "The"
-      ],
-      "interview_insight": "'U.S. Treasurys Financial Crimes' 맥락에서 Financial과 Treasury 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "The U.S. Treasury Department's Financial Crimes Enforcement Network (FinCEN) has been hit by a cybersecurity incident that resulted in \"unauthorized access to a limited subset of its systems,\" the bureau said on Tuesday. As a precaution, it has taken some systems offline. The bureau collects suspici",
-      "interview_question": "'U.S. Treasurys Financial Crimes' 맥락에서 Financial과 Treasury 아키텍처를 실제 프로덕션에 적용할 때 영향도 평가·긴급 패치 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "Financial",
-        "Treasury",
-        "영향도 평가·긴급 패치"
-      ]
-    },
-    {
-      "title": "Drupal Fail2Install Exploit Details Emerge as Critical RCE Flaw Faces Active Exploitation",
-      "link": "https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 16:53:26 +0530",
-      "category": "보안/침해사고",
-      "summary": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added a critical flaw impacting Drupal to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to a...",
-      "keywords": [
-        "Drupal",
-        "Fail2Install",
-        "as",
-        "RCE"
-      ],
-      "interview_insight": "Drupal·Fail2Install 이슈('Drupal Fail2Install Exploit')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday added a critical flaw impacting Drupal to its Known Exploited Vulnerabilities (KEV) catalog, requiring federal agencies to apply the fixes by November 27, 2026. The vulnerability, tracked as CVE-2026-132165 aka Fail2Install ",
-      "interview_question": "Drupal·Fail2Install 이슈('Drupal Fail2Install Exploit')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "Drupal",
-        "Fail2Install",
-        "영향도 평가·긴급 패치"
-      ]
-    },
-    {
-      "title": "Ex-OpenAI Employee Accused of Bugging Company Offices Granted $1 Million Bail",
-      "link": "https://thehackernews.com/2026/11/ex-openai-employee-accused-of-bugging.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 16:13:07 +0530",
-      "category": "AI/머신러닝",
-      "summary": "A former OpenAI employee accused of concealing a covert recording device at the company's San Francisco offices will be allowed to be released from jail on a $1 million bond, a San Francisco federal c...",
-      "keywords": [
-        "the",
-        "OpenAI",
-        "of",
-        "company"
-      ],
-      "interview_insight": "'Ex-OpenAI Employee Accused of' 기반 OpenAI와 Bail 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "A former OpenAI employee accused of concealing a covert recording device at the company's San Francisco offices will be allowed to be released from jail on a $1 million bond, a San Francisco federal court judge ruled Tuesday. Abdulrahman Alfozan, a 35-year-old Saudi national, was arrested on October",
-      "interview_question": "'Ex-OpenAI Employee Accused of' 기반 OpenAI와 Bail 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "OpenAI",
-        "Bail",
-        "Company"
-      ]
-    },
-    {
-      "title": "Hackers Exploited CVSS 10.0 Hex.pm RCE Flaw to Compromise 6 Package Registry Servers",
-      "link": "https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 14:36:59 +0530",
-      "category": "AI/머신러닝",
-      "summary": "An attacker ran operating system commands on Monday on six production servers of Hex.pm, the package registry that Elixir and Erlang developers fetch their dependencies from. The flaw used in the atta...",
-      "keywords": [
-        "the",
-        "on",
-        "Hex",
-        "pm"
-      ],
-      "interview_insight": "Hex.pm RCE Flaw·Hackers Exploited CVSS 이슈('Hackers Exploited CVSS 10.0')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "An attacker ran operating system commands on Monday on six production servers of Hex.pm, the package registry that Elixir and Erlang developers fetch their dependencies from. The flaw used in the attack had been in the registry's code since February 2016, and the team that maintains the service had ",
-      "interview_question": "Hex.pm RCE Flaw·Hackers Exploited CVSS 이슈('Hackers Exploited CVSS 10.0')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "Hex.pm RCE Flaw",
-        "Hackers Exploited CVSS",
-        "영향도 평가·긴급 패치"
-      ]
-    },
-    {
-      "title": "Hackers Compromise 24 Check Point Management Servers in Suspected AI-Driven Attack Campaign",
-      "link": "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 12:20:19 +0530",
-      "category": "AI/머신러닝",
-      "summary": "An unknown threat actor has been using artificial intelligence (AI)-driven offensive tooling in a campaign targeting Check Point Security Management servers, impacting 22 distinct organizations across...",
-      "keywords": [
-        "in",
-        "the",
-        "Check",
-        "Point"
-      ],
-      "interview_insight": "Campaign·Suspected AI-Driven Attack 이슈('Hackers Compromise 24 Check Point')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "An unknown threat actor has been using artificial intelligence (AI)-driven offensive tooling in a campaign targeting Check Point Security Management servers, impacting 22 distinct organizations across the world. The intrusion activity, tracked by GreyNoise under the moniker GreyNoise Threat 13 (GT13",
-      "interview_question": "Campaign·Suspected AI-Driven Attack 이슈('Hackers Compromise 24 Check Point')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "Campaign",
-        "Suspected AI-Driven Attack",
-        "icial intelligence (AI)"
-      ]
-    },
-    {
-      "title": "Com-Affiliated Hackers Hijack Cloud Accounts via Vishing for Data Theft and Extortion",
-      "link": "https://thehackernews.com/2026/11/com-affiliated-hackers-hijack-cloud.html",
-      "source": "The Hacker News",
-      "published": "Wed, 25 Nov 2026 12:07:06 +0530",
-      "category": "클라우드 아키텍처",
-      "summary": "Palo Alto Networks Unit 42 has disclosed that it's tracking and has responded to \"numerous waves of vishing attacks\" orchestrated by Com-affiliated threat actors since August 2026 that have led to dat...",
-      "keywords": [
-        "and",
-        "Com",
-        "has",
-        "to"
-      ],
-      "interview_insight": "Cloud Accounts·Data Theft 이슈('Com-Affiliated Hackers Hijack')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "Palo Alto Networks Unit 42 has disclosed that it's tracking and has responded to \"numerous waves of vishing attacks\" orchestrated by Com-affiliated threat actors since August 2026 that have led to data theft and extortion attempts. The attacks have targeted financial services, healthcare, and legal ",
-      "interview_question": "Cloud Accounts·Data Theft 이슈('Com-Affiliated Hackers Hijack')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "Cloud Accounts",
-        "Data Theft",
-        "고가용성·FinOps 비용 최적화"
-      ]
-    },
-    {
       "title": "You can now use Claude by talking to your Apple Watch",
       "link": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
       "source": "TechCrunch",
@@ -54428,98 +54474,6 @@
         "해킹",
         "금융범죄단속기관",
         "위협 인텔리전스·탐지 자동화"
-      ]
-    },
-    {
-      "title": "아레스·더존비즈온·스틸리언, AI 사이버위협 대응 기술 협력",
-      "link": "https://www.etnews.com/20261125000572",
-      "source": "전자신문 (보안)",
-      "published": "Wed, 25 Nov 2026 18:21:36 +0900",
-      "category": "AI/머신러닝",
-      "summary": "아레스사이버전략연구소는 더존비즈온, 스틸리언과 인공지능(AI) 기반 사이버위협 대응 및 사이버복원력 기술 협력을 위한 상호 비밀유지 및 업무협력 협약을 체결했다고 25일 밝혔다. 3사는 각 사 기술과 전문성을 바탕으로 AI 기반 사이버위협 탐지·분석·대응과 사이버복원력 평가 기술의 연계 가능성을 검토한다. 공동 연구개발 과제 기획과 실증, 후속 사업 협력도...",
-      "keywords": [
-        "사이버위협",
-        "AI",
-        "더존비즈온",
-        "대응"
-      ],
-      "interview_insight": "'스틸리언, AI 사이버위협 대응 기술 협력' 맥락에서 AI와 사이버위협 아키텍처를 실제 프로덕션에 적용할 때 실시간 룰·이상탐지 파이프라인 관점의 핵심 설계 과제는?",
-      "target_role": "보안 / 데이터 엔지니어",
-      "raw_snippet": "아레스사이버전략연구소는 더존비즈온, 스틸리언과 인공지능(AI) 기반 사이버위협 대응 및 사이버복원력 기술 협력을 위한 상호 비밀유지 및 업무협력 협약을 체결했다고 25일 밝혔다. 3사는 각 사 기술과 전문성을 바탕으로 AI 기반 사이버위협 탐지·분석·대응과 사이버복원력 평가 기술의 연계 가능성을 검토한다. 공동 연구개발 과제 기획과 실증, 후속 사업 협력도 추진한다. 사이버복원력은 사이버위협 발생 시 핵심 서비스를 유지하고 장애나 침해로 인한",
-      "interview_question": "'스틸리언, AI 사이버위협 대응 기술 협력' 맥락에서 AI와 사이버위협 아키텍처를 실제 프로덕션에 적용할 때 실시간 룰·이상탐지 파이프라인 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "AI",
-        "사이버위협",
-        "실시간 룰·이상탐지 파이프라인"
-      ]
-    },
-    {
-      "title": "넷츠, AI 에이전트까지 계정·권한 관리 확대…통합 보안 전략 제시",
-      "link": "https://www.etnews.com/20261125000521",
-      "source": "전자신문 (보안)",
-      "published": "Wed, 25 Nov 2026 17:07:56 +0900",
-      "category": "AI/머신러닝",
-      "summary": "넷츠가 사람 중심의 계정·권한 관리 체계를 인공지능(AI) 에이전트까지 확장한다. AI 에이전트의 신원을 식별하고 업무 수행 과정에서 사용하는 권한을 통제·추적하는 보안 체계를 구축한다는 전략이다. 넷츠는 지난 24일 서울 JW 메리어트 호텔에서 고객 대상 보안 세미나 '넷츠 아이덴티티 데이 2026'을 개최했다고 25일 밝혔다. 행사에는 금융·제조·유통 ...",
-      "keywords": [
-        "보안",
-        "넷츠",
-        "AI",
-        "에이전트까지"
-      ],
-      "interview_insight": "에이전트 기반의 AI 재편('넷츠, AI 에이전트까지 계정') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "넷츠가 사람 중심의 계정·권한 관리 체계를 인공지능(AI) 에이전트까지 확장한다. AI 에이전트의 신원을 식별하고 업무 수행 과정에서 사용하는 권한을 통제·추적하는 보안 체계를 구축한다는 전략이다. 넷츠는 지난 24일 서울 JW 메리어트 호텔에서 고객 대상 보안 세미나 '넷츠 아이덴티티 데이 2026'을 개최했다고 25일 밝혔다. 행사에는 금융·제조·유통 등 주요 기업 보안 담당자 60여명이 참석했다. 서동권 넷츠 기술영업총괄 이사는 통합인증(",
-      "interview_question": "에이전트 기반의 AI 재편('넷츠, AI 에이전트까지 계정') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "에이전트",
-        "AI",
-        "도구 권한 격리·루프 가드레일"
-      ]
-    },
-    {
-      "title": "[기획]정보보호 공시 11년…기업 보안 투자 촉진 새 전환점",
-      "link": "https://www.etnews.com/20261125000176",
-      "source": "전자신문 (보안)",
-      "published": "Wed, 25 Nov 2026 16:00:00 +0900",
-      "category": "보안/침해사고",
-      "summary": "기업의 자발적인 정보보호 투자를 유도하기 위해 도입한 정보보호 공시제도가 시행 11년 만에 새로운 전환점을 맞는다. 내년부터 정보보호 공시 의무 대상이 대폭 확대되면서 대기업 중심의 정보보호 투자 문화가 중소·중견기업으로 확산할 전망이다. 기업의 정보보호 역량을 높이는 것은 물론 국내 정보보호산업의 성장 기반을 넓히는 계기가 될 것으로 기대된다. ◇정보보호...",
-      "keywords": [
-        "정보보호",
-        "공시",
-        "11년",
-        "투자"
-      ],
-      "interview_insight": "'기업 보안 투자 촉진 새 전환점'처럼 정보보호와 보안 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "보안 / 정보보호 엔지니어",
-      "raw_snippet": "기업의 자발적인 정보보호 투자를 유도하기 위해 도입한 정보보호 공시제도가 시행 11년 만에 새로운 전환점을 맞는다. 내년부터 정보보호 공시 의무 대상이 대폭 확대되면서 대기업 중심의 정보보호 투자 문화가 중소·중견기업으로 확산할 전망이다. 기업의 정보보호 역량을 높이는 것은 물론 국내 정보보호산업의 성장 기반을 넓히는 계기가 될 것으로 기대된다. ◇정보보호 공시 3000개사 시대 열린다 내년 1월 1일부터 정보보호 공시 의무 대상을 확대하는 '",
-      "interview_question": "'기업 보안 투자 촉진 새 전환점'처럼 정보보호와 보안 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "정보보호",
-        "보안",
-        "투자"
-      ]
-    },
-    {
-      "title": "“건설현장 위험 실시간 탐지”…인텔리빅스, AI 자율순찰로봇 시연",
-      "link": "https://www.etnews.com/20261125000389",
-      "source": "전자신문 (보안)",
-      "published": "Wed, 25 Nov 2026 14:23:03 +0900",
-      "category": "AI/머신러닝",
-      "summary": "인텔리빅스는 25일부터 27일까지 일산 킨텍스에서 열리는 '2026 스마트건설·안전·AI 엑스포'의 한국토지주택공사(LH) 전시부스에서 사족보행 자율순찰로봇 '아르고스'를 시연한다고 밝혔다. 아르고스는 인텔리빅스의 인공지능(AI) 영상분석 기술을 사족보행 로봇에 접목한 피지컬 AI 솔루션이다. 건설현장을 자율순찰하며 작업자 쓰러짐, 안전모 미착용, 위험구역...",
-      "keywords": [
-        "AI",
-        "자율순찰로봇",
-        "사족보행",
-        "건설현장"
-      ],
-      "interview_insight": "AI와 자율순찰로봇을 활용한 '인텔리빅스, AI 자율순찰로봇 시연' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "target_role": "보안 / 데이터 엔지니어",
-      "raw_snippet": "인텔리빅스는 25일부터 27일까지 일산 킨텍스에서 열리는 '2026 스마트건설·안전·AI 엑스포'의 한국토지주택공사(LH) 전시부스에서 사족보행 자율순찰로봇 '아르고스'를 시연한다고 밝혔다. 아르고스는 인텔리빅스의 인공지능(AI) 영상분석 기술을 사족보행 로봇에 접목한 피지컬 AI 솔루션이다. 건설현장을 자율순찰하며 작업자 쓰러짐, 안전모 미착용, 위험구역 출입, 화재·연기 등을 실시간으로 감지한다. 구조물과 장비에 가려진 고정형 CCTV의 감",
-      "interview_question": "AI와 자율순찰로봇을 활용한 '인텔리빅스, AI 자율순찰로봇 시연' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "answer_keywords": [
-        "AI",
-        "자율순찰로봇",
-        "실시간 룰·이상탐지 파이프라인"
       ]
     },
     {
@@ -58939,75 +58893,6 @@
       ]
     },
     {
-      "title": "Want to buy your kid an AI toy this Christmas? Not in New York",
-      "link": "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 18:11:46 +0000",
-      "category": "AI/머신러닝",
-      "summary": "New York has banned AI chatbot toys for five years as new research from Common Sense Media reveals troubling safety failures, including exposure to inappropriate content and risks to emotional develop...",
-      "keywords": [
-        "to",
-        "AI",
-        "New",
-        "York"
-      ],
-      "interview_insight": "'Want to buy your kid an AI toy' 사례의 AI와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "New York has banned AI chatbot toys for five years as new research from Common Sense Media reveals troubling safety failures, including exposure to inappropriate content and risks to emotional development.",
-      "interview_question": "'Want to buy your kid an AI toy' 사례의 AI와 to 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "AI",
-        "to",
-        "York"
-      ]
-    },
-    {
-      "title": "DOJ accuses former cyber executive of defrauding ransomware victims by secretly paying hackers",
-      "link": "https://techcrunch.com/2026/11/25/doj-accuses-former-cyber-executive-of-defrauding-ransomware-victims-by-secretly-paying-hackers/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 17:36:51 +0000",
-      "category": "보안/침해사고",
-      "summary": "U.S. prosecutors accused the former executive of defrauding victims of ransomware by paying the hackers, charging victims more, and pocketing the difference.",
-      "keywords": [
-        "of",
-        "victims",
-        "the",
-        "former"
-      ],
-      "interview_insight": "'DOJ accuses former cyber' 사례의 victims와 of 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "보안 관제 / 침해대응(CERT)",
-      "raw_snippet": "U.S. prosecutors accused the former executive of defrauding victims of ransomware by paying the hackers, charging victims more, and pocketing the difference.",
-      "interview_question": "'DOJ accuses former cyber' 사례의 victims와 of 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "victims",
-        "of",
-        "네트워크 격리·불변 백업"
-      ]
-    },
-    {
-      "title": "Character.AI’s plan to auction off users’ private chats challenged by state AGs",
-      "link": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 17:35:58 +0000",
-      "category": "AI/머신러닝",
-      "summary": "The proposed Character.ai bankruptcy sale includes sensitive personal data from more than 21 million U.S. accounts, including 2.1 million registered to minors, the state AGs said.",
-      "keywords": [
-        "Character",
-        "to",
-        "state",
-        "AGs"
-      ],
-      "interview_insight": "'Character.AIs plan to auction off' 사례의 Character.AI와 state 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "The proposed Character.ai bankruptcy sale includes sensitive personal data from more than 21 million U.S. accounts, including 2.1 million registered to minors, the state AGs said.",
-      "interview_question": "'Character.AIs plan to auction off' 사례의 Character.AI와 state 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "Character.AI",
-        "state",
-        "AGs"
-      ]
-    },
-    {
       "title": "‘램마겟돈’ 덮친 스마트폰…삼성·애플·中 내년 출하 목표 줄하향",
       "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001989",
       "source": "IT조선",
@@ -59948,52 +59833,6 @@
         "QAI",
         "데이터센터",
         "PUE 효율·이중화(DR) 설계"
-      ]
-    },
-    {
-      "title": "Todoist confirms 6% of customers’ details were stolen in data breach",
-      "link": "https://techcrunch.com/2026/11/25/todoist-confirms-6-of-customers-details-were-stolen-in-data-breach/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 14:20:28 +0000",
-      "category": "AI/머신러닝",
-      "summary": "Todoist said a hacker gained access to its production systems and stole customer data, including email IDs, password hashes, and account creation dates.",
-      "keywords": [
-        "Todoist",
-        "data",
-        "and",
-        "confirms"
-      ],
-      "interview_insight": "'Todoist confirms 6% of customers' 사례의 details와 Todoist 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "Todoist said a hacker gained access to its production systems and stole customer data, including email IDs, password hashes, and account creation dates.",
-      "interview_question": "'Todoist confirms 6% of customers' 사례의 details와 Todoist 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "details",
-        "Todoist",
-        "data"
-      ]
-    },
-    {
-      "title": "Amazon and Meta reportedly in talks to lift blockade on AI agent Muse",
-      "link": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 14:10:18 +0000",
-      "category": "AI/머신러닝",
-      "summary": "Amazon and Meta are discussing a potential deal that would end a two-month-long blockade of Muse.",
-      "keywords": [
-        "Amazon",
-        "and",
-        "Meta",
-        "blockade"
-      ],
-      "interview_insight": "AI·blockade 이슈('Amazon and Meta reportedly in')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "Amazon and Meta are discussing a potential deal that would end a two-month-long blockade of Muse.",
-      "interview_question": "AI·blockade 이슈('Amazon and Meta reportedly in')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "AI",
-        "blockade",
-        "도구 권한 격리·루프 가드레일"
       ]
     },
     {
@@ -61193,190 +61032,6 @@
       ]
     },
     {
-      "title": "김정희 친절한마녀 대표 “AI 위로, 사람에게 가는 길 여는 다리 돼야”",
-      "link": "https://www.etnews.com/20261125000590",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 20:00:07 +0900",
-      "category": "AI/머신러닝",
-      "summary": "“인공지능(AI)은 밤이든 새벽이든 지치지 않고 들어줍니다. 하지만 아무리 다정한 대답도 사람을 대신할 수는 없습니다. AI는 사람에게 가는 길을 열어주는 다리가 돼야 합니다.” 최근 에세이 '오늘은 다 날씨 탓'을 출간한 김정희 친절한마녀 대표는 AI를 활용한 고민 상담과 정서적 돌봄의 가능성과 한계를 이같이 설명했다. AI가 고민을 털어놓는 상대가 될 ...",
-      "keywords": [
-        "김정희",
-        "친절한마녀",
-        "AI",
-        "사람에게"
-      ],
-      "interview_insight": "AI·사람 이슈('김정희 친절한마녀 대표 AI 위로, 사람에게 가는 길 여는')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "“인공지능(AI)은 밤이든 새벽이든 지치지 않고 들어줍니다. 하지만 아무리 다정한 대답도 사람을 대신할 수는 없습니다. AI는 사람에게 가는 길을 열어주는 다리가 돼야 합니다.” 최근 에세이 '오늘은 다 날씨 탓'을 출간한 김정희 친절한마녀 대표는 AI를 활용한 고민 상담과 정서적 돌봄의 가능성과 한계를 이같이 설명했다. AI가 고민을 털어놓는 상대가 될 수 있지만, 궁극적으로는 사람과의 관계를 회복하도록 돕는 역할을 해야 한다는 것이다. 김",
-      "interview_question": "AI·사람 이슈('김정희 친절한마녀 대표 AI 위로, 사람에게 가는 길 여는')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "AI",
-        "사람",
-        "친절한마녀"
-      ]
-    },
-    {
-      "title": "2026 AI 챌린지 레이스 질주",
-      "link": "https://www.etnews.com/20261125000586",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 19:04:49 +0900",
-      "category": "AI/머신러닝",
-      "summary": "",
-      "keywords": [
-        "2026",
-        "AI",
-        "챌린지",
-        "레이스"
-      ],
-      "interview_insight": "'2026 AI 챌린지 레이스 질주' 맥락에서 AI와 레이스 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "",
-      "interview_question": "'2026 AI 챌린지 레이스 질주' 맥락에서 AI와 레이스 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "AI",
-        "레이스",
-        "챌린지"
-      ]
-    },
-    {
-      "title": "LG CNS, AI 공동 사업 판 키운다…피지컬 AI까지 협력 확대",
-      "link": "https://www.etnews.com/20261125000569",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:16:41 +0900",
-      "category": "클라우드 아키텍처",
-      "summary": "LG CNS가 아마존웹서비스(AWS)와 파트너십을 더욱 강화하며 금융·제조 기업의 인공지능(AI) 전환(AX) 사업을 확대한다. AI 에이전트 발굴부터 구축·운영까지 공동 지원한다는 복안이다. LG CNS는 AWS와 전략적 협력 협약(SCA)을 체결하고 클라우드 기반 AX 공동 사업 확장에 나선다고 25일 밝혔다. 이번 SCA로 양사의 협력 범위는 클라우드...",
-      "keywords": [
-        "AI",
-        "LG",
-        "공동",
-        "협력"
-      ],
-      "interview_insight": "'LG CNS, AI 공동 사업 판 키운다'처럼 AI와 클라우드 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "LG CNS가 아마존웹서비스(AWS)와 파트너십을 더욱 강화하며 금융·제조 기업의 인공지능(AI) 전환(AX) 사업을 확대한다. AI 에이전트 발굴부터 구축·운영까지 공동 지원한다는 복안이다. LG CNS는 AWS와 전략적 협력 협약(SCA)을 체결하고 클라우드 기반 AX 공동 사업 확장에 나선다고 25일 밝혔다. 이번 SCA로 양사의 협력 범위는 클라우드에서 AI 전반으로 한층 넓어졌다. 지난 2022년에 체결한 기존 SCA가 애플리케이션 현",
-      "interview_question": "'LG CNS, AI 공동 사업 판 키운다'처럼 AI와 클라우드 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "AI",
-        "클라우드",
-        "고가용성·FinOps 비용 최적화"
-      ]
-    },
-    {
-      "title": "올거나이즈, 삼성화재 '보험 문서' AI 활용 데이터로 전환",
-      "link": "https://www.etnews.com/20261125000568",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:16:08 +0900",
-      "category": "AI/머신러닝",
-      "summary": "올거나이즈가 삼성화재의 보험 약관을 인공지능(AI)이 활용할 수 있는 정형 데이터로 전환했다. 올거나이즈는 삼성화재와 함께 진행한 '보험 약관 데이터 자산화' 사업을 완료했다고 25일 밝혔다. 올해 7월부터 약 3개월간 진행한 사업으로 PDF 형태의 보험 약관을 AI 활용 데이터로 전환했다. 문서 이해 엔진 '알리 독스'와 보험 약관 특화 데이터 처리 파이...",
-      "keywords": [
-        "보험",
-        "AI",
-        "데이터로",
-        "약관"
-      ],
-      "interview_insight": "'올거나이즈, 삼성화재 보험 문서 AI 활용 데이터로 전환'처럼 AI와 데이터 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "올거나이즈가 삼성화재의 보험 약관을 인공지능(AI)이 활용할 수 있는 정형 데이터로 전환했다. 올거나이즈는 삼성화재와 함께 진행한 '보험 약관 데이터 자산화' 사업을 완료했다고 25일 밝혔다. 올해 7월부터 약 3개월간 진행한 사업으로 PDF 형태의 보험 약관을 AI 활용 데이터로 전환했다. 문서 이해 엔진 '알리 독스'와 보험 약관 특화 데이터 처리 파이프라인을 적용했다. 약관 PDF의 조·항·목 계층과 표, 도해를 복원하고 조항별 유형과 항",
-      "interview_question": "'올거나이즈, 삼성화재 보험 문서 AI 활용 데이터로 전환'처럼 AI와 데이터 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "AI",
-        "데이터",
-        "보험"
-      ]
-    },
-    {
-      "title": "플리토, AI 통번역 '보글' 도입 행사 연간 850건 육박",
-      "link": "https://www.etnews.com/20261125000564",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:10:46 +0900",
-      "category": "AI/머신러닝",
-      "summary": "플리토는 콘퍼런스·강연 특화 인공지능(AI) 통번역 솔루션 '보글 스테이지'의 올해 도입 행사 수가 약 850건으로 전년 대비 92% 증가할 것으로 예상한다고 25일 밝혔다. 보글 스테이지 도입 행사 수는 2024년 약 52건에서 지난해 442건으로 증가했다. 올해 10월까지 645건을 기록했고 이번 달과 다음 달 예정된 행사까지 합하면 약 850건에 달한...",
-      "keywords": [
-        "보글",
-        "도입",
-        "행사",
-        "AI"
-      ],
-      "interview_insight": "'플리토, AI 통번역 보글 도입 행사 연간 850건 육박' 사례에서 AI와 통번역 전환을 추진할 때 기존 서비스 중단을 막고 추론 품질·지연시간 최적화를 달성하는 단계적 이행 전략은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "플리토는 콘퍼런스·강연 특화 인공지능(AI) 통번역 솔루션 '보글 스테이지'의 올해 도입 행사 수가 약 850건으로 전년 대비 92% 증가할 것으로 예상한다고 25일 밝혔다. 보글 스테이지 도입 행사 수는 2024년 약 52건에서 지난해 442건으로 증가했다. 올해 10월까지 645건을 기록했고 이번 달과 다음 달 예정된 행사까지 합하면 약 850건에 달한다. 미국 보스턴에서 열린 'IBM Think'과 스페인 바르셀로나에서 개최된 '구글 글로",
-      "interview_question": "'플리토, AI 통번역 보글 도입 행사 연간 850건 육박' 사례에서 AI와 통번역 전환을 추진할 때 기존 서비스 중단을 막고 추론 품질·지연시간 최적화를 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "통번역",
-        "보글"
-      ]
-    },
-    {
-      "title": "포티투마루, AI·SW 인재페스티벌서 AI 인재 양성 지원",
-      "link": "https://www.etnews.com/20261125000563",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:09:39 +0900",
-      "category": "AI/머신러닝",
-      "summary": "포티투마루는 서울 용산구 서울드래곤시티에서 열리는 '2026 AI·SW인재페스티벌'에 후원기업으로 참가해 우수작품 경진대회 시상과 채용 연계 지원에 나선다고 25일 밝혔다. 과학기술정보통신부가 주최하고 정보통신기획평가원(IITP)과 AI·SW중심대학협의회가 주관하는 이번 행사는 인공지능(AI)·소프트웨어(SW) 중심대학의 우수 프로젝트와 교육 성과를 공유하...",
-      "keywords": [
-        "AI",
-        "SW",
-        "열리는",
-        "포티투마루"
-      ],
-      "interview_insight": "AI와 SW 중심의 'SW 인재페스티벌서 AI 인재 양성 지원' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "target_role": "소프트웨어 엔지니어 / 테크 리드",
-      "raw_snippet": "포티투마루는 서울 용산구 서울드래곤시티에서 열리는 '2026 AI·SW인재페스티벌'에 후원기업으로 참가해 우수작품 경진대회 시상과 채용 연계 지원에 나선다고 25일 밝혔다. 과학기술정보통신부가 주최하고 정보통신기획평가원(IITP)과 AI·SW중심대학협의회가 주관하는 이번 행사는 인공지능(AI)·소프트웨어(SW) 중심대학의 우수 프로젝트와 교육 성과를 공유하는 자리다. 25일부터 이틀간 열리는 행사에는 전국 AI·SW중심대학 60개교가 참여한다.",
-      "interview_question": "AI와 SW 중심의 'SW 인재페스티벌서 AI 인재 양성 지원' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "answer_keywords": [
-        "AI",
-        "SW",
-        "문제해결 스토리·아키텍처 검증"
-      ]
-    },
-    {
-      "title": "인덴트코퍼레이션, AI 의료 마케팅 확대…의료기관 70% 피부과",
-      "link": "https://www.etnews.com/20261125000561",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:09:11 +0900",
-      "category": "AI/머신러닝",
-      "summary": "인덴트코퍼레이션의 인공지능(AI) 마케팅 서비스를 이용하는 의료기관 10곳 중 7곳이 피부과인 것으로 나타났다. 외국인 관광객의 피부·미용 분야 의료 수요가 증가하면서 AI를 활용한 해외 마케팅도 확산하는 추세다. 인덴트코퍼레이션은 AI 마케팅 에이전트 '인덴트M'을 활용하는 의료기관 가운데 피부과가 약 70%를 차지한다고 25일 밝혔다. 나머지 30%는 ...",
-      "keywords": [
-        "AI",
-        "마케팅",
-        "의료기관",
-        "의료"
-      ],
-      "interview_insight": "'인덴트코퍼레이션, AI 의료 마케팅 확대' 사례에서 AI와 마케팅 전환을 추진할 때 기존 서비스 중단을 막고 도구 권한 격리·루프 가드레일을 달성하는 단계적 이행 전략은?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "인덴트코퍼레이션의 인공지능(AI) 마케팅 서비스를 이용하는 의료기관 10곳 중 7곳이 피부과인 것으로 나타났다. 외국인 관광객의 피부·미용 분야 의료 수요가 증가하면서 AI를 활용한 해외 마케팅도 확산하는 추세다. 인덴트코퍼레이션은 AI 마케팅 에이전트 '인덴트M'을 활용하는 의료기관 가운데 피부과가 약 70%를 차지한다고 25일 밝혔다. 나머지 30%는 성형외과와 건강검진 기관 등이라고 덧붙였다. 한국관광데이터랩에 따르면 올해 1~9월 방한",
-      "interview_question": "'인덴트코퍼레이션, AI 의료 마케팅 확대' 사례에서 AI와 마케팅 전환을 추진할 때 기존 서비스 중단을 막고 도구 권한 격리·루프 가드레일을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "마케팅",
-        "도구 권한 격리·루프 가드레일"
-      ]
-    },
-    {
-      "title": "대한민국 SW·AI 혁신기업 한자리에…제4회 글로벌 ACX 초월대상 개최",
-      "link": "https://www.etnews.com/20261124000407",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "제4회 2026 글로벌 ACX 초월대상 제품·서비스 부문 대상격인 부총리 겸 과학기술정보통신부장관상에 고려아카데미컨설팅 'AIUP 학습플랫폼', 유신테크'AI 도시통합에너지절감 및 환경제어시스템'이 영예를 안았다. 행정안전부장관상에 엔시드 'NS-FMMS', 중소벤처기업부장관상에 메타빌드 'LLaMON AX'가 각각 수상했다. 과학기술정보통신부가 주최하고 ...",
-      "keywords": [
-        "제4회",
-        "글로벌",
-        "ACX",
-        "초월대상"
-      ],
-      "interview_insight": "AI 기반의 LLaMON AX 재편('제4회 글로벌 ACX 초월대상 개최') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "데이터 플랫폼 / IoT 아키텍트",
-      "raw_snippet": "제4회 2026 글로벌 ACX 초월대상 제품·서비스 부문 대상격인 부총리 겸 과학기술정보통신부장관상에 고려아카데미컨설팅 'AIUP 학습플랫폼', 유신테크'AI 도시통합에너지절감 및 환경제어시스템'이 영예를 안았다. 행정안전부장관상에 엔시드 'NS-FMMS', 중소벤처기업부장관상에 메타빌드 'LLaMON AX'가 각각 수상했다. 과학기술정보통신부가 주최하고 한국SW·AX총연합회와 전자신문 등이 공동 주관한 '제4회 2026 글로벌 ACX 초월대상",
-      "interview_question": "AI 기반의 LLaMON AX 재편('제4회 글로벌 ACX 초월대상 개최') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "LLaMON AX",
-        "실시간 스트리밍·데이터 표준화"
-      ]
-    },
-    {
       "title": "이형일 “국가안보 인프라에 국산 반도체 우선구매 제도화”",
       "link": "https://www.etnews.com/20261126000179",
       "source": "전자신문 (정책·사회)",
@@ -61630,650 +61285,6 @@
       ]
     },
     {
-      "title": "Flipkart CEO Kalyan Krishnamurthy to step down next week amid IPO uncertainty",
-      "link": "https://techcrunch.com/2026/11/25/flipkart-ceo-kalyan-krishnamurthy-to-step-down-next-week-amid-ipo-uncertainty/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 13:08:19 +0000",
-      "category": "AI/머신러닝",
-      "summary": "Flipkart's product and technology chief Balaji Thiagarajan will lead the company alongside its board until a successor is found.",
-      "keywords": [
-        "Flipkart",
-        "CEO",
-        "Kalyan",
-        "Krishnamurthy"
-      ],
-      "interview_insight": "'Flipkart CEO Kalyan Krishnamurthy' 맥락에서 uncertainty와 Flipkart 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "Flipkart's product and technology chief Balaji Thiagarajan will lead the company alongside its board until a successor is found.",
-      "interview_question": "'Flipkart CEO Kalyan Krishnamurthy' 맥락에서 uncertainty와 Flipkart 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "uncertainty",
-        "Flipkart",
-        "Krishnamurthy"
-      ]
-    },
-    {
-      "title": "The questions Jensen Huang and Nvidia will still have to answer about Megaspeed",
-      "link": "https://techcrunch.com/2026/11/25/the-questions-jensen-huang-and-nvidia-will-still-have-to-answer-about-megaspeed/",
-      "source": "TechCrunch",
-      "published": "Wed, 25 Nov 2026 13:00:00 +0000",
-      "category": "AI/머신러닝",
-      "summary": "The central question for investigators is what Nvidia knew about where those chips ended up and whether Huang's affair with a Megaspeed executive gave the company reason to doubt Megaspeed's assurance...",
-      "keywords": [
-        "Megaspeed",
-        "The",
-        "Huang",
-        "and"
-      ],
-      "interview_insight": "'The questions Jensen Huang and' 사례의 Megaspeed와 Huang 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "The central question for investigators is what Nvidia knew about where those chips ended up and whether Huang's affair with a Megaspeed executive gave the company reason to doubt Megaspeed's assurances.",
-      "interview_question": "'The questions Jensen Huang and' 사례의 Megaspeed와 Huang 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "Megaspeed",
-        "Huang",
-        "affair"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 더존비즈온, 'ONE AI' 다중 AI 에이전트·지식그래프 기술로 기업 업무 혁신",
-      "link": "https://www.etnews.com/20261124000398",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "더존비즈온의 인공지능(AI) 플랫폼 'ONE AI'는 OmniEsol, Amaranth 10, WEHAGO 등 더존비즈온의 주요 기업용 플랫폼에 탑재된 업무 특화 버티컬 AI다. 전사자원관리(ERP), 그룹웨어, 문서중앙화(ECM), 웹오피스 등 기존 업무 시스템에 생성형 AI를 내재화한 것이 특징이다. 2024년 6월 출시 이후 4개월 만에 1000개 기...",
-      "keywords": [
-        "AI",
-        "업무",
-        "ONE",
-        "더존비즈온의"
-      ],
-      "interview_insight": "'더존비즈온, ONE AI 다중 AI 에이전트'에서 선보인 AI와 에이전트 기능을 프로덕션에 적용할 때 도구 권한 격리·루프 가드레일 관점에서 검토해야 할 트레이드오프는?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "더존비즈온의 인공지능(AI) 플랫폼 'ONE AI'는 OmniEsol, Amaranth 10, WEHAGO 등 더존비즈온의 주요 기업용 플랫폼에 탑재된 업무 특화 버티컬 AI다. 전사자원관리(ERP), 그룹웨어, 문서중앙화(ECM), 웹오피스 등 기존 업무 시스템에 생성형 AI를 내재화한 것이 특징이다. 2024년 6월 출시 이후 4개월 만에 1000개 기업과 도입 계약을 체결했으며, 현재 제조·유통·IT·공공 등 7800여개 기업이 활용하고",
-      "interview_question": "'더존비즈온, ONE AI 다중 AI 에이전트'에서 선보인 AI와 에이전트 기능을 프로덕션에 적용할 때 도구 권한 격리·루프 가드레일 관점에서 검토해야 할 트레이드오프는?",
-      "answer_keywords": [
-        "AI",
-        "에이전트",
-        "도구 권한 격리·루프 가드레일"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 한국자산관리공사, AI로 국유재산 공사현장 안전관리 혁신…잠재 위험요인 425건 발굴",
-      "link": "https://www.etnews.com/20261124000405",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "한국자산관리공사(이하 캠코)가 인공지능(AI) 기반 맞춤형 위험성평가 솔루션을 도입해 국유재산 공사·용역 현장의 안전관리 체계를 고도화하고 있다. 민간기업 AI 기술을 공공 안전관리 업무에 접목하고, 현장 적용 과정에서 지속적인 피드백과 기술 개선을 추진해 선제적 재해예방 체계를 구축한 것이 핵심이다. 캠코가 활용한 'AI 기반 맞춤형 위험성평가 솔루션'은...",
-      "keywords": [
-        "AI",
-        "안전관리",
-        "한국자산관리공사",
-        "국유재산"
-      ],
-      "interview_insight": "'한국자산관리공사, AI로 국유재산 공사현장 안전관리 혁신' 사례에서 AI와 안전관리 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "한국자산관리공사(이하 캠코)가 인공지능(AI) 기반 맞춤형 위험성평가 솔루션을 도입해 국유재산 공사·용역 현장의 안전관리 체계를 고도화하고 있다. 민간기업 AI 기술을 공공 안전관리 업무에 접목하고, 현장 적용 과정에서 지속적인 피드백과 기술 개선을 추진해 선제적 재해예방 체계를 구축한 것이 핵심이다. 캠코가 활용한 'AI 기반 맞춤형 위험성평가 솔루션'은 민간기업 시엑스알이 개발한 AI 기술을 기반으로 한다. 작업 전 현장 사진과 작업정보 등",
-      "interview_question": "'한국자산관리공사, AI로 국유재산 공사현장 안전관리 혁신' 사례에서 AI와 안전관리 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "안전관리",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 아라소프트, 생성형 AI로 기업 보고 업무 혁신…작성부터 승인까지 한 화면에서",
-      "link": "https://www.etnews.com/20261124000404",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "아라소프트가 국산 웹 오피스 솔루션 '아라오피스'에 생성형 인공지능(AI)을 결합해 기업 보고 업무를 혁신하고 있다. 사내 문서와 제조 현장 데이터를 기반으로 AI가 보고서 초안을 자동 작성하고, 담당자가 근거를 확인한 뒤 검토·승인하는 새로운 업무 체계를 구현한 것이 핵심이다. 이번 사례는 임직원 30명을 대상으로 한 사내 실증을 통해 기술과 업무 활용성...",
-      "keywords": [
-        "업무",
-        "사내",
-        "생성형",
-        "기업"
-      ],
-      "interview_insight": "'아라소프트, 생성형 AI로 기업 보고 업무 혁신' 기반 AI와 생성형 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "MLOps / AI 플랫폼 엔지니어",
-      "raw_snippet": "아라소프트가 국산 웹 오피스 솔루션 '아라오피스'에 생성형 인공지능(AI)을 결합해 기업 보고 업무를 혁신하고 있다. 사내 문서와 제조 현장 데이터를 기반으로 AI가 보고서 초안을 자동 작성하고, 담당자가 근거를 확인한 뒤 검토·승인하는 새로운 업무 체계를 구현한 것이 핵심이다. 이번 사례는 임직원 30명을 대상으로 한 사내 실증을 통해 기술과 업무 활용성을 검증했다. AI가 기존 보고서와 사내 문서 양식을 참고해 문서·스프레드시트·발표 자료",
-      "interview_question": "'아라소프트, 생성형 AI로 기업 보고 업무 혁신' 기반 AI와 생성형 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "AI",
-        "생성형",
-        "추론 지연시간·양자화 최적화"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 씨앤테크, AI로 국고 지원 설비 사후관리 혁신…24시간 지능형 안전관제 구현",
-      "link": "https://www.etnews.com/20261124000403",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "씨앤테크가 인공지능(AI)과 사물인터넷(IoT)을 결합한 '재정지원설비 사후관리 관제시스템'을 통해 국고 지원 설비의 안전관리 패러다임을 바꾸고 있다. 현장 방문과 정기 점검에 의존하던 기존 사후관리 방식을 24시간 실시간 관측·기록 기반의 지능형 관리체계로 전환한 것이 핵심이다. 재정지원설비 사후관리 관제시스템은 정부 재정지원사업을 통해 보급된 기계·설비...",
-      "keywords": [
-        "사후관리",
-        "국고",
-        "지원",
-        "24시간"
-      ],
-      "interview_insight": "AI 기반의 과 사물인터넷(IoT) 재편('씨앤테크, AI로 국고 지원 설비 사후관리 혁신') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "스마트제조 / IoT 엔지니어",
-      "raw_snippet": "씨앤테크가 인공지능(AI)과 사물인터넷(IoT)을 결합한 '재정지원설비 사후관리 관제시스템'을 통해 국고 지원 설비의 안전관리 패러다임을 바꾸고 있다. 현장 방문과 정기 점검에 의존하던 기존 사후관리 방식을 24시간 실시간 관측·기록 기반의 지능형 관리체계로 전환한 것이 핵심이다. 재정지원설비 사후관리 관제시스템은 정부 재정지원사업을 통해 보급된 기계·설비의 안전한 사용 여부와 방호장치의 정상 작동 상태를 상시 확인하는 AI 기반 안전관제 솔루",
-      "interview_question": "AI 기반의 과 사물인터넷(IoT) 재편('씨앤테크, AI로 국고 지원 설비 사후관리 혁신') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "과 사물인터넷(IoT)",
-        "엣지 수집·설비 이상예지"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 마드라스체크, 마드라스체크, AI 협업툴 '플로우'로 기업 업무 자동화 시장 선도",
-      "link": "https://www.etnews.com/20261124000402",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "마드라스체크가 올인원 AI 협업 플랫폼 '플로우(flow)'를 앞세워 기업 업무 혁신과 인공지능 전환(AX) 시장 공략을 강화하고 있다. 플로우는 한국을 비롯해 영국, 미국, 일본 등 전 세계 55개국에서 50만 팀이 사용하는 협업 솔루션이다. 메신저와 프로젝트 관리, 간트차트, 캘린더, OKR 목표 관리, 지식관리 기능을 하나의 플랫폼에 통합해 조직 내 ...",
-      "keywords": [
-        "업무",
-        "마드라스체크",
-        "AI",
-        "플로우"
-      ],
-      "interview_insight": "AI 기반의 플로우 재편('마드라스체크, 마드라스체크, AI 협업툴 플로우로 기업 업무') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "SRE / 인프라 자동화 엔지니어",
-      "raw_snippet": "마드라스체크가 올인원 AI 협업 플랫폼 '플로우(flow)'를 앞세워 기업 업무 혁신과 인공지능 전환(AX) 시장 공략을 강화하고 있다. 플로우는 한국을 비롯해 영국, 미국, 일본 등 전 세계 55개국에서 50만 팀이 사용하는 협업 솔루션이다. 메신저와 프로젝트 관리, 간트차트, 캘린더, OKR 목표 관리, 지식관리 기능을 하나의 플랫폼에 통합해 조직 내 분산된 소통과 업무 기록을 기업의 데이터 자산으로 축적하는 것이 특징이다. 직관적인 사용자",
-      "interview_question": "AI 기반의 플로우 재편('마드라스체크, 마드라스체크, AI 협업툴 플로우로 기업 업무') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "플로우",
-        "멱등성·장애 자동 복구"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 토스랩, AI 결합 협업 플랫폼 '잔디'로 기업 업무 혁신 가속",
-      "link": "https://www.etnews.com/20261124000401",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "클라우드 아키텍처",
-      "summary": "토스랩(Toss Lab)이 클라우드 기반 협업 플랫폼 '잔디(JANDI)'에 인공지능(AI) 기술을 접목해 기업 업무 혁신과 협업 환경 고도화에 나서고 있다. 잔디는 메신저 기반의 실시간 소통 환경에 프로젝트 관리와 AI 기능을 결합한 올인원 협업 플랫폼이다. 기업과 조직이 업무 기록을 체계적으로 관리하고 효율적으로 협업할 수 있도록 지원하며, PC와 모바...",
-      "keywords": [
-        "협업",
-        "AI",
-        "업무",
-        "토스랩"
-      ],
-      "interview_insight": "AI·잔디 기반 '토스랩, AI 결합 협업 플랫폼 잔디로 기업 업무 혁신 가속' 고도화 시 병목 구간을 계측하고 대규모 트래픽·비용 급증에 대응하는 최적화 전략은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "토스랩(Toss Lab)이 클라우드 기반 협업 플랫폼 '잔디(JANDI)'에 인공지능(AI) 기술을 접목해 기업 업무 혁신과 협업 환경 고도화에 나서고 있다. 잔디는 메신저 기반의 실시간 소통 환경에 프로젝트 관리와 AI 기능을 결합한 올인원 협업 플랫폼이다. 기업과 조직이 업무 기록을 체계적으로 관리하고 효율적으로 협업할 수 있도록 지원하며, PC와 모바일, 태블릿 등 다양한 기기에서 이용할 수 있다. 2017년 3월 유료 버전 출시 이후 한",
-      "interview_question": "AI·잔디 기반 '토스랩, AI 결합 협업 플랫폼 잔디로 기업 업무 혁신 가속' 고도화 시 병목 구간을 계측하고 대규모 트래픽·비용 급증에 대응하는 최적화 전략은?",
-      "answer_keywords": [
-        "AI",
-        "잔디",
-        "고가용성·FinOps 비용 최적화"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 피에프씨테크놀로지스, AI 금융 솔루션 '에어팩'으로 여신 의사결정 혁신",
-      "link": "https://www.etnews.com/20261124000400",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "피에프씨테크놀로지스가 금융기관을 위한 인공지능(AI) 기반 렌딩테크 솔루션 '에어팩(AirPack)'을 앞세워 금융 의사결정 및 여신 업무 혁신에 나선다. 에어팩은 데이터 전처리와 신용평가 모델링부터 대출 전략 설계, 의사결정 실행, 운영 모니터링까지 여신 업무 전 과정을 하나의 플랫폼으로 연결한 통합 솔루션이다. 금융기관이 개별적으로 운영하던 데이터 분석...",
-      "keywords": [
-        "여신",
-        "의사결정",
-        "업무",
-        "AI"
-      ],
-      "interview_insight": "'피에프씨테크놀로지스, AI 금융 솔루션 에어팩으로 여신' 기반 AI와 에어팩 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "피에프씨테크놀로지스가 금융기관을 위한 인공지능(AI) 기반 렌딩테크 솔루션 '에어팩(AirPack)'을 앞세워 금융 의사결정 및 여신 업무 혁신에 나선다. 에어팩은 데이터 전처리와 신용평가 모델링부터 대출 전략 설계, 의사결정 실행, 운영 모니터링까지 여신 업무 전 과정을 하나의 플랫폼으로 연결한 통합 솔루션이다. 금융기관이 개별적으로 운영하던 데이터 분석과 신용평가, 대출 심사 및 사후관리 프로세스를 유기적으로 연계해 업무 효율성과 리스크 관",
-      "interview_question": "'피에프씨테크놀로지스, AI 금융 솔루션 에어팩으로 여신' 기반 AI와 에어팩 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "AI",
-        "에어팩",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 가온플랫폼, AI 기반 발전설비 고장예측진단으로 스마트 유지보수 시장 공략",
-      "link": "https://www.etnews.com/20261124000397",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "가온플랫폼이 인공지능(AI) 기반 지능형 운전상태 및 고장예측진단시스템을 통해 발전설비의 안정적인 운영과 유지보수 효율화에 나선다. 이 시스템은 프로세스 플랜트에서 사용하는 발전설비 계측센서 데이터를 실시간으로 감시하고, 빅데이터 패턴 분석을 통해 설비 상태와 운전 특성을 진단하는 지능형 관리 솔루션이다. 설비 운영 및 정비 과정에서 필요한 의사결정의 근거...",
-      "keywords": [
-        "설비",
-        "AI",
-        "기반",
-        "발전설비"
-      ],
-      "interview_insight": "'가온플랫폼, AI 기반 발전설비 고장예측진단으로 스마트'에서 선보인 AI와 발전설비 기능을 프로덕션에 적용할 때 엣지 수집·설비 이상예지 관점에서 검토해야 할 트레이드오프는?",
-      "target_role": "스마트제조 / IoT 엔지니어",
-      "raw_snippet": "가온플랫폼이 인공지능(AI) 기반 지능형 운전상태 및 고장예측진단시스템을 통해 발전설비의 안정적인 운영과 유지보수 효율화에 나선다. 이 시스템은 프로세스 플랜트에서 사용하는 발전설비 계측센서 데이터를 실시간으로 감시하고, 빅데이터 패턴 분석을 통해 설비 상태와 운전 특성을 진단하는 지능형 관리 솔루션이다. 설비 운영 및 정비 과정에서 필요한 의사결정의 근거 데이터를 제공해 효율적이고 체계적인 설비 관리를 지원한다. 핵심 기능은 AI 기반 설비",
-      "interview_question": "'가온플랫폼, AI 기반 발전설비 고장예측진단으로 스마트'에서 선보인 AI와 발전설비 기능을 프로덕션에 적용할 때 엣지 수집·설비 이상예지 관점에서 검토해야 할 트레이드오프는?",
-      "answer_keywords": [
-        "AI",
-        "발전설비",
-        "엣지 수집·설비 이상예지"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 메타빌드, 에이전트 네이티브 기반 'LLaMON AX'로 기업·공공 AX 혁신 선도",
-      "link": "https://www.etnews.com/20261124000396",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "메타빌드가 인공지능(AI) 에이전트 기반의 업무 자동화와 기업·공공기관의 인공지능전환(AX)을 지원하는 풀스택 플랫폼 'LLaMON AX'를 앞세워 시장 공략을 강화하고 있다. LLaMON AX는 AI 에이전트의 개발부터 실행, 관리, 모니터링까지 전 과정을 지원하는 에이전트 네이티브 기반 AX 플랫폼이다. 문서 분석과 지식화, 검색증강생성(RAG), AI...",
-      "keywords": [
-        "AX",
-        "에이전트",
-        "AI",
-        "LLaMON"
-      ],
-      "interview_insight": "에이전트 기반의 LLaMON AX 재편('메타빌드, 에이전트 네이티브 기반 LLaMON AX로 기업') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "SRE / 인프라 자동화 엔지니어",
-      "raw_snippet": "메타빌드가 인공지능(AI) 에이전트 기반의 업무 자동화와 기업·공공기관의 인공지능전환(AX)을 지원하는 풀스택 플랫폼 'LLaMON AX'를 앞세워 시장 공략을 강화하고 있다. LLaMON AX는 AI 에이전트의 개발부터 실행, 관리, 모니터링까지 전 과정을 지원하는 에이전트 네이티브 기반 AX 플랫폼이다. 문서 분석과 지식화, 검색증강생성(RAG), AI 에이전트 구축 기능을 통합해 조직별 업무 특성에 맞는 AI 활용 환경을 구현하는 것이 특",
-      "interview_question": "에이전트 기반의 LLaMON AX 재편('메타빌드, 에이전트 네이티브 기반 LLaMON AX로 기업') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "에이전트",
-        "LLaMON AX",
-        "멱등성·장애 자동 복구"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] [제4회 글로벌 ACX 초월대상] 유신테크, AI 기반 도시 통합 에너지관리 시장 공략",
-      "link": "https://www.etnews.com/20261124000394",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "도시 에너지 효율화와 쾌적한 생활환경 조성이 중요한 과제로 떠오르는 가운데 유신테크가 인공지능(AI) 기반 도시통합 에너지절감 및 환경제어시스템을 앞세워 스마트 도시 인프라 시장 공략에 나선다. 유신테크의 'AI 도시통합에너지절감 및 환경제어시스템'은 도시 내 건축물의 전력과 냉난방, 조명, 환경설비를 연계해 에너지 사용 효율을 높이고 도시환경을 개선하는 ...",
-      "keywords": [
-        "도시",
-        "AI",
-        "에너지",
-        "제4회"
-      ],
-      "interview_insight": "'유신테크, AI 기반 도시 통합 에너지관리 시장 공략'처럼 AI와 도시 운영을 자동화·최적화할 때 장애 전파를 차단하고 SLA를 지키는 실무 가드레일은?",
-      "target_role": "인프라 / 클라우드 아키텍트",
-      "raw_snippet": "도시 에너지 효율화와 쾌적한 생활환경 조성이 중요한 과제로 떠오르는 가운데 유신테크가 인공지능(AI) 기반 도시통합 에너지절감 및 환경제어시스템을 앞세워 스마트 도시 인프라 시장 공략에 나선다. 유신테크의 'AI 도시통합에너지절감 및 환경제어시스템'은 도시 내 건축물의 전력과 냉난방, 조명, 환경설비를 연계해 에너지 사용 효율을 높이고 도시환경을 개선하는 통합관리 솔루션이다. 건물별 에너지 사용정보를 기반으로 전력 피크를 관리하고, 미세먼지와",
-      "interview_question": "'유신테크, AI 기반 도시 통합 에너지관리 시장 공략'처럼 AI와 도시 운영을 자동화·최적화할 때 장애 전파를 차단하고 SLA를 지키는 실무 가드레일은?",
-      "answer_keywords": [
-        "AI",
-        "도시",
-        "PUE 효율·이중화(DR) 설계"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 고려아카데미컨설팅, 강의 중심 교육 넘어 'AI 실행형 교육' 시대 연다",
-      "link": "https://www.etnews.com/20261124000393",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "인공지능(AI)이 산업 전반의 업무 방식을 바꾸면서 AI를 실제 업무에 적용할 수 있는 실무형 인재 양성이 기업과 공공기관의 핵심 과제로 떠오르고 있다. 단순히 AI 기술을 배우는 수준을 넘어 직접 활용하고 업무 성과로 연결하는 교육의 중요성이 커지는 가운데 AIUP 학습플랫폼이 새로운 실습형 직무 교육 모델을 제시하고 있다. AIUP은 강의를 '보는 교육...",
-      "keywords": [
-        "교육",
-        "AI",
-        "넘어",
-        "업무"
-      ],
-      "interview_insight": "AI와 교육 중심의 '고려아카데미컨설팅, 강의 중심 교육 넘어 AI 실행형 교육' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "인공지능(AI)이 산업 전반의 업무 방식을 바꾸면서 AI를 실제 업무에 적용할 수 있는 실무형 인재 양성이 기업과 공공기관의 핵심 과제로 떠오르고 있다. 단순히 AI 기술을 배우는 수준을 넘어 직접 활용하고 업무 성과로 연결하는 교육의 중요성이 커지는 가운데 AIUP 학습플랫폼이 새로운 실습형 직무 교육 모델을 제시하고 있다. AIUP은 강의를 '보는 교육'에서 AI를 직접 '실행하는 교육'으로 전환한 디지털전환(DX)·인공지능전환(AX) 직무",
-      "interview_question": "AI와 교육 중심의 '고려아카데미컨설팅, 강의 중심 교육 넘어 AI 실행형 교육' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "answer_keywords": [
-        "AI",
-        "교육",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "[제4회 글로벌 ACX 초월대상] 고중훈 아이씨티웨이 이사,    국가 R&D·공공기관 AI 사업 다수 수행",
-      "link": "https://www.etnews.com/20261124000390",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 18:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "고중훈 아이씨티웨이 이사는 AI 기술개발과 공공부문 적용·확산을 통해 국가 산업 발전과 공공서비스 혁신에 기여해 왔다. 2012년부터 2025년까지 바이브컴퍼니에서 AI 솔루션 개발과 디지털트윈, 국가 연구개발(R&D) 과제를 수행하며 지하공동구 화재 재난 대응 통합플랫폼, 해양공간 정책 시뮬레이터, AI 기반 조종사 피로도 측정 시스템 등을 개발했다. 또...",
-      "keywords": [
-        "AI",
-        "국가",
-        "고중훈",
-        "아이씨티웨이"
-      ],
-      "interview_insight": "'공공기관 AI 사업 다수 수행' 기반 AI와 국가 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "AI 서비스 / 컴플라이언스 엔지니어",
-      "raw_snippet": "고중훈 아이씨티웨이 이사는 AI 기술개발과 공공부문 적용·확산을 통해 국가 산업 발전과 공공서비스 혁신에 기여해 왔다. 2012년부터 2025년까지 바이브컴퍼니에서 AI 솔루션 개발과 디지털트윈, 국가 연구개발(R&D) 과제를 수행하며 지하공동구 화재 재난 대응 통합플랫폼, 해양공간 정책 시뮬레이터, AI 기반 조종사 피로도 측정 시스템 등을 개발했다. 또 외교부, 국세청, 관세청, 보험개발원, 국회도서관 등 주요 공공기관의 AI·빅데이터 사업",
-      "interview_question": "'공공기관 AI 사업 다수 수행' 기반 AI와 국가 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "AI",
-        "국가",
-        "출력 가드레일·감사 추적성"
-      ]
-    },
-    {
-      "title": "비상교육, 유스턴아카데미에 영유아 특화 '하임슐레' 공급",
-      "link": "https://www.etnews.com/20261125000533",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 17:21:29 +0900",
-      "category": "인프라/DevOps",
-      "summary": "비상교육이 광주 소재 유스턴아카데미와 영유아 발달과업 프로그램 '하임슐레' 공급 계약을 체결했다고 25일 밝혔다. 계약은 하임슐레의 광주지역 인지도를 높이고 호남권 영유아 교육 시장 진출을 위한 사업 거점을 확보하기 위해 추진됐다. 비상교육은 하임슐레의 체계적 발달교육 프로그램과 유스턴아카데미 지역 교육 인프라, 운영 노하우를 바탕으로 지역 내 교육 서비스...",
-      "keywords": [
-        "교육",
-        "영유아",
-        "하임슐레",
-        "공급"
-      ],
-      "interview_insight": "'비상교육, 유스턴아카데미에 영유아 특화 하임슐레 공급' 이슈가 시사하는 하임슐레·영유아 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "소프트웨어 엔지니어 / 테크 리드",
-      "raw_snippet": "비상교육이 광주 소재 유스턴아카데미와 영유아 발달과업 프로그램 '하임슐레' 공급 계약을 체결했다고 25일 밝혔다. 계약은 하임슐레의 광주지역 인지도를 높이고 호남권 영유아 교육 시장 진출을 위한 사업 거점을 확보하기 위해 추진됐다. 비상교육은 하임슐레의 체계적 발달교육 프로그램과 유스턴아카데미 지역 교육 인프라, 운영 노하우를 바탕으로 지역 내 교육 서비스 접점을 확대해나갈 계획이다. 유스턴아카데미는 하임슐레 교구와 교육 콘텐츠를 활용한 방문",
-      "interview_question": "'비상교육, 유스턴아카데미에 영유아 특화 하임슐레 공급' 이슈가 시사하는 하임슐레·영유아 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "하임슐레",
-        "영유아",
-        "문제해결 스토리·아키텍처 검증"
-      ]
-    },
-    {
-      "title": "[IT서비스학회 추계학술대회] 신세계아이앤씨·삼성화재 등 2026 대한민국 IT서비스 혁신대상 수상",
-      "link": "https://www.etnews.com/20261125000066",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 17:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "신세계아이앤씨와 삼성화재해상보험, 한국재정정보원, 정보통신기획평가원 등이 2026 대한민국 IT서비스 혁신대상을 수상했다. 인공지능(AI)과 디지털 기술을 활용한 서비스 혁신부터 공공·교육 분야의 정보기술(IT)서비스 발전, 산업 현장의 디지털 전환까지 다양한 성과를 인정받았다. 한국IT서비스학회는 25일 서울 강남구 한국과학기술회관 국제회의장에서 열린 2...",
-      "keywords": [
-        "2026",
-        "대한민국",
-        "IT서비스",
-        "혁신대상"
-      ],
-      "interview_insight": "'삼성화재 등 2026 대한민국 IT서비스 혁신대상 수상' 사례에서 IT와 인공지능(AI) 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "신세계아이앤씨와 삼성화재해상보험, 한국재정정보원, 정보통신기획평가원 등이 2026 대한민국 IT서비스 혁신대상을 수상했다. 인공지능(AI)과 디지털 기술을 활용한 서비스 혁신부터 공공·교육 분야의 정보기술(IT)서비스 발전, 산업 현장의 디지털 전환까지 다양한 성과를 인정받았다. 한국IT서비스학회는 25일 서울 강남구 한국과학기술회관 국제회의장에서 열린 2026 추계학술대회에서 대한민국 IT서비스 혁신대상 시상식을 개최했다. 시상은 단체부문과",
-      "interview_question": "'삼성화재 등 2026 대한민국 IT서비스 혁신대상 수상' 사례에서 IT와 인공지능(AI) 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "IT",
-        "인공지능(AI)",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "[IT서비스학회 추계학술대회] 이상현 OpenAI 아태 총괄 “AI 산업 현장 적용·성과 연결, IT서비스 역할 중요”",
-      "link": "https://www.etnews.com/20261125000067",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 17:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "인공지능(AI)을 산업 현장에 적용하고 실질적인 성과로 연결하려면 IT서비스 산업의 역할을 확대하고 전문화해야 한다는 지적이 나왔다. AI 활용 범위를 판단하고 지역별 산업 특성에 맞는 적용 모델을 발굴하는 한편, 기술과 현장을 연결하는 역량을 강화해야 한다는 설명이다. 이상현 오픈AI 아시아태평양 총괄은 25일 서울 강남구 한국과학기술회관 국제회의장에서 ...",
-      "keywords": [
-        "AI",
-        "산업",
-        "추계학술대회",
-        "이상현"
-      ],
-      "interview_insight": "'이상현 OpenAI 아태 총괄 AI 산업 현장 적용' 사례의 AI와 IT 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "인공지능(AI)을 산업 현장에 적용하고 실질적인 성과로 연결하려면 IT서비스 산업의 역할을 확대하고 전문화해야 한다는 지적이 나왔다. AI 활용 범위를 판단하고 지역별 산업 특성에 맞는 적용 모델을 발굴하는 한편, 기술과 현장을 연결하는 역량을 강화해야 한다는 설명이다. 이상현 오픈AI 아시아태평양 총괄은 25일 서울 강남구 한국과학기술회관 국제회의장에서 열린 한국IT서비스학회 2026 추계학술대회 기조강연에서 이같이 강조했다. 이 총괄은 '세",
-      "interview_question": "'이상현 OpenAI 아태 총괄 AI 산업 현장 적용' 사례의 AI와 IT 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "AI",
-        "IT",
-        "산업"
-      ]
-    },
-    {
-      "title": "[IT서비스학회 추계학술대회] '5극 3특 K-AX' 역할 모색",
-      "link": "https://www.etnews.com/20261125000065",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 17:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "인공지능(AI) 시대 지역 산업의 경쟁력 강화와 국가균형성장을 위한 정보기술(IT)서비스 산업의 역할을 논의하는 장이 열렸다. AI 기술을 지역 산업과 공공서비스에 접목하고, 지역별 특성에 맞는 인공지능 전환(AX) 전략을 모색했다. 한국IT서비스학회는 25일 서울 강남구 한국과학기술회관 국제회의장에서 '5극 3특 지방시대의 K-AX 서비스 역할'을 주제로...",
-      "keywords": [
-        "AX",
-        "5극",
-        "3특",
-        "역할"
-      ],
-      "interview_insight": "'5극 3특 K-AX 역할 모색'처럼 AI와 역할 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "인공지능(AI) 시대 지역 산업의 경쟁력 강화와 국가균형성장을 위한 정보기술(IT)서비스 산업의 역할을 논의하는 장이 열렸다. AI 기술을 지역 산업과 공공서비스에 접목하고, 지역별 특성에 맞는 인공지능 전환(AX) 전략을 모색했다. 한국IT서비스학회는 25일 서울 강남구 한국과학기술회관 국제회의장에서 '5극 3특 지방시대의 K-AX 서비스 역할'을 주제로 2026 추계학술대회를 개최했다. 이날 행사에는 정부와 공공기관, 산업계, 학계 관계자가",
-      "interview_question": "'5극 3특 K-AX 역할 모색'처럼 AI와 역할 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "AI",
-        "역할",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "[인터뷰] 김계영 숭실대 IT대학장 “중소기업 AI 혁신, 외주보다 내부 전문인력 키워야”",
-      "link": "https://www.etnews.com/20261125000080",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 17:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "“AI는 이제 대기업만의 무기가 아닙니다. 중소기업이 AI를 도입하는 가장 확실한 방법은 외주가 아니라 우리 사람을 키우는 것입니다.” 김계영 숭실대학교 IT대학장은 중소기업 인공지능 전환(AX)을 촉진하기 위한 핵심 전략으로 내부 전문인력 양성을 강조했다. 기업 현장을 가장 잘 이해하는 재직자가 AI 전문성을 갖춰야 기술과 노하우를 내부에 축적하고 지속적...",
-      "keywords": [
-        "AI",
-        "김계영",
-        "중소기업",
-        "내부"
-      ],
-      "interview_insight": "'김계영 숭실대 IT대학장 중소기업 AI 혁신, 외주보다 내부' 사례에서 AI와 중소기업 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "“AI는 이제 대기업만의 무기가 아닙니다. 중소기업이 AI를 도입하는 가장 확실한 방법은 외주가 아니라 우리 사람을 키우는 것입니다.” 김계영 숭실대학교 IT대학장은 중소기업 인공지능 전환(AX)을 촉진하기 위한 핵심 전략으로 내부 전문인력 양성을 강조했다. 기업 현장을 가장 잘 이해하는 재직자가 AI 전문성을 갖춰야 기술과 노하우를 내부에 축적하고 지속적인 혁신을 이끌 수 있다는 것이다. 산업 전반에 걸쳐 AX가 빠르게 진행되면서 AI 전문인",
-      "interview_question": "'김계영 숭실대 IT대학장 중소기업 AI 혁신, 외주보다 내부' 사례에서 AI와 중소기업 전환을 추진할 때 기존 서비스 중단을 막고 ROI 지표·레거시 단계적 통합을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "중소기업",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "서울AI재단, 서울시청소년시설협회와 청소년 AI 교육 확산 협력",
-      "link": "https://www.etnews.com/20261125000497",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 16:42:41 +0900",
-      "category": "AI/머신러닝",
-      "summary": "서울AI재단은 서울AI스마트시티센터에서 서울특별시청소년시설협회와 '청소년 AI 역량 강화 및 청소년시설 AI 활용 확산'을 위한 업무협약을 체결했다고 25일 밝혔다. 이번 협약은 지난 10월 개최한 '2026 AI시민체험' 성과를 서울 전역으로 확산하기 위해 마련됐다. 양 기관은 청소년이 가까운 청소년시설에서 AI를 직접 체험하고 책임있게 활용할 수 있도록...",
-      "keywords": [
-        "AI",
-        "청소년",
-        "확산",
-        "서울"
-      ],
-      "interview_insight": "'서울AI재단, 서울시청소년시설협회와 청소년 AI 교육 확산' 이슈가 시사하는 AI·청소년 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "데이터 플랫폼 / IoT 아키텍트",
-      "raw_snippet": "서울AI재단은 서울AI스마트시티센터에서 서울특별시청소년시설협회와 '청소년 AI 역량 강화 및 청소년시설 AI 활용 확산'을 위한 업무협약을 체결했다고 25일 밝혔다. 이번 협약은 지난 10월 개최한 '2026 AI시민체험' 성과를 서울 전역으로 확산하기 위해 마련됐다. 양 기관은 청소년이 가까운 청소년시설에서 AI를 직접 체험하고 책임있게 활용할 수 있도록 협력한다. 협회는 서울 시내 청소년센터·청소년문화의집 등 120개 시설이 참여하는 협의체",
-      "interview_question": "'서울AI재단, 서울시청소년시설협회와 청소년 AI 교육 확산' 이슈가 시사하는 AI·청소년 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "청소년",
-        "실시간 스트리밍·데이터 표준화"
-      ]
-    },
-    {
-      "title": "[미리보는 소프트웨이브 2026]〈4〉중견 SW, 업무 혁신 AI로 기업 AX 이끈다",
-      "link": "https://www.etnews.com/20261125000333",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 16:00:00 +0900",
-      "category": "IT 트렌드",
-      "summary": "국내 중견 소프트웨어(SW) 기업들이 'AI x 소프트웨이브 2026'에서 기업 인공지능(AI) 활용과 AI 전환(AX)을 지원하는 실무형 솔루션을 선보인다. AI 협업 플랫폼부터 업무 자동화, 보안·경영 관리까지 업무 생산성과 운영 효율성을 높이는 기술을 한자리에서 만나볼 수 있다. 전자신문사가 12월 2일부터 4일까지 서울 코엑스 A홀에서 개최하는 '제...",
-      "keywords": [
-        "AI",
-        "소프트웨이브",
-        "2026",
-        "업무"
-      ],
-      "interview_insight": "'중견 SW, 업무 혁신 AI로 기업 AX 이끈다'처럼 AI와 소프트웨이브 운영을 자동화·최적화할 때 장애 전파를 차단하고 SLA를 지키는 실무 가드레일은?",
-      "target_role": "SRE / 인프라 자동화 엔지니어",
-      "raw_snippet": "국내 중견 소프트웨어(SW) 기업들이 'AI x 소프트웨이브 2026'에서 기업 인공지능(AI) 활용과 AI 전환(AX)을 지원하는 실무형 솔루션을 선보인다. AI 협업 플랫폼부터 업무 자동화, 보안·경영 관리까지 업무 생산성과 운영 효율성을 높이는 기술을 한자리에서 만나볼 수 있다. 전자신문사가 12월 2일부터 4일까지 서울 코엑스 A홀에서 개최하는 '제11회 대한민국 소프트웨어대전, AI x 소프트웨이브 2026'에는 드림시큐리티, 마드라스",
-      "interview_question": "'중견 SW, 업무 혁신 AI로 기업 AX 이끈다'처럼 AI와 소프트웨이브 운영을 자동화·최적화할 때 장애 전파를 차단하고 SLA를 지키는 실무 가드레일은?",
-      "answer_keywords": [
-        "AI",
-        "소프트웨이브",
-        "멱등성·장애 자동 복구"
-      ]
-    },
-    {
-      "title": "AI·SW 인재 페스티벌 개최…60개 대학 교육·프로젝트 성과 공개",
-      "link": "https://www.etnews.com/20261125000418",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 15:30:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "전국 60개 대학 인공지능(AI)·소프트웨어(SW) 인재의 우수 프로젝트 소개와 성과 교류의 장 '2026 AI·SW 인재 페스티벌' 막이 올랐다. 과학기술정보통신부 주최, 정보통신기획평가원(IITP)과 AI·SW중심대학협의회 주관으로 25일 서울 용산구 드래곤시티에서 'Enter the AI World'를 주제로 페스티벌이 개최됐다. 올해 10회째로 개최...",
-      "keywords": [
-        "AI",
-        "SW",
-        "인재",
-        "페스티벌"
-      ],
-      "interview_insight": "'SW 인재 페스티벌 개최' 국면에서 AI와 SW 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 문제해결 스토리·아키텍처 검증 구현 방안은?",
-      "target_role": "소프트웨어 엔지니어 / 테크 리드",
-      "raw_snippet": "전국 60개 대학 인공지능(AI)·소프트웨어(SW) 인재의 우수 프로젝트 소개와 성과 교류의 장 '2026 AI·SW 인재 페스티벌' 막이 올랐다. 과학기술정보통신부 주최, 정보통신기획평가원(IITP)과 AI·SW중심대학협의회 주관으로 25일 서울 용산구 드래곤시티에서 'Enter the AI World'를 주제로 페스티벌이 개최됐다. 올해 10회째로 개최된 이번 행사는 내일까지 개최되는 가운데, 대학별 AI·SW 교육 성과와 아마존웹서비스(A",
-      "interview_question": "'SW 인재 페스티벌 개최' 국면에서 AI와 SW 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 문제해결 스토리·아키텍처 검증 구현 방안은?",
-      "answer_keywords": [
-        "AI",
-        "SW",
-        "문제해결 스토리·아키텍처 검증"
-      ]
-    },
-    {
-      "title": "다쏘시스템 “하이테크 경쟁력, 설계·제조 데이터 연결에 달려”",
-      "link": "https://www.etnews.com/20261125000184",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 15:00:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "전자기기가 하드웨어와 소프트웨어, 전자 시스템이 결합한 복합 제품으로 진화했다. 스마트폰과 자동차 콕핏, 산업용 장비 모두 기구 설계와 회로 설계, 소프트웨어 개발이 동시에 맞물린다. 제품 복잡성은 높아지는 반면 개발 주기는 짧아지고 있어 기존의 부서별·단계별 개발 방식으로는 시장 변화에 대응하기 어려워졌다. 특히 설계와 생산 데이터가 분리돼 있으면 설계 ...",
-      "keywords": [
-        "설계",
-        "제조",
-        "소프트웨어",
-        "설계와"
-      ],
-      "interview_insight": "설계·제조 이슈('다쏘시스템 하이테크 경쟁력, 설계')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "스마트제조 / IoT 엔지니어",
-      "raw_snippet": "전자기기가 하드웨어와 소프트웨어, 전자 시스템이 결합한 복합 제품으로 진화했다. 스마트폰과 자동차 콕핏, 산업용 장비 모두 기구 설계와 회로 설계, 소프트웨어 개발이 동시에 맞물린다. 제품 복잡성은 높아지는 반면 개발 주기는 짧아지고 있어 기존의 부서별·단계별 개발 방식으로는 시장 변화에 대응하기 어려워졌다. 특히 설계와 생산 데이터가 분리돼 있으면 설계 변경 사항이 제조 현장에 제때 반영되지 않아 양산 지연과 재작업으로 이어질 수 있다. 김종",
-      "interview_question": "설계·제조 이슈('다쏘시스템 하이테크 경쟁력, 설계')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "설계",
-        "제조",
-        "엣지 수집·설비 이상예지"
-      ]
-    },
-    {
-      "title": "용인 반도체 전력공급 청신호…동서울변환소 갈등 '돌파구'",
-      "link": "https://www.etnews.com/20261125000459",
-      "source": "전자신문 (정책·사회)",
-      "published": "Wed, 25 Nov 2026 17:45:00 +0900",
-      "category": "AI/머신러닝",
-      "summary": "용인 반도체 클러스터와 인공지능(AI) 데이터센터 등 수도권 첨단산업 전력수요에 대응할 전력망 확충사업이 돌파구를 마련했다. 정부와 한국전력공사, 국회, 주민대표가 3개월 협의 끝에 동서울변환소 증설사업 협의서안에 합의했다. 기후에너지환경부는 25일 국회에서 열린 '동서울변환소 주민협의체 감사의 자리'를 계기로 경기 하남시 감일지구 주민대표들과 주민투표에 ...",
-      "keywords": [
-        "동서울변환소",
-        "용인",
-        "반도체",
-        "협의서안에"
-      ],
-      "interview_insight": "'용인 반도체 전력공급 청신호' 환경에서 반도체와 전력공급의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "용인 반도체 클러스터와 인공지능(AI) 데이터센터 등 수도권 첨단산업 전력수요에 대응할 전력망 확충사업이 돌파구를 마련했다. 정부와 한국전력공사, 국회, 주민대표가 3개월 협의 끝에 동서울변환소 증설사업 협의서안에 합의했다. 기후에너지환경부는 25일 국회에서 열린 '동서울변환소 주민협의체 감사의 자리'를 계기로 경기 하남시 감일지구 주민대표들과 주민투표에 부칠 협의서안에 합의했다고 밝혔다. 동해안에서 수도권으로 4GW 규모 전력을 공급하는 숙원",
-      "interview_question": "'용인 반도체 전력공급 청신호' 환경에서 반도체와 전력공급의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "answer_keywords": [
-        "반도체",
-        "전력공급",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "가상 트랙 넘은 대학생 E2E 자율주행 AI, 실제 서킷 달렸다",
-      "link": "https://www.etnews.com/20261125000540",
-      "source": "전자신문 (정책·사회)",
-      "published": "Wed, 25 Nov 2026 17:36:12 +0900",
-      "category": "AI/머신러닝",
-      "summary": "25일 오후 경기 용인 에버랜드 스피드웨이. 지난 봄 가상 트랙에서 실력을 검증한 대학생 엔드투엔드(E2E) 자율주행 인공지능(AI) 팀들이 실제 포뮬러 차량으로 서킷 위 진검승부에 벌였다. 5월 서울에서 시뮬레이션 본선을 통과한 상위 3개 팀이 알고리즘을 전기차 기반 실제 포뮬러 차량에 이식해 단독 주행과 3대 동시 자율주행 레이싱까지 치렀다. 산업통상부...",
-      "keywords": [
-        "자율주행",
-        "실제",
-        "가상",
-        "대학생"
-      ],
-      "interview_insight": "'가상 트랙 넘은 대학생 E2E 자율주행 AI, 실제 서킷' 사례의 자율주행과 AI 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "로보틱스 / 임베디드 AI 엔지니어",
-      "raw_snippet": "25일 오후 경기 용인 에버랜드 스피드웨이. 지난 봄 가상 트랙에서 실력을 검증한 대학생 엔드투엔드(E2E) 자율주행 인공지능(AI) 팀들이 실제 포뮬러 차량으로 서킷 위 진검승부에 벌였다. 5월 서울에서 시뮬레이션 본선을 통과한 상위 3개 팀이 알고리즘을 전기차 기반 실제 포뮬러 차량에 이식해 단독 주행과 3대 동시 자율주행 레이싱까지 치렀다. 산업통상부와 지능형자동차부품진흥원(KIAPI)이 마련한 '2026 A1 챌린지 레이스(A1 CHAL",
-      "interview_question": "'가상 트랙 넘은 대학생 E2E 자율주행 AI, 실제 서킷' 사례의 자율주행과 AI 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "자율주행",
-        "AI",
-        "저지연 엣지 추론·안전 페일세이프"
-      ]
-    },
-    {
-      "title": "김정관 “中에 R&D부터 밀린다”…주52시간 특례 '반도체부터'",
-      "link": "https://www.etnews.com/20261125000537",
-      "source": "전자신문 (정책·사회)",
-      "published": "Wed, 25 Nov 2026 17:31:37 +0900",
-      "category": "IT 트렌드",
-      "summary": "김정관 산업통상부 장관이 반도체부터 연구개발(R&D) 인력에 주52시간 특례를 적용해야 한다고 강조했다. 중국과의 기술 경쟁에서 'R&D 시간'부터 밀리고 있다는 판단에서다. 김 장관은 25일 출입기자 간담회를 갖고 “중국과의 경쟁에서 우리는 R&D 시간에서부터 밀린다. 좋은 일자리인 R&D 일자리가 중국으로 넘어가게 생겼다”며 이런 입장을 밝혔다. 위기의...",
-      "keywords": [
-        "김정관",
-        "밀린다",
-        "주52시간",
-        "반도체부터"
-      ],
-      "interview_insight": "'김정관 中에 R&D부터 밀린다' 맥락에서 반도체와 中에 R&D부터 밀린다 아키텍처를 실제 프로덕션에 적용할 때 열관리·클러스터 스케일링 관점의 핵심 설계 과제는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "김정관 산업통상부 장관이 반도체부터 연구개발(R&D) 인력에 주52시간 특례를 적용해야 한다고 강조했다. 중국과의 기술 경쟁에서 'R&D 시간'부터 밀리고 있다는 판단에서다. 김 장관은 25일 출입기자 간담회를 갖고 “중국과의 경쟁에서 우리는 R&D 시간에서부터 밀린다. 좋은 일자리인 R&D 일자리가 중국으로 넘어가게 생겼다”며 이런 입장을 밝혔다. 위기의식은 김 장관이 지난주 방문한 중국 선전에서 더 커졌다. 선전은 지난주 아시아태평양경제협력",
-      "interview_question": "'김정관 中에 R&D부터 밀린다' 맥락에서 반도체와 中에 R&D부터 밀린다 아키텍처를 실제 프로덕션에 적용할 때 열관리·클러스터 스케일링 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "반도체",
-        "中에 R&D부터 밀린다",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "가스공사, 국산 NPU 기반 AI CCTV 도입…내년 삼척·평택기지에서 시범운영",
-      "link": "https://www.etnews.com/20261125000441",
-      "source": "전자신문 (정책·사회)",
-      "published": "Wed, 25 Nov 2026 15:17:52 +0900",
-      "category": "AI/머신러닝",
-      "summary": "한국가스공사가 국산 인공지능(AI) 반도체를 탑재한 CCTV를 천연가스 생산·공급 현장에 도입해 방호·안전·재난 감시 고도화에 나섰다. 가스공사는 산업통상부와 협의를 거쳐 국산 신경망처리장치(NPU)를 탑재한 AI CCTV를 내년 가스 생산·공급 현장에 시범 도입한다고 25일 밝혔다. 정부의 국산 AI 반도체 산업 육성과 공공부문 활용 확대 정책에 부응하고...",
-      "keywords": [
-        "AI",
-        "국산",
-        "공급",
-        "NPU"
-      ],
-      "interview_insight": "'가스공사, 국산 NPU 기반 AI CCTV 도입' 사례에서 AI와 NPU 전환을 추진할 때 기존 서비스 중단을 막고 열관리·클러스터 스케일링을 달성하는 단계적 이행 전략은?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "한국가스공사가 국산 인공지능(AI) 반도체를 탑재한 CCTV를 천연가스 생산·공급 현장에 도입해 방호·안전·재난 감시 고도화에 나섰다. 가스공사는 산업통상부와 협의를 거쳐 국산 신경망처리장치(NPU)를 탑재한 AI CCTV를 내년 가스 생산·공급 현장에 시범 도입한다고 25일 밝혔다. 정부의 국산 AI 반도체 산업 육성과 공공부문 활용 확대 정책에 부응하고, AI 기술로 천연가스 시설의 안전관리 역량을 높이기 위해서다. 시범사업은 공급 분야의",
-      "interview_question": "'가스공사, 국산 NPU 기반 AI CCTV 도입' 사례에서 AI와 NPU 전환을 추진할 때 기존 서비스 중단을 막고 열관리·클러스터 스케일링을 달성하는 단계적 이행 전략은?",
-      "answer_keywords": [
-        "AI",
-        "NPU",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "“전력난 막으려면 원전 선제 착수” vs “수요 확인 뒤 설비 확충”…원전공론화 첫 설명회",
-      "link": "https://www.etnews.com/20261125000381",
-      "source": "전자신문 (정책·사회)",
-      "published": "Wed, 25 Nov 2026 14:17:11 +0900",
-      "category": "AI/머신러닝",
-      "summary": "반도체 클러스터와 인공지능(AI) 데이터센터의 전력수요 증가에 대비해 신규 원전 건설에 선제적으로 착수해야 한다는 주장과 실제 수요에 맞춰 재생에너지·저장장치 등 전력설비를 단계적으로 확충해야 한다는 주장이 맞서고 있다. 원전 확대 측 전문위원 3명의 불참으로 첫 공개토론회가 설명회로 대체된 가운데 김성환 기후에너지환경부 장관은 제12차 전력수급기본계획(전...",
-      "keywords": [
-        "원전",
-        "한다는",
-        "전력난",
-        "막으려면"
-      ],
-      "interview_insight": "전력난·설명회 반도체 클러스터와 인공지능(AI) 기반 '전력난 막으려면 원전 선제 착수 vs 수요 확인 뒤 설비 확충' 고도화 시 병목 구간을 계측하고 대규모 트래픽·비용 급증에 대응하는 최적화 전략은?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "반도체 클러스터와 인공지능(AI) 데이터센터의 전력수요 증가에 대비해 신규 원전 건설에 선제적으로 착수해야 한다는 주장과 실제 수요에 맞춰 재생에너지·저장장치 등 전력설비를 단계적으로 확충해야 한다는 주장이 맞서고 있다. 원전 확대 측 전문위원 3명의 불참으로 첫 공개토론회가 설명회로 대체된 가운데 김성환 기후에너지환경부 장관은 제12차 전력수급기본계획(전기본)의 핵심 과제로 탈석탄 에너지 전환을 제시했다. 원전 공론화위원회는 25일 서울 중구",
-      "interview_question": "전력난·설명회 반도체 클러스터와 인공지능(AI) 기반 '전력난 막으려면 원전 선제 착수 vs 수요 확인 뒤 설비 확충' 고도화 시 병목 구간을 계측하고 대규모 트래픽·비용 급증에 대응하는 최적화 전략은?",
-      "answer_keywords": [
-        "전력난",
-        "설명회 반도체 클러스터와 인공지능(AI)",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
       "title": "더존비즈온 해킹 한 달…피해 우려 기업·기관 50곳 넘어",
       "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001797",
       "source": "IT조선",
@@ -62409,742 +61420,6 @@
         "DXVX",
         "억측에서 비롯된 의혹… 원칙대로 대응",
         "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "한투저축銀, 8만명 해킹 유출… 저축은행 두달 새 13만건 털려",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001838",
-      "source": "IT조선",
-      "published": "2026-11-25 18:09:17",
-      "category": "보안/침해사고",
-      "summary": "하나저축은행에 이어 한국투자저축은행에서도 해킹으로 고객 개인정보가 유출됐다. 금융그룹 계열 저축은행 두 곳에서 하루 간격으로 사고가 알려졌다. 한투저축은행 한 곳의 피해 규모가 업권 최대치를 새로 썼다. 지난 9월 말부터 저축은행권 침해 사고가 끊이지 않으면서 업권 전반의 보안 체계를 점검해야 한다는 목소리가 커지고 있다.25일 한국투자저축은행에 따르면 회...",
-      "keywords": [
-        "저축은행",
-        "고객",
-        "사고가",
-        "업권"
-      ],
-      "interview_insight": "해킹과 저축은행 중심의 '한투저축銀, 8만명 해킹 유출' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "target_role": "정보보호 / 보안 관제",
-      "raw_snippet": "하나저축은행에 이어 한국투자저축은행에서도 해킹으로 고객 개인정보가 유출됐다. 금융그룹 계열 저축은행 두 곳에서 하루 간격으로 사고가 알려졌다. 한투저축은행 한 곳의 피해 규모가 업권 최대치를 새로 썼다. 지난 9월 말부터 저축은행권 침해 사고가 끊이지 않으면서 업권 전반의 보안 체계를 점검해야 한다는 목소리가 커지고 있다.25일 한국투자저축은행에 따르면 회사는 지난 23일 시스템 점검 과정에서 모바일 홈페이지를 통한 외부의 비정상 거래로 고객 8만6433명의 정보가 유출된 사실을 확인했다고 밝혔다. 기존 최대였던 예가람저축은행 4만",
-      "interview_question": "해킹과 저축은행 중심의 '한투저축銀, 8만명 해킹 유출' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "answer_keywords": [
-        "해킹",
-        "저축은행",
-        "로그 추적·접근 통제"
-      ]
-    },
-    {
-      "title": "美 ‘中 우회 이용’ 차단에 발 묶인 亞 AI 데이터센터",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001835",
-      "source": "IT조선",
-      "published": "2026-11-25 17:38:35",
-      "category": "클라우드 아키텍처",
-      "summary": "아시아 데이터센터 사업자들이 중국 기업에 임대하려던 인공지능(AI) 컴퓨팅 자원을 미국 고객에게 판매할 방안을 모색하고 있다. 미국 정부가 중국 기업의 첨단 AI 반도체 우회 이용을 원천 차단하고 나서면서다. 이 여파로 엔비디아의 고성능 그래픽처리장치(GPU) ‘B300’ 이용료는 최근 한 달 사이 약 7% 하락했다.25일 블룸버그통신에 따르면 중국 기업 ...",
-      "keywords": [
-        "AI",
-        "데이터센터",
-        "중국",
-        "컴퓨팅"
-      ],
-      "interview_insight": "'美 中 우회 이용 차단에 발 묶인 亞 AI 데이터센터' 환경에서 AI와 데이터센터의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "아시아 데이터센터 사업자들이 중국 기업에 임대하려던 인공지능(AI) 컴퓨팅 자원을 미국 고객에게 판매할 방안을 모색하고 있다. 미국 정부가 중국 기업의 첨단 AI 반도체 우회 이용을 원천 차단하고 나서면서다. 이 여파로 엔비디아의 고성능 그래픽처리장치(GPU) ‘B300’ 이용료는 최근 한 달 사이 약 7% 하락했다.25일 블룸버그통신에 따르면 중국 기업 수요를 겨냥해 AI 컴퓨팅 자원을 확보해 둔 아시아 데이터센터 사업자들이 미국의 수출·클라우드 규제 강화로 신규 고객 확보에 어려움을 겪고 있다.미국 AI 컴퓨팅 자원 거래소 스타",
-      "interview_question": "'美 中 우회 이용 차단에 발 묶인 亞 AI 데이터센터' 환경에서 AI와 데이터센터의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "answer_keywords": [
-        "AI",
-        "데이터센터",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "끝나지 않은 한미家 전쟁… 장남 측 DXVX, 현 경영진 형사 고소",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001830",
-      "source": "IT조선",
-      "published": "2026-11-25 17:11:30",
-      "category": "IT 트렌드",
-      "summary": "한미약품그룹의 경영권 분쟁이 사법 공방으로 번지고 있다. 고(故) 임성기 한미약품그룹 창업주의 장남인 임종윤 회장이 최대주주로 있는 디엑스앤브이엑스(DXVX)가 한미사이언스 대표이사와 감사위원장을 배임 등 혐의로 고소하면서다.25일 제약바이오 업계에 따르면 DXVX는 전날 서울경찰청 광역수사단 금융범죄수사대에 김재교 한미사이언스 대표이사를 특정경제범죄가중처...",
-      "keywords": [
-        "한미사이언스",
-        "혐의로",
-        "DXVX",
-        "한미약품그룹"
-      ],
-      "interview_insight": "DXVX·한미사이언스 이슈('장남 측 DXVX, 현 경영진 형사 고소')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI 리서치 / 데이터 엔지니어",
-      "raw_snippet": "한미약품그룹의 경영권 분쟁이 사법 공방으로 번지고 있다. 고(故) 임성기 한미약품그룹 창업주의 장남인 임종윤 회장이 최대주주로 있는 디엑스앤브이엑스(DXVX)가 한미사이언스 대표이사와 감사위원장을 배임 등 혐의로 고소하면서다.25일 제약바이오 업계에 따르면 DXVX는 전날 서울경찰청 광역수사단 금융범죄수사대에 김재교 한미사이언스 대표이사를 특정경제범죄가중처벌법상 배임·업무상배임·업무방해 등 혐의로 고소했다. 김영훈 한미사이언스 감사위원장에 대해서도 업무상배임 혐의로 고소장을 제출했다.DXVX가 제기한 의혹은 ▲송영숙 한미약품그룹 회",
-      "interview_question": "DXVX·한미사이언스 이슈('장남 측 DXVX, 현 경영진 형사 고소')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "DXVX",
-        "한미사이언스",
-        "데이터 비식별화·모델 신뢰성 검증"
-      ]
-    },
-    {
-      "title": "구글, KBO 검색 파트너로… 내년 프로야구 중계서 제미나이 알린다",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001811",
-      "source": "IT조선",
-      "published": "2026-11-25 16:38:38",
-      "category": "AI/머신러닝",
-      "summary": "구글이 2027년 KBO 리그 공식 검색 파트너로 참여한다. 내년 정규시즌 생중계 화면과 한국야구위원회(KBO) 공식 유튜브·인스타그램을 통해 야구 팬들에게 구글 검색과 인공지능(AI) 서비스 ‘제미나이’를 소개한다.구글과 KBO는 25일 서울 강남구 야구회관에서 공식 검색 파트너십 협약을 맺었다. 협약식에는 허구연 KBO 총재와 신경자 구글 아시아태평양 ...",
-      "keywords": [
-        "KBO",
-        "검색",
-        "공식",
-        "구글"
-      ],
-      "interview_insight": "제미나와 KBO를 결합한 '구글, KBO 검색 파트너로' 파이프라인에서 콜드 스타트 문제와 추론 품질·지연시간 최적화를 개선하는 실무 접근법은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "구글이 2027년 KBO 리그 공식 검색 파트너로 참여한다. 내년 정규시즌 생중계 화면과 한국야구위원회(KBO) 공식 유튜브·인스타그램을 통해 야구 팬들에게 구글 검색과 인공지능(AI) 서비스 ‘제미나이’를 소개한다.구글과 KBO는 25일 서울 강남구 야구회관에서 공식 검색 파트너십 협약을 맺었다. 협약식에는 허구연 KBO 총재와 신경자 구글 아시아태평양 지역 플랫폼·디바이스 마케팅 총괄이 참석했다.구글은 2027년 시즌 개막에 맞춰 KBO 리그 검색 결과를 개선할 계획이다. 팬들이 경기를 보다가 궁금한 점이 생기면 KBO 공식 기",
-      "interview_question": "제미나와 KBO를 결합한 '구글, KBO 검색 파트너로' 파이프라인에서 콜드 스타트 문제와 추론 품질·지연시간 최적화를 개선하는 실무 접근법은?",
-      "answer_keywords": [
-        "제미나",
-        "KBO",
-        "구글"
-      ]
-    },
-    {
-      "title": "카카오페이 \"블록체인·AI, 미래 결제 핵심\"",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001784",
-      "source": "IT조선",
-      "published": "2026-11-25 16:37:17",
-      "category": "AI/머신러닝",
-      "summary": "향후 글로벌 결제 시장에서 블록체인 기반 실시간 정산과 AI를 활용한 결제가 확대될 것이라는 전망이 나왔다.김억 카카오페이 부사장은 25일 서울 양재 aT센터에서 열린 ‘코리아 핀테크 위크 2026’에서 “국내 이용자가 4000만명에 달하는데 해외에서는 아직도 카카오를 모르는 사람이 많다”며 “이는 해외로 뻗어나갈 길이 많다는 것”이라고 말했다.현재 카카오...",
-      "keywords": [
-        "결제",
-        "카카오페이",
-        "블록체인",
-        "글로벌"
-      ],
-      "interview_insight": "AI·결제 이슈('AI, 미래 결제 핵심')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "향후 글로벌 결제 시장에서 블록체인 기반 실시간 정산과 AI를 활용한 결제가 확대될 것이라는 전망이 나왔다.김억 카카오페이 부사장은 25일 서울 양재 aT센터에서 열린 ‘코리아 핀테크 위크 2026’에서 “국내 이용자가 4000만명에 달하는데 해외에서는 아직도 카카오를 모르는 사람이 많다”며 “이는 해외로 뻗어나갈 길이 많다는 것”이라고 말했다.현재 카카오페이는 해외 시장에 직접 진출하기보다 현지 결제사업자와의 협력을 통해 해외 결제 인프라를 확대하고 있다. 전세계 40여개 이상의 국가와 글로벌 결제 얼라이언스를 구축해 별도 환전",
-      "interview_question": "AI·결제 이슈('AI, 미래 결제 핵심')를 엔지니어링 관점에서 해석할 때 성능·보안·운영 비용 간 트레이드오프 해결 방안은?",
-      "answer_keywords": [
-        "AI",
-        "결제",
-        "블록체인"
-      ]
-    },
-    {
-      "title": "숏폼 보다가 게임 한 판… 그라비티, 웹 게임 플랫폼 공개",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001818",
-      "source": "IT조선",
-      "published": "2026-11-25 16:35:29",
-      "category": "AI/머신러닝",
-      "summary": "그라비티가 게임을 유통하고 이용자가 직접 콘텐츠를 만들어 팔 수 있는 플랫폼으로 사업을 넓힌다. 짧은 영상에서 본 게임을 곧바로 실행하거나 ‘라그나로크’의 캐릭터와 지도로 새 콘텐츠를 만들 수 있게 해 이용자를 늘리고 새 수익원을 찾겠다는 구상이다.그라비티는 지난 7일 태국 방콕에서 열린 ‘라그나로크 페스타 2026’ 미디어 간담회에서 ‘아이완(AIWAN)...",
-      "keywords": [
-        "게임을",
-        "게임",
-        "플랫폼",
-        "콘텐츠를"
-      ],
-      "interview_insight": "'그라비티, 웹 게임 플랫폼 공개' 기반 게임과 아이완(AIWAN) 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "그라비티가 게임을 유통하고 이용자가 직접 콘텐츠를 만들어 팔 수 있는 플랫폼으로 사업을 넓힌다. 짧은 영상에서 본 게임을 곧바로 실행하거나 ‘라그나로크’의 캐릭터와 지도로 새 콘텐츠를 만들 수 있게 해 이용자를 늘리고 새 수익원을 찾겠다는 구상이다.그라비티는 지난 7일 태국 방콕에서 열린 ‘라그나로크 페스타 2026’ 미디어 간담회에서 ‘아이완(AIWAN)’, ‘RO 플레이존(RO PLAYZONE)’, ‘라그랜드(RAGLAND)’ 등 플랫폼 3종을 공개했다.아이완은 스마트폰과 PC, 태블릿에서 별도 설치 없이 게임을 즐길 수 있는",
-      "interview_question": "'그라비티, 웹 게임 플랫폼 공개' 기반 게임과 아이완(AIWAN) 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "게임",
-        "아이완(AIWAN)",
-        "플랫폼"
-      ]
-    },
-    {
-      "title": "[마감] 코스피, 전날 급등 반납… 6% 급락 4700선 깨져",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001819",
-      "source": "IT조선",
-      "published": "2026-11-25 16:26:15",
-      "category": "IT 트렌드",
-      "summary": "코스피가 6% 넘게 급락하며 4600선으로 밀려났다. 메모리 반도체 공급 확대에 따른 수익성 악화 우려가 반도체 투자심리를 짓누른 가운데 외국인 매도 물량을 받아낼 뚜렷한 수급 주체가 부재한 점이 국내 증시의 낙폭을 키웠다는 분석이다.25일 한국거래소에 따르면 코스피는 전날(5006.03) 대비 6.2% 내린 4697.51에 장을 마감했다. 코스피가 종가 ...",
-      "keywords": [
-        "전날",
-        "코스피가",
-        "반도체",
-        "장을"
-      ],
-      "interview_insight": "반도체와 코스피 중심의 '코스피, 전날 급등 반납' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "코스피가 6% 넘게 급락하며 4600선으로 밀려났다. 메모리 반도체 공급 확대에 따른 수익성 악화 우려가 반도체 투자심리를 짓누른 가운데 외국인 매도 물량을 받아낼 뚜렷한 수급 주체가 부재한 점이 국내 증시의 낙폭을 키웠다는 분석이다.25일 한국거래소에 따르면 코스피는 전날(5006.03) 대비 6.2% 내린 4697.51에 장을 마감했다. 코스피가 종가 기준 4600대에서 마감한 것은 1월 13일(4692.64) 이후 10개월 만이다. 코스닥도 650.64로 장을 마치며 전 거래일(665.88)보다 2.3% 하락했다.외국인이 지수",
-      "interview_question": "반도체와 코스피 중심의 '코스피, 전날 급등 반납' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "answer_keywords": [
-        "반도체",
-        "코스피",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "삼성전자 노노 갈등 커질까…DX 성과급 통합 쟁점",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001800",
-      "source": "IT조선",
-      "published": "2026-11-25 16:18:41",
-      "category": "IT 트렌드",
-      "summary": "삼성전자 노동조합들이 성과급 배분 문제를 놓고 갈등을 빚고 있다. 반도체와 스마트폰·가전 사업의 실적 격차가 커지면서 성과급을 전사적으로 통합하자는 요구가 나오는 가운데 삼성그룹 초기업노조 삼성전자지부가 완제품 사업을 담당하는 디바이스경험(DX)부문 내부의 성과급 통합 문제를 꺼내 들었다. 사업부별 이해관계가 복잡하게 얽히면서 성과급 배분 문제가 내년 임금...",
-      "keywords": [
-        "성과급",
-        "초기업노조",
-        "삼성전자",
-        "노노"
-      ],
-      "interview_insight": "'DX 성과급 통합 쟁점'처럼 성과급과 삼성전자 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "삼성전자 노동조합들이 성과급 배분 문제를 놓고 갈등을 빚고 있다. 반도체와 스마트폰·가전 사업의 실적 격차가 커지면서 성과급을 전사적으로 통합하자는 요구가 나오는 가운데 삼성그룹 초기업노조 삼성전자지부가 완제품 사업을 담당하는 디바이스경험(DX)부문 내부의 성과급 통합 문제를 꺼내 들었다. 사업부별 이해관계가 복잡하게 얽히면서 성과급 배분 문제가 내년 임금·단체협약 교섭을 앞둔 노노 갈등의 핵심 쟁점으로 떠올랐다.25일 업계에 따르면 삼성그룹 초기업노조 삼성전자지부(이하 초기업노조)는 24일 전국삼성전자노동조합(전삼노)과 동행노동조",
-      "interview_question": "'DX 성과급 통합 쟁점'처럼 성과급과 삼성전자 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "성과급",
-        "삼성전자",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "[르포] “위원장님, 여기요~”… 금융지주 회장님도 AI에이전트 세일즈",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001790",
-      "source": "IT조선",
-      "published": "2026-11-25 16:13:40",
-      "category": "AI/머신러닝",
-      "summary": "\"이억원 위원장님 사랑합니다!\"전시장 한쪽에서 구호가 터져 나왔다. 이억원 금융위원장이 부스에 들어서자 담당 직원들이 연신 위원장을 외쳤다. 금융당국 최고 수장인 금융위원장에게 자사 부스를 한 번이라도 더 각인시키려는 모습이었다.25일 서울 양재 aT센터에서 막을 올린 '코리아 핀테크 위크 2026' 전시장은 개막식 전부터 분주했다. 위원장 방문을 미리 전...",
-      "keywords": [
-        "위원장님",
-        "이억원",
-        "르포",
-        "여기요"
-      ],
-      "interview_insight": "'금융지주 회장님도 AI에이전트 세일즈'처럼 에이전트와 AI 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "\"이억원 위원장님 사랑합니다!\"전시장 한쪽에서 구호가 터져 나왔다. 이억원 금융위원장이 부스에 들어서자 담당 직원들이 연신 위원장을 외쳤다. 금융당국 최고 수장인 금융위원장에게 자사 부스를 한 번이라도 더 각인시키려는 모습이었다.25일 서울 양재 aT센터에서 막을 올린 '코리아 핀테크 위크 2026' 전시장은 개막식 전부터 분주했다. 위원장 방문을 미리 전달받은 부스들은 시연 장비를 다시 켜 보고 설명 순서를 맞추느라 바빴다.특히 지난 23일 취임한 이재근 KB금융지주 회장이 첫 공식석상에 모습을 드러내며 눈길을 끌었다. 이 회장은",
-      "interview_question": "'금융지주 회장님도 AI에이전트 세일즈'처럼 에이전트와 AI 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "에이전트",
-        "AI",
-        "도구 권한 격리·루프 가드레일"
-      ]
-    },
-    {
-      "title": "정부, AI 시험 부정행위 막을 전파 차단 검토",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001809",
-      "source": "IT조선",
-      "published": "2026-11-25 15:51:46",
-      "category": "AI/머신러닝",
-      "summary": "정부가 인공지능(AI)을 활용한 국가시험 부정행위를 막기 위해 시험지 워터마크 삽입과 전파 탐지·차단 등 기술적 대책을 검토하고 있다. 범정부 태스크포스(TF)를 중심으로 국가시험 전반에 적용할 단기·중장기 대책도 마련할 방침이다.배경훈 부총리 겸 과학기술정보통신부 장관은 25일 서울 중구 로얄호텔서울에서 열린 제3차 과학기술·인공지능 미래전략회의에서 이 ...",
-      "keywords": [
-        "AI",
-        "전파",
-        "부정행위",
-        "차단"
-      ],
-      "interview_insight": "'정부, AI 시험 부정행위 막을 전파 차단 검토' 사례처럼 AI 환경의 부정행위 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
-      "target_role": "보안 / 데이터 엔지니어",
-      "raw_snippet": "정부가 인공지능(AI)을 활용한 국가시험 부정행위를 막기 위해 시험지 워터마크 삽입과 전파 탐지·차단 등 기술적 대책을 검토하고 있다. 범정부 태스크포스(TF)를 중심으로 국가시험 전반에 적용할 단기·중장기 대책도 마련할 방침이다.배경훈 부총리 겸 과학기술정보통신부 장관은 25일 서울 중구 로얄호텔서울에서 열린 제3차 과학기술·인공지능 미래전략회의에서 이 같은 AI 부정행위 방지 대책을 검토하고 있다고 밝혔다.과기정통부가 검토 중인 기술은 통신·전파 탐지와 시험지 워터마크 삽입, 폐쇄회로(CC)TV를 활용한 행동 인식, 와이파이 등",
-      "interview_question": "'정부, AI 시험 부정행위 막을 전파 차단 검토' 사례처럼 AI 환경의 부정행위 리스크에 대응할 때 실무에서 우선 점검해야 할 인증·암호화·감사 기준은?",
-      "answer_keywords": [
-        "AI",
-        "부정행위",
-        "실시간 룰·이상탐지 파이프라인"
-      ]
-    },
-    {
-      "title": "삼성D, 오스람 최대주주 된다… 3084억원 투자",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001810",
-      "source": "IT조선",
-      "published": "2026-11-25 15:48:26",
-      "category": "IT 트렌드",
-      "summary": "삼성디스플레이가 차세대 마이크로 LED 소자 기술을 확보하기 위해 글로벌 광반도체 기업 ams 오스람의 최대주주에 오른다. 삼성디스플레이는 25일 약 2억1000만유로(약 3084억원)를 투자해 ams 오스람 지분 9.1%를 확보하는 계약을 체결했다고 밝혔다.삼성디스플레이는 이번 계약에 따라 ams 오스람이 신규 발행하는 주식 998만4439주를 취득한다....",
-      "keywords": [
-        "ams",
-        "지분",
-        "오스람",
-        "3084억원"
-      ],
-      "interview_insight": "오스람과 광반도체 중심의 '삼성D, 오스람 최대주주 된다' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "삼성디스플레이가 차세대 마이크로 LED 소자 기술을 확보하기 위해 글로벌 광반도체 기업 ams 오스람의 최대주주에 오른다. 삼성디스플레이는 25일 약 2억1000만유로(약 3084억원)를 투자해 ams 오스람 지분 9.1%를 확보하는 계약을 체결했다고 밝혔다.삼성디스플레이는 이번 계약에 따라 ams 오스람이 신규 발행하는 주식 998만4439주를 취득한다. 양사는 관련 기관의 심의와 승인 절차를 거쳐 2027년 초까지 지분 취득을 마무리할 예정이다.양사는 지분 투자와 별도로 차세대 마이크로 LED 공동개발을 위한 전략적 파트너십도",
-      "interview_question": "오스람과 광반도체 중심의 '삼성D, 오스람 최대주주 된다' 추진 시 기술 조직이 갖춰야 할 검증 파이프라인, 감사 로그, 리스크 관리 기준은?",
-      "answer_keywords": [
-        "오스람",
-        "광반도체",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "\"생방송 끝나면 보고 싶은 부분만 골라보세요\"",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001796",
-      "source": "IT조선",
-      "published": "2026-11-25 15:17:52",
-      "category": "AI/머신러닝",
-      "summary": "네이버 치지직과 숲(SOOP)이 인공지능(AI)을 활용해 생방송이 끝난 뒤에도 시청자를 끌어들이고 있다. 치지직은 관심 있는 스트리머(영상 창작자)를 검색하면 다시보기 영상과 클립을 함께 보여준다. 숲은 몇 시간짜리 방송에서도 원하는 대목을 찾아볼 수 있게 했다. 지난 방송을 다시 보는 사람이 늘면 플랫폼과 스트리머가 나눠 갖는 광고 수익도 커질 수 있다....",
-      "keywords": [
-        "있다",
-        "치지직은",
-        "스트리머",
-        "다시보기"
-      ],
-      "interview_insight": "'생방송 끝나면 보고 싶은 부분만 골라보세요'처럼 이 인공지능(AI)와 생방송 끝나면 보고 싶은 부분만 골라보세요 기반 맞춤형 서비스를 운영할 때 실시간 응답 지연(Latency)과 데이터 품질 저하를 방지하는 설계는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "네이버 치지직과 숲(SOOP)이 인공지능(AI)을 활용해 생방송이 끝난 뒤에도 시청자를 끌어들이고 있다. 치지직은 관심 있는 스트리머(영상 창작자)를 검색하면 다시보기 영상과 클립을 함께 보여준다. 숲은 몇 시간짜리 방송에서도 원하는 대목을 찾아볼 수 있게 했다. 지난 방송을 다시 보는 사람이 늘면 플랫폼과 스트리머가 나눠 갖는 광고 수익도 커질 수 있다.25일 업계 소식을 종합하면 치지직은 지난 19일 스트리머 검색에 AI를 도입했다. 검색 결과에 AI가 작성한 채널 소개와 함께 해당 스트리머의 다시보기 영상과 짧은 영상인 클립을",
-      "interview_question": "'생방송 끝나면 보고 싶은 부분만 골라보세요'처럼 이 인공지능(AI)와 생방송 끝나면 보고 싶은 부분만 골라보세요 기반 맞춤형 서비스를 운영할 때 실시간 응답 지연(Latency)과 데이터 품질 저하를 방지하는 설계는?",
-      "answer_keywords": [
-        "이 인공지능(AI)",
-        "생방송 끝나면 보고 싶은 부분만 골라보세요",
-        "네이버 치지직과 숲(SOOP)"
-      ]
-    },
-    {
-      "title": "젠슨 황 복귀에도… 美 캘리포니아주, 엔비디아 조사 계속",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001804",
-      "source": "IT조선",
-      "published": "2026-11-25 15:16:35",
-      "category": "AI/머신러닝",
-      "summary": "미국 캘리포니아주 법무당국이 젠슨 황 엔비디아 최고경영자(CEO)의 복귀와 무관하게 엔비디아에 대한 자체 조사를 강행한다. 중국 측이 엔비디아의 첨단 인공지능(AI) 반도체나 기밀 정보를 부적절하게 확보했는지, 엔비디아가 이 과정에서 투자자와 대중을 오도했는지가 핵심 조사 대상이다.25일 블룸버그통신 등 외신 보도를 종합하면 롭 본타 캘리포니아주 법무장관은...",
-      "keywords": [
-        "캘리포니아주",
-        "엔비디아",
-        "젠슨",
-        "조사"
-      ],
-      "interview_insight": "'美 캘리포니아주, 엔비디아 조사 계속' 이슈가 시사하는 엔비디아·캘리포니아주 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "미국 캘리포니아주 법무당국이 젠슨 황 엔비디아 최고경영자(CEO)의 복귀와 무관하게 엔비디아에 대한 자체 조사를 강행한다. 중국 측이 엔비디아의 첨단 인공지능(AI) 반도체나 기밀 정보를 부적절하게 확보했는지, 엔비디아가 이 과정에서 투자자와 대중을 오도했는지가 핵심 조사 대상이다.25일 블룸버그통신 등 외신 보도를 종합하면 롭 본타 캘리포니아주 법무장관은 전날(24일·현지시각) 블룸버그TV 인터뷰에서 엔비디아 스캔들에 대한 도널드 트럼프 행정부의 대응을 정면으로 비판하며 독립적인 조사를 이어가겠다고 밝혔다. 본타 장관은 황 CEO",
-      "interview_question": "'美 캘리포니아주, 엔비디아 조사 계속' 이슈가 시사하는 엔비디아·캘리포니아주 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "엔비디아",
-        "캘리포니아주",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "삼성SDI·LG엔솔, 기존 설비로 BBU 공략",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001783",
-      "source": "IT조선",
-      "published": "2026-11-25 15:16:35",
-      "category": "인프라/DevOps",
-      "summary": "삼성SDI와 LG에너지솔루션이 내년 2분기 인공지능(AI) 데이터센터의 배터리백업유닛(BBU)에 사용되는 리튬인산철(LFP) 배터리 양산을 추진한다. 양사는 기존 원통형 배터리 생산설비와 제조 기술을 활용해 BBU용 제품군을 확대할 계획이다.25일 배터리 업계에 따르면 삼성SDI는 말레이시아 세렘반 2공장에서 내년 6월 BBU용 LFP 배터리 셀 양산을 목...",
-      "keywords": [
-        "배터리",
-        "내년",
-        "LFP",
-        "BBU용"
-      ],
-      "interview_insight": "'LG엔솔, 기존 설비로 BBU 공략' 기반 에너지솔루션이 내년 2분기 인공지능(AI)와 데이터센터의 배터리백업유닛(BBU) 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "target_role": "인프라 / 클라우드 아키텍트",
-      "raw_snippet": "삼성SDI와 LG에너지솔루션이 내년 2분기 인공지능(AI) 데이터센터의 배터리백업유닛(BBU)에 사용되는 리튬인산철(LFP) 배터리 양산을 추진한다. 양사는 기존 원통형 배터리 생산설비와 제조 기술을 활용해 BBU용 제품군을 확대할 계획이다.25일 배터리 업계에 따르면 삼성SDI는 말레이시아 세렘반 2공장에서 내년 6월 BBU용 LFP 배터리 셀 양산을 목표로 하고 있다. LG에너지솔루션도 내년 2분기부터 국내 오창 에너지플랜트에서 BBU용 LFP 2170 원통형 배터리를 생산할 계획이다.BBU는 서버 랙 내부나 인근에 설치돼 정전",
-      "interview_question": "'LG엔솔, 기존 설비로 BBU 공략' 기반 에너지솔루션이 내년 2분기 인공지능(AI)와 데이터센터의 배터리백업유닛(BBU) 아키텍처를 실무에 채택할 때 PoC 검증 항목과 운영 모니터링 지표는 무엇인가?",
-      "answer_keywords": [
-        "에너지솔루션이 내년 2분기 인공지능(AI)",
-        "데이터센터의 배터리백업유닛(BBU)",
-        "PUE 효율·이중화(DR) 설계"
-      ]
-    },
-    {
-      "title": "공연장서 지문으로 예매자 확인… 이터널·고려대, 암표 방지 방안 연구",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001801",
-      "source": "IT조선",
-      "published": "2026-11-25 15:09:32",
-      "category": "보안/침해사고",
-      "summary": "공연장·경기장 입구에서 지문으로 예매자 본인인지 확인하고, 복지카드를 쓸 때도 같은 방식으로 명의자를 확인하는 방안이 연구된다. 생체인증 보안 기업 이터널은 지난 15일 고려대 융합연구원과 정책연구 계약을 맺었다고 25일 밝혔다. 연구는 융합연구원 산하 디지털혁신연구센터가 1년간 맡는다.연구 대상은 지문 저장과 본인 인증을 카드 안에서 처리하는 ‘지문 스마...",
-      "keywords": [
-        "지문으로",
-        "예매자",
-        "고려대",
-        "암표"
-      ],
-      "interview_insight": "'고려대, 암표 방지 방안 연구' 이슈가 시사하는 지문·고려대 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "AI 서비스 / 컴플라이언스 엔지니어",
-      "raw_snippet": "공연장·경기장 입구에서 지문으로 예매자 본인인지 확인하고, 복지카드를 쓸 때도 같은 방식으로 명의자를 확인하는 방안이 연구된다. 생체인증 보안 기업 이터널은 지난 15일 고려대 융합연구원과 정책연구 계약을 맺었다고 25일 밝혔다. 연구는 융합연구원 산하 디지털혁신연구센터가 1년간 맡는다.연구 대상은 지문 저장과 본인 인증을 카드 안에서 처리하는 ‘지문 스마트카드’다. 연구진은 이 카드를 공연·스포츠 관람객의 입장 확인에 활용해 암표 거래를 막을 수 있을지 살펴본다. 다른 사람이 명의자의 복지카드를 대신 쓰는 부정사용을 막는 데도 적",
-      "interview_question": "'고려대, 암표 방지 방안 연구' 이슈가 시사하는 지문·고려대 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "지문",
-        "고려대",
-        "출력 가드레일·감사 추적성"
-      ]
-    },
-    {
-      "title": "에이전트코리아·지엔웍스, 공공·민간 AI 전환 사례 공유",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001799",
-      "source": "IT조선",
-      "published": "2026-11-25 15:07:27",
-      "category": "클라우드 아키텍처",
-      "summary": "공공기관과 민간기업 실무자 130명이 인공지능(AI)을 업무에 도입한 경험을 나눴다. AI로 만든 서비스가 현장에서 의도대로 작동했는지, 적용 과정에서 어떤 시행착오를 겪었는지가 주제다.AI 에이전트 개발자·이용자 커뮤니티인 에이전트코리아와 지엔웍스는 지난 22일 서울 강남구 아마존웹서비스(AWS)코리아에서 ‘제2회 공공AX네트워크·에이전트코리아 토크콘서트...",
-      "keywords": [
-        "에이전트코리아",
-        "AI",
-        "지엔웍스",
-        "공공"
-      ],
-      "interview_insight": "'민간 AI 전환 사례 공유'처럼 AI와 에이전트코리아 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "Cloud Architect / DevOps",
-      "raw_snippet": "공공기관과 민간기업 실무자 130명이 인공지능(AI)을 업무에 도입한 경험을 나눴다. AI로 만든 서비스가 현장에서 의도대로 작동했는지, 적용 과정에서 어떤 시행착오를 겪었는지가 주제다.AI 에이전트 개발자·이용자 커뮤니티인 에이전트코리아와 지엔웍스는 지난 22일 서울 강남구 아마존웹서비스(AWS)코리아에서 ‘제2회 공공AX네트워크·에이전트코리아 토크콘서트’를 열었다고 25일 밝혔다. 국립중앙의료원, 서울시교육청, 한국과학기술연구원, 한국고용노동교육원, 삼성전자, LG유플러스, NHN, 대우건설 등의 실무자가 참석했다.에이전트코리아",
-      "interview_question": "'민간 AI 전환 사례 공유'처럼 AI와 에이전트코리아 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "AI",
-        "에이전트코리아",
-        "고가용성·FinOps 비용 최적화"
-      ]
-    },
-    {
-      "title": "젠슨 황 사임·복귀 혼란 속에도…엔비디아 韓 AI 기업 투자는 ‘이상無’",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001780",
-      "source": "IT조선",
-      "published": "2026-11-25 14:58:45",
-      "category": "AI/머신러닝",
-      "summary": "젠슨 황 엔비디아 최고경영자(CEO)가 지난 23일(현지시각) 사임한 지 11일 만에 복귀하면서 국내 인공지능(AI) 기업에 대한 투자와 기술 협력을 둘러싼 불확실성도 줄어들 것으로 보인다. 엔비디아는 황 CEO의 사임을 불과 사흘 앞두고 국내 AI 기업에 대한 신규 투자와 공동 개발 계획을 발표한 바 있다. 황 CEO의 거취 변화에도 국내 AI 기업에 대...",
-      "keywords": [
-        "AI",
-        "국내",
-        "기업에",
-        "젠슨"
-      ],
-      "interview_insight": "'엔비디아 韓 AI 기업 투자는 이상無' 이슈가 시사하는 AI·이상無 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "젠슨 황 엔비디아 최고경영자(CEO)가 지난 23일(현지시각) 사임한 지 11일 만에 복귀하면서 국내 인공지능(AI) 기업에 대한 투자와 기술 협력을 둘러싼 불확실성도 줄어들 것으로 보인다. 엔비디아는 황 CEO의 사임을 불과 사흘 앞두고 국내 AI 기업에 대한 신규 투자와 공동 개발 계획을 발표한 바 있다. 황 CEO의 거취 변화에도 국내 AI 기업에 대한 투자 절차와 주요 협력 사업은 기존 계획대로 진행되고 있는 것으로 파악됐다.황 CEO는 지난 6월 방한 당시 국내 AI 스타트업과 벤처투자사 관계자들을 만나 한국 AI 기업에",
-      "interview_question": "'엔비디아 韓 AI 기업 투자는 이상無' 이슈가 시사하는 AI·이상無 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "이상無",
-        "젠슨"
-      ]
-    },
-    {
-      "title": "더존비즈온, '사이버보안·정보보호 특별자문위' 출범…대응 역량 강화",
-      "link": "https://www.etnews.com/20261125000393",
-      "source": "전자신문 (AI·SW)",
-      "published": "Wed, 25 Nov 2026 14:31:28 +0900",
-      "category": "보안/침해사고",
-      "summary": "더존비즈온이 외부 전문가 중심의 '사이버보안·정보보호 특별자문위원회'를 출범한다. 이를 통해 정보보호 정책의 객관성과 실효성을 높이고, 기존 보안 체계에 외부 전문가의 선제적 점검 기능을 더한다는 계획이다. 더존비즈온은 외부 전문가 중심의 '사이버보안·정보보호 특별자문위원회'를 출범하고 정보보호 거버넌스의 선제적 점검과 대응 역량을 강화한다고 25일 밝혔다...",
-      "keywords": [
-        "정보보호",
-        "사이버보안",
-        "외부",
-        "대응"
-      ],
-      "interview_insight": "'정보보호 특별자문위 출범' 이슈가 시사하는 사이버보안·정보보호 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "target_role": "보안 관제 / SecOps",
-      "raw_snippet": "더존비즈온이 외부 전문가 중심의 '사이버보안·정보보호 특별자문위원회'를 출범한다. 이를 통해 정보보호 정책의 객관성과 실효성을 높이고, 기존 보안 체계에 외부 전문가의 선제적 점검 기능을 더한다는 계획이다. 더존비즈온은 외부 전문가 중심의 '사이버보안·정보보호 특별자문위원회'를 출범하고 정보보호 거버넌스의 선제적 점검과 대응 역량을 강화한다고 25일 밝혔다. 특별자문위원회는 고도화되는 사이버 위협과 강화된 정보보호 법·제도 환경에 선제적으로 대",
-      "interview_question": "'정보보호 특별자문위 출범' 이슈가 시사하는 사이버보안·정보보호 변화에 맞춰 실제 서비스 아키텍처와 운영 정책을 어떻게 정비할 것인가?",
-      "answer_keywords": [
-        "사이버보안",
-        "정보보호",
-        "위협 인텔리전스·탐지 자동화"
-      ]
-    },
-    {
-      "title": "크래프톤, 독자 언어모델 ‘라온-1 미니’ 공개… 상업 활용 가능",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001793",
-      "source": "IT조선",
-      "published": "2026-11-25 14:20:54",
-      "category": "AI/머신러닝",
-      "summary": "크래프톤이 자체 개발한 거대언어모델(LLM) ‘라온-1 미니’ 정식 버전을 25일 공개했다. 매개변수 약 300억개 가운데 답변을 생성할 때는 약 40억개만 쓰도록 설계했다. 기업과 개발자는 모델을 내려받아 제품이나 서비스에 활용할 수 있다.크래프톤은 모델을 직접 설계하고 기초 학습부터 맡았다. 입력 내용에 따라 연산에 필요한 부분만 골라 쓰는 ‘전문가 혼...",
-      "keywords": [
-        "라온",
-        "미니",
-        "자체",
-        "답변을"
-      ],
-      "interview_insight": "라온-1 미니와 모델을 활용한 '크래프톤, 독자 언어모델 라온-1 미니 공개' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "target_role": "MLOps / AI 플랫폼 엔지니어",
-      "raw_snippet": "크래프톤이 자체 개발한 거대언어모델(LLM) ‘라온-1 미니’ 정식 버전을 25일 공개했다. 매개변수 약 300억개 가운데 답변을 생성할 때는 약 40억개만 쓰도록 설계했다. 기업과 개발자는 모델을 내려받아 제품이나 서비스에 활용할 수 있다.크래프톤은 모델을 직접 설계하고 기초 학습부터 맡았다. 입력 내용에 따라 연산에 필요한 부분만 골라 쓰는 ‘전문가 혼합(MoE)’ 구조를 채택했다. 긴 문장을 처리할 때 연산 부담을 줄이는 자체 기술인 ‘선형 어텐션’도 적용했다. 답변을 만드는 데 드는 비용을 줄이고 응답 속도를 높이기 위해서다",
-      "interview_question": "라온-1 미니와 모델을 활용한 '크래프톤, 독자 언어모델 라온-1 미니 공개' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "answer_keywords": [
-        "라온-1 미니",
-        "모델",
-        "추론 지연시간·양자화 최적화"
-      ]
-    },
-    {
-      "title": "亞 테크 포럼 연사 나선 넥스트證 대표… 증권사 CEO 글로벌 행보 확대",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001788",
-      "source": "IT조선",
-      "published": "2026-11-25 13:58:14",
-      "category": "AI/머신러닝",
-      "summary": "국내 증권사 최고경영자(CEO)의 글로벌 행보가 활발해지고 있다. 해외 투자자 유치와 글로벌 금융사와의 사업 협력은 물론 인공지능(AI)·디지털 금융 등 미래 사업 기회를 모색하기 위해 해외 무대로 활동 반경을 넓히고 있다.25일 금융투자업계에 따르면 김승연 넥스트증권 대표는 다음 달 2일 마카오에서 열리는 ‘2026 포춘 브레인스톰 테크 인터내셔널 마카오...",
-      "keywords": [
-        "글로벌",
-        "테크",
-        "증권사",
-        "CEO"
-      ],
-      "interview_insight": "'증권사 CEO 글로벌 행보 확대' 국면에서 융사와의 사업 협력은 물론 인공지능(AI)와 CEO 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 추론 품질·지연시간 최적화 구현 방안은?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "국내 증권사 최고경영자(CEO)의 글로벌 행보가 활발해지고 있다. 해외 투자자 유치와 글로벌 금융사와의 사업 협력은 물론 인공지능(AI)·디지털 금융 등 미래 사업 기회를 모색하기 위해 해외 무대로 활동 반경을 넓히고 있다.25일 금융투자업계에 따르면 김승연 넥스트증권 대표는 다음 달 2일 마카오에서 열리는 ‘2026 포춘 브레인스톰 테크 인터내셔널 마카오(Fortune Brainstorm Tech International Macau)’에 연사로 참석한다.글로벌 경제·기술 분야 주요 인사들이 모이는 이번 행사에서 김 대표는 홍콩 디",
-      "interview_question": "'증권사 CEO 글로벌 행보 확대' 국면에서 융사와의 사업 협력은 물론 인공지능(AI)와 CEO 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 추론 품질·지연시간 최적화 구현 방안은?",
-      "answer_keywords": [
-        "융사와의 사업 협력은 물론 인공지능(AI)",
-        "CEO",
-        "증권사"
-      ]
-    },
-    {
-      "title": "국내외 잇단 해킹에 보안주 급등… 안랩 52주 신고가",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001782",
-      "source": "IT조선",
-      "published": "2026-11-25 12:21:45",
-      "category": "보안/침해사고",
-      "summary": "국내외에서 해킹 사고가 잇따르면서 정보보안 관련주가 동반 급등하고 있다. 미국 주요 정보기관과 국내 금융사의 정보 유출 사고에 더해 인공지능(AI) 기술을 악용한 보안 위협이 커지면서 기업의 보안 투자 확대 기대감이 반영된 영향으로 풀이된다.25일 한국거래소에 따르면 오전 11시 11분 기준 안랩은 전 거래일 대비 17.1% 오른 14만2300원에 거래되고...",
-      "keywords": [
-        "52주",
-        "있다",
-        "보안",
-        "국내외"
-      ],
-      "interview_insight": "'국내외 잇단 해킹에 보안주 급등' 이슈에서 보안과 해킹 관련 보안 위협을 사전 탐지하고 로그 추적·접근 통제 체계를 구축하는 구체적인 방안은?",
-      "target_role": "정보보호 / 보안 관제",
-      "raw_snippet": "국내외에서 해킹 사고가 잇따르면서 정보보안 관련주가 동반 급등하고 있다. 미국 주요 정보기관과 국내 금융사의 정보 유출 사고에 더해 인공지능(AI) 기술을 악용한 보안 위협이 커지면서 기업의 보안 투자 확대 기대감이 반영된 영향으로 풀이된다.25일 한국거래소에 따르면 오전 11시 11분 기준 안랩은 전 거래일 대비 17.1% 오른 14만2300원에 거래되고 있다. 장중 한때 14만7500원까지 오르며 52주 신고가를 경신했다. 같은 시각 파수AI(29.6%)가 상한가에 근접한 가운데 이글루(13.8%), 지니언스(10.7%), 한싹",
-      "interview_question": "'국내외 잇단 해킹에 보안주 급등' 이슈에서 보안과 해킹 관련 보안 위협을 사전 탐지하고 로그 추적·접근 통제 체계를 구축하는 구체적인 방안은?",
-      "answer_keywords": [
-        "보안",
-        "해킹",
-        "로그 추적·접근 통제"
-      ]
-    },
-    {
-      "title": "Samsung's five electronics units cut executive promotions by 27",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001757",
-      "source": "IT조선",
-      "published": "2026-11-25 12:00:00",
-      "category": "AI/머신러닝",
-      "summary": "Artificial intelligence (AI) ecosystem achievements and divisional earnings shaped the annual executive reshuffle across five Samsung electronics affiliates. While total promotions fell amid sluggish ...",
-      "keywords": [
-        "Samsung",
-        "five",
-        "electronics",
-        "executive"
-      ],
-      "interview_insight": "'Samsungs five electronics units' 맥락에서 icial intelligence (AI)와 electronics 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "target_role": "AI/ML / 데이터 엔지니어",
-      "raw_snippet": "Artificial intelligence (AI) ecosystem achievements and divisional earnings shaped the annual executive reshuffle across five Samsung electronics affiliates. While total promotions fell amid sluggish finished-product sales, the semiconductor division, Samsung Electro-Mechanics and Samsung SDI expand",
-      "interview_question": "'Samsungs five electronics units' 맥락에서 icial intelligence (AI)와 electronics 아키텍처를 실제 프로덕션에 적용할 때 추론 품질·지연시간 최적화 관점의 핵심 설계 과제는?",
-      "answer_keywords": [
-        "icial intelligence (AI)",
-        "electronics",
-        "executive"
-      ]
-    },
-    {
-      "title": "이억원 금융위원장 “보안 강화 위해 금융권 AX 서두를 것”",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001772",
-      "source": "IT조선",
-      "published": "2026-11-25 11:16:45",
-      "category": "보안/침해사고",
-      "summary": "“보안 역량 강화를 위해서 금융권 인공지능 전환(AX)을 서두르겠다.”이억원 금융위원장이 이달 25일부터 27일까지 3일간 서울 양재 aT센터에서 열리는 ‘코리아 핀테크 위크 2026’ 개막식에서 이같이 말했다.이 위원장은 “최근 AI를 악용한 해킹이 사회적 문제로 부상하면서 금융권 AI 도입의 방향성에 대한 우려가 있다”면서 “금융권이 AI 기술을 제대로...",
-      "keywords": [
-        "보안",
-        "금융권",
-        "AI",
-        "이억원"
-      ],
-      "interview_insight": "'이억원 금융위원장 보안 강화 위해 금융권 AX 서두를 것'처럼 AI와 보안 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "target_role": "테크 리드 / 시스템 아키텍트",
-      "raw_snippet": "“보안 역량 강화를 위해서 금융권 인공지능 전환(AX)을 서두르겠다.”이억원 금융위원장이 이달 25일부터 27일까지 3일간 서울 양재 aT센터에서 열리는 ‘코리아 핀테크 위크 2026’ 개막식에서 이같이 말했다.이 위원장은 “최근 AI를 악용한 해킹이 사회적 문제로 부상하면서 금융권 AI 도입의 방향성에 대한 우려가 있다”면서 “금융권이 AI 기술을 제대로 쓸 줄 알아야 AI 기반 공격에도 맞설 수 있다”고 강조했다.이어 “AI를 통한 방어 체계 구축과 제로트러스트에 기반한 보안 설계 등 최선을 다해 금융 보안을 지키겠다”고 덧붙였",
-      "interview_question": "'이억원 금융위원장 보안 강화 위해 금융권 AX 서두를 것'처럼 AI와 보안 체계를 실무에 도입·전환할 때 장애 롤백 기준과 운영 리스크 통제 방안은?",
-      "answer_keywords": [
-        "AI",
-        "보안",
-        "ROI 지표·레거시 단계적 통합"
-      ]
-    },
-    {
-      "title": "AI 공격보다 느린 패치…오픈AI·시스코의 해법 ‘시루도’ [보안 아웃룩]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001771",
-      "source": "IT조선",
-      "published": "2026-11-25 11:11:26",
-      "category": "보안/침해사고",
-      "summary": "인공지능(AI)의 발전으로 소프트웨어 취약점을 찾아내고 이를 악용하는 공격 코드를 만드는 속도가 빨라지고 있다. 반면 기업이 보안 패치를 검증하고 실제 운영 시스템에 적용하기까지는 여전히 수일에서 수주가 걸린다. 오픈AI와 시스코가 이 같은 보안 공백을 줄이기 위해 AI 에이전트가 직접 방어 코드를 작성하고 실행 중인 시스템에 적용하는 오픈소스 기술을 내놨...",
-      "keywords": [
-        "보안",
-        "AI",
-        "시루도",
-        "코드를"
-      ],
-      "interview_insight": "AI와 보안 중심의 'AI 공격보다 느린 패치' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "target_role": "보안 엔지니어 / SRE",
-      "raw_snippet": "인공지능(AI)의 발전으로 소프트웨어 취약점을 찾아내고 이를 악용하는 공격 코드를 만드는 속도가 빨라지고 있다. 반면 기업이 보안 패치를 검증하고 실제 운영 시스템에 적용하기까지는 여전히 수일에서 수주가 걸린다. 오픈AI와 시스코가 이 같은 보안 공백을 줄이기 위해 AI 에이전트가 직접 방어 코드를 작성하고 실행 중인 시스템에 적용하는 오픈소스 기술을 내놨다.오픈AI와 시스코는 23일(현지시각) 리눅스 기반 오픈소스 런타임 보안 플랫폼 ‘시루도(Shirudo)’를 공개했다. 시루도는 방패를 뜻하는 영어 ‘실드(Shield)’의 일본",
-      "interview_question": "AI와 보안 중심의 'AI 공격보다 느린 패치' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "answer_keywords": [
-        "AI",
-        "보안",
-        "영향도 평가·긴급 패치"
-      ]
-    },
-    {
-      "title": "수요예측부터 생산계획까지… 임팩티브AI, 공급망 AX 세미나",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001774",
-      "source": "IT조선",
-      "published": "2026-11-25 11:09:28",
-      "category": "AI/머신러닝",
-      "summary": "인공지능(AI) 수요예측 전문기업 임팩티브AI가 제조·유통 기업을 대상으로 공급망 업무의 AI 전환(AX) 세미나를 개최한다. 실제 산업 현장 사례를 바탕으로 품목별 수요예측 방법과 AI 에이전트를 활용한 판매·생산계획 수립 방안을 소개한다.25일 임팩티브AI는 12월 10일 오후 2시 서울 강남구 마루180에서 ‘AI 에이전트 시대, 수요예측과 판매·생산...",
-      "keywords": [
-        "AI",
-        "공급망",
-        "제조",
-        "유통"
-      ],
-      "interview_insight": "AI 기반의 에이전트 재편('임팩티브AI, 공급망 AX 세미나') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "AI 에이전트 / 백엔드 엔지니어",
-      "raw_snippet": "인공지능(AI) 수요예측 전문기업 임팩티브AI가 제조·유통 기업을 대상으로 공급망 업무의 AI 전환(AX) 세미나를 개최한다. 실제 산업 현장 사례를 바탕으로 품목별 수요예측 방법과 AI 에이전트를 활용한 판매·생산계획 수립 방안을 소개한다.25일 임팩티브AI는 12월 10일 오후 2시 서울 강남구 마루180에서 ‘AI 에이전트 시대, 수요예측과 판매·생산계획은 어떻게 달라지는가’를 주제로 세미나를 개최한다고 밝혔다. 제조·유통 기업의 공급망 관리 실무자와 경영진이 대상이다.제조·유통 기업은 수요예측을 마친 뒤에도 부서마다 사용하는",
-      "interview_question": "AI 기반의 에이전트 재편('임팩티브AI, 공급망 AX 세미나') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "에이전트",
-        "도구 권한 격리·루프 가드레일"
-      ]
-    },
-    {
-      "title": "서울반도체, RGB 백라이트 양산·공급",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001755",
-      "source": "IT조선",
-      "published": "2026-11-25 10:35:42",
-      "category": "IT 트렌드",
-      "summary": "서울반도체가 자회사 서울바이오시스의 광반도체 기술 ‘와이캅 픽셀(WICOP Pixel)’을 적용한 RGB 백라이트를 양산해 글로벌 TV 제조사에 공급한다고 25일 밝혔다.와이캅 픽셀은 별도의 패키지 없이 RGB 칩을 수십㎛ 간격으로 배치하는 기술이다. 서울반도체에 따르면 이 기술을 적용한 일반 LCD 패널은 국제 영화 색영역 표준(DCI-P3)을 100% ...",
-      "keywords": [
-        "RGB",
-        "LCD",
-        "와이캅",
-        "적용한"
-      ],
-      "interview_insight": "'서울반도체, RGB 백라이트 양산' 사례의 서울반도체와 RGB 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "서울반도체가 자회사 서울바이오시스의 광반도체 기술 ‘와이캅 픽셀(WICOP Pixel)’을 적용한 RGB 백라이트를 양산해 글로벌 TV 제조사에 공급한다고 25일 밝혔다.와이캅 픽셀은 별도의 패키지 없이 RGB 칩을 수십㎛ 간격으로 배치하는 기술이다. 서울반도체에 따르면 이 기술을 적용한 일반 LCD 패널은 국제 영화 색영역 표준(DCI-P3)을 100% 구현하며 밝기는 3000니트에 달한다.서울반도체는 고가의 LCD 패널을 사용하지 않고도 색 재현율을 높일 수 있어 TV 제조사의 원가 절감에 도움이 될 것으로 보고 있다. LCD",
-      "interview_question": "'서울반도체, RGB 백라이트 양산' 사례의 서울반도체와 RGB 도입 시 장애 대응과 확장성을 보장하기 위해 아키텍처에 반드시 반영해야 할 요소는?",
-      "answer_keywords": [
-        "서울반도체",
-        "RGB",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "현대차그룹, 글로벌 완속충전기 공개… 내년 국내 출시",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001765",
-      "source": "IT조선",
-      "published": "2026-11-25 10:19:33",
-      "category": "IT 트렌드",
-      "summary": "현대자동차그룹이 현대차·기아·제네시스 브랜드에 공통으로 적용할 글로벌 완속충전기를 공개했다. 브랜드와 지역별로 달랐던 충전기 디자인과 사용 경험을 하나로 통합하고 무선 소프트웨어 업데이트(OTA), 자동 인증·결제 기능 등을 적용해 충전 편의성을 높인다는 계획이다.현대차그룹은 통합 완속충전기인 ‘HMG 글로벌 완속충전기’를 공개했다고 25일 밝혔다. 현대차...",
-      "keywords": [
-        "글로벌",
-        "완속충전기",
-        "국내",
-        "현대차"
-      ],
-      "interview_insight": "완속충전기와 인증을 활용한 '현대차그룹, 글로벌 완속충전기 공개' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "target_role": "풀스택 / 시스템 아키텍트",
-      "raw_snippet": "현대자동차그룹이 현대차·기아·제네시스 브랜드에 공통으로 적용할 글로벌 완속충전기를 공개했다. 브랜드와 지역별로 달랐던 충전기 디자인과 사용 경험을 하나로 통합하고 무선 소프트웨어 업데이트(OTA), 자동 인증·결제 기능 등을 적용해 충전 편의성을 높인다는 계획이다.현대차그룹은 통합 완속충전기인 ‘HMG 글로벌 완속충전기’를 공개했다고 25일 밝혔다. 현대차·기아가 상품 기획과 기술 개발, 디자인을 주도했으며 현대케피코가 제품 개발에 참여하고 양산을 담당할 예정이다.신형 충전기는 국내 기준 7킬로와트(kW)와 11kW 두 가지 출력으",
-      "interview_question": "완속충전기와 인증을 활용한 '현대차그룹, 글로벌 완속충전기 공개' 플랫폼 구성 시 기존 스택 대비 얻을 수 있는 이점과 장애 격리 설계는?",
-      "answer_keywords": [
-        "완속충전기",
-        "인증",
-        "현대차그룹"
-      ]
-    },
-    {
-      "title": "[개장] 약발 다한 젠슨 황 효과…코스피 5% 급락, 4800선 붕괴",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001763",
-      "source": "IT조선",
-      "published": "2026-11-25 09:41:01",
-      "category": "IT 트렌드",
-      "summary": "코스피가 장 초반 4% 넘게 하락하고 있다. 젠슨 황 엔비디아 최고경영자(CEO) 복귀 효과를 하루 만에 반납했다. 엔비디아의 경영 불확실성 완화에도 인공지능(AI) 투자 수익성과 빅테크의 현금흐름 악화 등 구조적 불안 요인이 여전한 영향으로 풀이된다.25일 한국거래소에 따르면 오전 9시 30분 기준 코스피는 전날 대비 4.86% 내린 4762.80에 거래...",
-      "keywords": [
-        "젠슨",
-        "4800선",
-        "있다",
-        "9시"
-      ],
-      "interview_insight": "'약발 다한 젠슨 황 효과' 국면에서 의 경영 불확실성 완화에도 인공지능(AI)와 젠슨 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 아키텍처 확장성·운영 안정성 구현 방안은?",
-      "target_role": "풀스택 / 시스템 아키텍트",
-      "raw_snippet": "코스피가 장 초반 4% 넘게 하락하고 있다. 젠슨 황 엔비디아 최고경영자(CEO) 복귀 효과를 하루 만에 반납했다. 엔비디아의 경영 불확실성 완화에도 인공지능(AI) 투자 수익성과 빅테크의 현금흐름 악화 등 구조적 불안 요인이 여전한 영향으로 풀이된다.25일 한국거래소에 따르면 오전 9시 30분 기준 코스피는 전날 대비 4.86% 내린 4762.80에 거래되고 있다. 전날 6.32% 상승에서 하락 전환이다. 이날 4809.00로 출발한 지속 하락하며 4800선 밑으로 내려갔다. 9시 8분쯤엔 프로그램 매도가 일시 중단되는 매도 사이",
-      "interview_question": "'약발 다한 젠슨 황 효과' 국면에서 의 경영 불확실성 완화에도 인공지능(AI)와 젠슨 관련 컴플라이언스·신뢰성 요구사항을 충족하기 위한 아키텍처 확장성·운영 안정성 구현 방안은?",
-      "answer_keywords": [
-        "의 경영 불확실성 완화에도 인공지능(AI)",
-        "젠슨",
-        "코스피"
-      ]
-    },
-    {
-      "title": "美 CIA 비기밀 정보 분석망 해킹… “기밀 시스템 장애 없어”",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001752",
-      "source": "IT조선",
-      "published": "2026-11-25 09:11:16",
-      "category": "보안/침해사고",
-      "summary": "미국 중앙정보국(CIA)과 국가정보국장실(ODNI)이 공개 자료를 분석하는 데 쓰는 전산망이 해킹돼 비기밀 정보 일부가 노출됐다고 뉴욕타임스 등 현지 매체가 24일(현지시각) 보도했다. 누가 침입했고 어떤 자료가 노출됐는지는 알려지지 않았다.이번 해킹은 언론 보도와 소셜미디어 게시물, 상업용 위성 자료 등을 수집·분석하는 시스템에서 발생했다. 사안을 아는 ...",
-      "keywords": [
-        "기밀",
-        "CIA",
-        "비기밀",
-        "정보"
-      ],
-      "interview_insight": "해킹과 기밀 시스템 장애 없어 중심의 '美 CIA 비기밀 정보 분석망 해킹' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "target_role": "보안 / 정보보호 엔지니어",
-      "raw_snippet": "미국 중앙정보국(CIA)과 국가정보국장실(ODNI)이 공개 자료를 분석하는 데 쓰는 전산망이 해킹돼 비기밀 정보 일부가 노출됐다고 뉴욕타임스 등 현지 매체가 24일(현지시각) 보도했다. 누가 침입했고 어떤 자료가 노출됐는지는 알려지지 않았다.이번 해킹은 언론 보도와 소셜미디어 게시물, 상업용 위성 자료 등을 수집·분석하는 시스템에서 발생했다. 사안을 아는 관계자는 AP통신에 기밀 정보는 이번 침해와 무관하며 문제는 해결됐다고 전했다.CIA는 논평을 거부했다. 국가정보국장실은 성명을 통해 “핵심 기능이나 기밀 시스템에는 어떠한 장애도",
-      "interview_question": "해킹과 기밀 시스템 장애 없어 중심의 '美 CIA 비기밀 정보 분석망 해킹' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "answer_keywords": [
-        "해킹",
-        "기밀 시스템 장애 없어",
-        "CIA"
-      ]
-    },
-    {
-      "title": "나스닥 1%대 하락 전환… AI 투자 회의론 재부상",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001746",
-      "source": "IT조선",
-      "published": "2026-11-25 06:38:06",
-      "category": "AI/머신러닝",
-      "summary": "뉴욕증시가 젠슨 황 엔비디아 최고경영자(CEO)의 복귀에 힘입어 급반등한 지 하루 만에 혼조세로 돌아섰다. 인공지능(AI) 산업의 과잉 투자와 수익성에 대한 우려가 다시 불거지면서 반도체주에 매도세가 집중됐다. 도널드 트럼프 미국 행정부의 추가 관세 부과 움직임도 기술주에 하방 압력을 가했다.24일(현지시각) 뉴욕증시에서 나스닥종합지수는 전 거래일보다 1....",
-      "keywords": [
-        "AI",
-        "나스닥",
-        "하락",
-        "전환"
-      ],
-      "interview_insight": "AI 기반의 반도체주 재편('AI 투자 회의론 재부상') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "뉴욕증시가 젠슨 황 엔비디아 최고경영자(CEO)의 복귀에 힘입어 급반등한 지 하루 만에 혼조세로 돌아섰다. 인공지능(AI) 산업의 과잉 투자와 수익성에 대한 우려가 다시 불거지면서 반도체주에 매도세가 집중됐다. 도널드 트럼프 미국 행정부의 추가 관세 부과 움직임도 기술주에 하방 압력을 가했다.24일(현지시각) 뉴욕증시에서 나스닥종합지수는 전 거래일보다 1.48% 내린 2만3733.54에 거래를 마쳤다. 스탠더드앤드푸어스(S&P)500지수는 0.50% 하락한 7201.09에 장을 마감했다. 반면 다우존스30산업평균지수는 0.85% 오",
-      "interview_question": "AI 기반의 반도체주 재편('AI 투자 회의론 재부상') 과정에서 발생하는 호환성·성능 트레이드오프와 검증 지표는 어떻게 설계할 것인가?",
-      "answer_keywords": [
-        "AI",
-        "반도체주",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "중국 AIDC 전원산업의 승부처 [박지민의 중국과 미래]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001647",
-      "source": "IT조선",
-      "published": "2026-11-25 06:00:38",
-      "category": "AI/머신러닝",
-      "summary": "전력망이 보는 것은 GPU가 아니라 접속점이다AI 데이터센터(AIDC)의 입지가 전력을 받을 가능성을 정한다면, 가동 뒤의 경쟁력은 그 전력을 어떤 부하로 바꾸느냐에 달려 있다. 계통운영자가 보는 것은 그래픽처리장치(GPU)의 이름이나 건물의 평균 전기요금이 아니라 공통 접속점의 전력 변동과 사고 응답이다. 내부 소비가 흔들려도 전원장치가 완충하면 수전은 ...",
-      "keywords": [
-        "AIDC",
-        "보는",
-        "것은",
-        "아니라"
-      ],
-      "interview_insight": "'중국 AIDC 전원산업의 승부처' 환경에서 AIDC와 전력의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "target_role": "AI 인프라 / MLOps 엔지니어",
-      "raw_snippet": "전력망이 보는 것은 GPU가 아니라 접속점이다AI 데이터센터(AIDC)의 입지가 전력을 받을 가능성을 정한다면, 가동 뒤의 경쟁력은 그 전력을 어떤 부하로 바꾸느냐에 달려 있다. 계통운영자가 보는 것은 그래픽처리장치(GPU)의 이름이나 건물의 평균 전기요금이 아니라 공통 접속점의 전력 변동과 사고 응답이다. 내부 소비가 흔들려도 전원장치가 완충하면 수전은 안정적일 수 있다. 반대로 평상시 부하가 일정해도 전압 사고 때 여러 시설이 함께 비상전원으로 전환하면 외부 계통의 수요는 급감한다.고밀도 학습의 특징은 수많은 가속기가 연산과 통",
-      "interview_question": "'중국 AIDC 전원산업의 승부처' 환경에서 AIDC와 전력의 처리량과 안정성을 동시에 확보하기 위한 열관리·클러스터 스케일링 아키텍처 설계 포인트는?",
-      "answer_keywords": [
-        "AIDC",
-        "전력",
-        "열관리·클러스터 스케일링"
-      ]
-    },
-    {
-      "title": "스팸, 차단 건수보다 피해 감소가 중요 [줌인IT]",
-      "link": "https://it.chosun.com/news/articleView.html?idxno=3000000001705",
-      "source": "IT조선",
-      "published": "2026-11-25 06:00:00",
-      "category": "AI/머신러닝",
-      "summary": "“인공지능(AI)을 활용해 악성 문자 약 5억건과 스팸 전화 약 1200만건을 차단했습니다.”방송미디어통신위원회와 한국인터넷진흥원(KISA)이 11월 20일 열린 ‘2026 스팸 데이터 개방 성과 공유회’에서 공개한 성과다. IT업계의 해묵은 과제인 스팸 관련 문자와 전화를 억 단위로 차단한 것 자체는 분명히 반길 일이다. 하지만 차단 건수만큼 국민의 피해...",
-      "keywords": [
-        "스팸",
-        "차단",
-        "건수보다",
-        "피해"
-      ],
-      "interview_insight": "인공지능(AI)와 스팸 중심의 '스팸, 차단 건수보다 피해 감소가 중요' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "target_role": "네트워크 / 인프라 엔지니어",
-      "raw_snippet": "“인공지능(AI)을 활용해 악성 문자 약 5억건과 스팸 전화 약 1200만건을 차단했습니다.”방송미디어통신위원회와 한국인터넷진흥원(KISA)이 11월 20일 열린 ‘2026 스팸 데이터 개방 성과 공유회’에서 공개한 성과다. IT업계의 해묵은 과제인 스팸 관련 문자와 전화를 억 단위로 차단한 것 자체는 분명히 반길 일이다. 하지만 차단 건수만큼 국민의 피해도 줄었을까. 최근 통계와 현실을 살펴보면 아직 갈 길이 멀어 보인다.스팸은 단순히 국민에게 불편을 주는 데 그치지 않는다. 보이스피싱 등 금융 범죄의 통로로도 악용된다. 금융위원",
-      "interview_question": "인공지능(AI)와 스팸 중심의 '스팸, 차단 건수보다 피해 감소가 중요' 보안 과제에서 공격 표면을 최소화하고 사고 발생 시 신속히 격리·복구하는 설계 전략은?",
-      "answer_keywords": [
-        "인공지능(AI)",
-        "스팸",
-        "저지연 라우팅·장애 페일오버"
       ]
     }
   ]
